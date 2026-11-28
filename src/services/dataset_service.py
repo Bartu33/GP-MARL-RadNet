@@ -24,7 +24,10 @@ from src.models.classifier.features import FEATURE_NAMES, sliding_windows
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "data" / "synthetic" / "flight_profile_windows.csv"
-MODEL_PATH = ROOT / "models" / "checkpoints" / "flight_profile_gbm.joblib"
+# Own file: the simulator's classifier (flight_profile_gbm.joblib) is written only by
+# classifier_study.train_simulation_model, from fused tracks of multi-radar episodes.
+# This older single-radar trainer used to overwrite it silently.
+MODEL_PATH = ROOT / "models" / "checkpoints" / "flight_profile_gbm_single_radar.joblib"
 
 
 def _episode_scenario(label: int, rng: np.random.Generator, duration_s: float) -> dict:

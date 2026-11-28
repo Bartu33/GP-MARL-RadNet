@@ -3,19 +3,21 @@
   "episodes": [
     {
       "counts": {
-        "annotations": 28,
-        "communication": 28,
-        "confirmed_track_rows": 92,
-        "deliveries": 28,
-        "fused_track_rows": 95,
-        "reports": 28,
+        "annotations": 33,
+        "communication": 33,
+        "confirmed_track_rows": 90,
+        "deliveries": 33,
+        "fused_track_rows": 108,
+        "radar_resources": 84,
+        "reports": 33,
+        "reward_terms": 42,
         "states": 43,
-        "tracks": 190,
+        "tracks": 216,
         "transitions": 42,
         "truth": 129
       },
-      "cpu_time_s": 0.140625,
-      "dataset_episode_id": "ep-000000-4b1eb8e1ba86",
+      "cpu_time_s": 0.15625,
+      "dataset_episode_id": "ep-000000-8752edbc5e6a",
       "episode_index": 0,
       "episode_preview": {
         "class_labels": [
@@ -25,7 +27,7 @@
         ],
         "dataset_name": "missile_salvo_pilot5",
         "display_name": "EP-0000 · converging · 2R · missile/terminal_dive, missile/terminal_dive, uav/multirotor",
-        "episode_id": "ep-000000-4b1eb8e1ba86",
+        "episode_id": "ep-000000-8752edbc5e6a",
         "episode_seed": 6636554541920703572,
         "motion_profiles": [
           "cruise+random_jinks",
@@ -65,39 +67,41 @@
       "episode_seed": 6636554541920703572,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "8b2435d2c27ddccc7c5f89372a9c8e0c1b8aa07fc2c632e65d0214ec72bfe74f",
-        "records.npz": "a9052e8ad124493e024193ae6d33b643ea89b0b1cb3ecab0355a85632c78085d"
+        "metadata.json": "d25607bfc43473b314fb57377013b82420aeb27025bef88ab5d0302685f9effa",
+        "records.npz": "ff84d3eeeb35292c9c00c1d94f53336e8b741c71ee49cf68fe3e7bda653ed6ca"
       },
       "generation_status": "completed",
       "master_seed": 20261127,
-      "output_bytes": 102976,
+      "output_bytes": 113652,
       "output_paths": {
-        "metadata.json": "train/ep-000000-4b1eb8e1ba86/metadata.json",
-        "records.npz": "train/ep-000000-4b1eb8e1ba86/records.npz"
+        "metadata.json": "train/ep-000000-8752edbc5e6a/metadata.json",
+        "records.npz": "train/ep-000000-8752edbc5e6a/records.npz"
       },
       "recipe_version": 2,
-      "resolved_configuration_hash": "b757125e32057a9346db77369eefa865759fd0cb8bb19bf4a8fe0d2977fde24b",
-      "runtime_episode_id": "18eac57c99b266bc-1e42a4b1e90-1",
+      "resolved_configuration_hash": "18af42f70d95f9c9012209c5a0b63fd29cb50dfd01160533c5e71561c9ed3615",
+      "runtime_episode_id": "18ec556e72b611ac-28f3efb75d0-1",
       "scenario_family": "missile_salvo_pilot5",
       "split": "train",
       "terrain_group_id": "terrain-119635268acc8f905eae",
-      "wall_time_s": 0.16939120000461116
+      "wall_time_s": 0.17924649999986286
     },
     {
       "counts": {
-        "annotations": 55,
-        "communication": 55,
-        "confirmed_track_rows": 100,
-        "deliveries": 55,
-        "fused_track_rows": 160,
-        "reports": 55,
+        "annotations": 52,
+        "communication": 52,
+        "confirmed_track_rows": 72,
+        "deliveries": 52,
+        "fused_track_rows": 153,
+        "radar_resources": 141,
+        "reports": 52,
+        "reward_terms": 47,
         "states": 48,
-        "tracks": 332,
+        "tracks": 316,
         "transitions": 47,
         "truth": 144
       },
-      "cpu_time_s": 0.25,
-      "dataset_episode_id": "ep-000001-e8975a2f2d44",
+      "cpu_time_s": 0.265625,
+      "dataset_episode_id": "ep-000001-3d7d039ad978",
       "episode_index": 1,
       "episode_preview": {
         "class_labels": [
@@ -107,7 +111,7 @@
         ],
         "dataset_name": "missile_salvo_pilot5",
         "display_name": "EP-0001 · diverging · 3R · missile/subsonic_cruise, missile/terminal_dive, missile/terminal_dive",
-        "episode_id": "ep-000001-e8975a2f2d44",
+        "episode_id": "ep-000001-3d7d039ad978",
         "episode_seed": 4999425968777364861,
         "motion_profiles": [
           "terrain_follow+weave+pop_up+terminal_descent",
@@ -147,39 +151,41 @@
       "episode_seed": 4999425968777364861,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "cf2c48032c59d49384bf3db4feefb31c1dc0d7bb942c534c18a3ac06591367c9",
-        "records.npz": "e487f80e5e84661288bd74b7494d72a27bb5570abd11b37eb8be26fb2128d505"
+        "metadata.json": "eed07e020b3082d7bee131175199debfbdedd8c8f7f25ca18738cfe03b223b05",
+        "records.npz": "2bc17f8e0717973c65c308a00b232b892b87057e7576ed00ce0520089e988f3e"
       },
       "generation_status": "completed",
       "master_seed": 20261127,
-      "output_bytes": 133570,
+      "output_bytes": 138224,
       "output_paths": {
-        "metadata.json": "train/ep-000001-e8975a2f2d44/metadata.json",
-        "records.npz": "train/ep-000001-e8975a2f2d44/records.npz"
+        "metadata.json": "train/ep-000001-3d7d039ad978/metadata.json",
+        "records.npz": "train/ep-000001-3d7d039ad978/records.npz"
       },
       "recipe_version": 2,
-      "resolved_configuration_hash": "be6dcfa079157cc2921d42f9f24c12ae308f13a6a1be3ebc3dee19d70109999f",
-      "runtime_episode_id": "18eac57ca400a944-1e42a1ca610-1",
+      "resolved_configuration_hash": "d6f5655130be734c4f2b83bdf9d12f8fca3823e2de718b0a0bcb410b445c632a",
+      "runtime_episode_id": "18ec556e7d92b0bc-28f3d634250-1",
       "scenario_family": "missile_salvo_pilot5",
       "split": "train",
       "terrain_group_id": "terrain-b22b838865721650bf4f",
-      "wall_time_s": 0.2853728999980376
+      "wall_time_s": 0.2758080000003247
     },
     {
       "counts": {
-        "annotations": 6,
-        "communication": 6,
+        "annotations": 8,
+        "communication": 8,
         "confirmed_track_rows": 0,
-        "deliveries": 6,
-        "fused_track_rows": 18,
-        "reports": 6,
+        "deliveries": 8,
+        "fused_track_rows": 24,
+        "radar_resources": 30,
+        "reports": 8,
+        "reward_terms": 30,
         "states": 31,
-        "tracks": 36,
+        "tracks": 48,
         "transitions": 30,
         "truth": 31
       },
-      "cpu_time_s": 0.0625,
-      "dataset_episode_id": "ep-000002-f69d4fdeb72c",
+      "cpu_time_s": 0.046875,
+      "dataset_episode_id": "ep-000002-366839644e71",
       "episode_index": 2,
       "episode_preview": {
         "class_labels": [
@@ -187,7 +193,7 @@
         ],
         "dataset_name": "missile_salvo_pilot5",
         "display_name": "EP-0002 · single · 1R · missile/terminal_dive",
-        "episode_id": "ep-000002-f69d4fdeb72c",
+        "episode_id": "ep-000002-366839644e71",
         "episode_seed": 2177332922576322562,
         "motion_profiles": [
           "cruise+barrel_roll_dive"
@@ -219,39 +225,41 @@
       "episode_seed": 2177332922576322562,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "30de88946f53ccdf831961a19bff15d8d993a0da1b4a946ec1646f4a4f1b29bc",
-        "records.npz": "bcd9e7be695dbd090a8e9e1d3e486ebb1a19c73e02e6c297a1b65a4a735006ae"
+        "metadata.json": "122f014f556de1a2d11ef4529c5404c1eac4acf49610422e5bf7e8d77010db55",
+        "records.npz": "1d9bca85cde7b9b8a40deda9119cbab060262c5d78e66033d46c664d667e02f0"
       },
       "generation_status": "completed",
       "master_seed": 20261127,
-      "output_bytes": 40172,
+      "output_bytes": 47899,
       "output_paths": {
-        "metadata.json": "validation/ep-000002-f69d4fdeb72c/metadata.json",
-        "records.npz": "validation/ep-000002-f69d4fdeb72c/records.npz"
+        "metadata.json": "validation/ep-000002-366839644e71/metadata.json",
+        "records.npz": "validation/ep-000002-366839644e71/records.npz"
       },
       "recipe_version": 2,
-      "resolved_configuration_hash": "6e9a4a107a83a241d5505611096ec035e28b58b5b2da5280c0d221d627817381",
-      "runtime_episode_id": "18eac57cb4c09d48-1e42b580310-1",
+      "resolved_configuration_hash": "0adc53bd7925af71f6205ed62ab9ee18ecded1739a09630c6dce44469698ffb8",
+      "runtime_episode_id": "18ec556e8dc5dedc-28f3dd78190-1",
       "scenario_family": "missile_salvo_pilot5",
       "split": "validation",
       "terrain_group_id": "terrain-04efb1639bdca809ce69",
-      "wall_time_s": 0.059075699995446485
+      "wall_time_s": 0.062007599999560625
     },
     {
       "counts": {
-        "annotations": 22,
-        "communication": 22,
-        "confirmed_track_rows": 92,
-        "deliveries": 22,
-        "fused_track_rows": 77,
-        "reports": 22,
+        "annotations": 26,
+        "communication": 26,
+        "confirmed_track_rows": 104,
+        "deliveries": 26,
+        "fused_track_rows": 87,
+        "radar_resources": 49,
+        "reports": 26,
+        "reward_terms": 49,
         "states": 50,
-        "tracks": 154,
+        "tracks": 174,
         "transitions": 49,
         "truth": 150
       },
       "cpu_time_s": 0.15625,
-      "dataset_episode_id": "ep-000003-1be2ec0bac32",
+      "dataset_episode_id": "ep-000003-6983f9c33353",
       "episode_index": 3,
       "episode_preview": {
         "class_labels": [
@@ -260,13 +268,13 @@
           1
         ],
         "dataset_name": "missile_salvo_pilot5",
-        "display_name": "EP-0003 · converging · 1R · missile/terminal_dive, missile/terminal_dive, aircraft/fighter",
-        "episode_id": "ep-000003-1be2ec0bac32",
+        "display_name": "EP-0003 · converging · 1R · missile/terminal_dive, missile/terminal_dive, aircraft/transport",
+        "episode_id": "ep-000003-6983f9c33353",
         "episode_seed": 2313105647517598259,
         "motion_profiles": [
           "cruise+push_over+jinks",
           "cruise+push_over+dive",
-          "CT+CT"
+          "CV+CA"
         ],
         "obstacle_profile": "sparse",
         "physical_target_type_composition": "two_plus_one",
@@ -287,12 +295,12 @@
         "target_profiles": [
           "terminal_dive",
           "terminal_dive",
-          "fighter"
+          "transport"
         ],
         "target_types": [
           "missile/terminal_dive",
           "missile/terminal_dive",
-          "aircraft/fighter"
+          "aircraft/transport"
         ],
         "terrain_family": "basin_highlands",
         "terrain_seed": 675337386,
@@ -301,39 +309,41 @@
       "episode_seed": 2313105647517598259,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "b1ececacd21a71c8df013268b9d139f2e7a8bec130fe3bcc5928e9c9f90037c5",
-        "records.npz": "c3d4132060b047c5500a2fbcff957291c4a16d81640709c732d963b8bacc0920"
+        "metadata.json": "ead8895b6a8a4777d8d5cfead20e7a77dde4adc9dc9aa706f35891c20c3f11eb",
+        "records.npz": "4ea56ed86799cf6f1d1dd13c1398e78a5dd477a6bdf0a8ad465287f7a936a63e"
       },
       "generation_status": "completed",
       "master_seed": 20261127,
-      "output_bytes": 54377,
+      "output_bytes": 63917,
       "output_paths": {
-        "metadata.json": "train/ep-000003-1be2ec0bac32/metadata.json",
-        "records.npz": "train/ep-000003-1be2ec0bac32/records.npz"
+        "metadata.json": "train/ep-000003-6983f9c33353/metadata.json",
+        "records.npz": "train/ep-000003-6983f9c33353/records.npz"
       },
       "recipe_version": 2,
-      "resolved_configuration_hash": "ec2dc9cd862cd8ffa85aeed5204fb2e73405d2003ca4cf69630ed8271cac6d23",
-      "runtime_episode_id": "18eac57cb85af340-1e42a240210-1",
+      "resolved_configuration_hash": "b9694eca746ae84de3f7cc59bc3d828c291a01e813099c671d08fdcb5b7a8068",
+      "runtime_episode_id": "18ec556e9182d73c-28f3dbfc690-1",
       "scenario_family": "missile_salvo_pilot5",
       "split": "train",
       "terrain_group_id": "terrain-b82b57002bc53fdf26d9",
-      "wall_time_s": 0.1580268999969121
+      "wall_time_s": 0.16406719999940833
     },
     {
       "counts": {
-        "annotations": 46,
-        "communication": 46,
-        "confirmed_track_rows": 106,
-        "deliveries": 46,
-        "fused_track_rows": 136,
-        "reports": 46,
+        "annotations": 38,
+        "communication": 38,
+        "confirmed_track_rows": 84,
+        "deliveries": 38,
+        "fused_track_rows": 120,
+        "radar_resources": 138,
+        "reports": 38,
+        "reward_terms": 46,
         "states": 47,
-        "tracks": 269,
+        "tracks": 240,
         "transitions": 46,
         "truth": 94
       },
-      "cpu_time_s": 0.25,
-      "dataset_episode_id": "ep-000004-0afe92e2a3bb",
+      "cpu_time_s": 0.171875,
+      "dataset_episode_id": "ep-000004-40be95866547",
       "episode_index": 4,
       "episode_preview": {
         "class_labels": [
@@ -341,19 +351,19 @@
           1
         ],
         "dataset_name": "missile_salvo_pilot5",
-        "display_name": "EP-0004 · single · 3R · missile/terminal_dive, aircraft/transport",
-        "episode_id": "ep-000004-0afe92e2a3bb",
+        "display_name": "EP-0004 · single · 3R · missile/terminal_dive, aircraft/fighter",
+        "episode_id": "ep-000004-40be95866547",
         "episode_seed": 2843344555407308760,
         "motion_profiles": [
           "cruise+break_turn+boost_reacquire+dive+dive_break+terminal_dive",
-          "CV+CV+CV"
+          "CV"
         ],
         "obstacle_profile": "asymmetric",
         "physical_target_type_composition": "all_different",
         "quality_summary": {
           "planned_visible_fraction": [
-            0.979,
-            1.0
+            0.915,
+            0.979
           ]
         },
         "radar_count": 3,
@@ -365,11 +375,11 @@
         "target_profile_composition": "all_different",
         "target_profiles": [
           "terminal_dive",
-          "transport"
+          "fighter"
         ],
         "target_types": [
           "missile/terminal_dive",
-          "aircraft/transport"
+          "aircraft/fighter"
         ],
         "terrain_family": "mountain_chokepoint",
         "terrain_seed": 136539715,
@@ -378,35 +388,35 @@
       "episode_seed": 2843344555407308760,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "bfc5f90164336d461e19f9949b7018c4121a873b3e5212c0f92e6aeb8dc71648",
-        "records.npz": "b74d34be79ebce8924071c705d4bd413b4bc687e2efc2402e9383c41919cdd92"
+        "metadata.json": "8c35764b2b9d8daebe9fad8742692dc1f0aa29707f82b1534687c0b4ebed1882",
+        "records.npz": "8f2aebe5e38ee7f7cda552b46d0e5950da3f0ea6335c63af078ca5dc0f8408e7"
       },
       "generation_status": "completed",
       "master_seed": 20261127,
-      "output_bytes": 88846,
+      "output_bytes": 89206,
       "output_paths": {
-        "metadata.json": "test/ep-000004-0afe92e2a3bb/metadata.json",
-        "records.npz": "test/ep-000004-0afe92e2a3bb/records.npz"
+        "metadata.json": "test/ep-000004-40be95866547/metadata.json",
+        "records.npz": "test/ep-000004-40be95866547/records.npz"
       },
       "recipe_version": 2,
-      "resolved_configuration_hash": "110111adeba7028ea8638ac8596770d8b8b6c4b3b8d4307e48eb9a4568426b89",
-      "runtime_episode_id": "18eac57cc210c2d4-1e429754e10-1",
+      "resolved_configuration_hash": "518d0fac5124d09221d67fcc21d867d6ae5a7d8bd549f5d62ef225d39b2fb4fd",
+      "runtime_episode_id": "18ec556e9b9d682c-28f3cc54e90-1",
       "scenario_family": "missile_salvo_pilot5",
       "split": "test",
       "terrain_group_id": "terrain-c726f3705f50a5ccb69b",
-      "wall_time_s": 0.2383209999970859
+      "wall_time_s": 0.1842293999998219
     }
   ],
   "generation_status": "completed",
   "last_run": {
-    "cpu_time_s": 0.859375,
+    "cpu_time_s": 0.796875,
     "skipped_verified": 0,
-    "wall_time_s": 0.9195527999982005
+    "wall_time_s": 0.8746565999990707
   },
   "manifest_schema_version": 1,
   "numpy_version": "1.26.4",
-  "plan_hash": "dd7e8042db155166f76355f21162d6bfe23961f30c332d41f8053eeffc63add1",
+  "plan_hash": "e32710561bbfe675118c843d854fce89d34f0adcfdda63c50365b60bb596265b",
   "policy_name": "central_greedy_confirm",
-  "recipe_hash": "885f09cf4015df333bc59313198e7478650926f77f0fb10fb38e3a17da3e7ecb",
+  "recipe_hash": "5d19433b7d83bf74e788f13e052b7f95eea500cfb23a6ddd35052030c816ba4a",
   "worker_count": 1
 }

@@ -9,10 +9,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from src.core.env import REPORT_FINAL_STATUSES, RadarNetEnv
-from src.core.scenario import load_scenario
+from src.core.env import REPORT_FINAL_STATUSES, RadarNetEnv, _cached_terrain
+from src.core.radar import los_status
+from src.core.scenario import build_radars, load_scenario
 from src.core.targets import CLASS_SHORT, LEGACY_CLASS_SHORT, class_short
-from src.core.terrain import build_terrain
 from src.models.baselines.policies import make_policy
 from src.services import radar_info
 
@@ -414,6 +414,14 @@ def _zones_payload(sc: dict) -> list[dict]:
              "radius": float(z["radius_m"]), "height": float(z["height_m"])} for z in sc.get("zones", [])]
 
 
+class _TruthPoint:
+    """A recorded truth row in the shape ``los_status`` expects (position and velocity)."""
+
+    def __init__(self, row):
+        self.p = np.asarray(row["p"], float)
+        self.v = np.asarray(row["v"], float)
+
+
 def records_to_viewer_payload(records: dict) -> dict:
     """Builds a viewer payload from Canonical Episode Records v2 for replay."""
     metadata = records.get("metadata", {})
@@ -421,34 +429,38 @@ def records_to_viewer_payload(records: dict) -> dict:
     sc = cfg.get("scenario", {})
     # older datasets carry the legacy behaviour labels (A-D)
     legacy = metadata.get("label_space", "legacy_behaviour_v1") == "legacy_behaviour_v1"
-    eff_radars = cfg.get("effective_radars", [])
 
     site = sc.get("site", {"name": "Utah Valley · US", "lat": 40.30, "lon": -111.70})
-    seed = sc.get("seed", 0)
-    terrain_spec = sc.get("terrain", {"kind": "procedural", "roughness": 0.5})
-    terrain = build_terrain(site, terrain_spec, seed=seed)
+    # Same terrain (and cache) the simulator used when the episode was recorded.
+    terrain = _cached_terrain(sc)
 
     dt = float(sc.get("dt", 0.5))
     area_radius = float(sc.get("area_radius_m", 10000.0))
 
-    radars_payload = []
+    # Radar parameters exactly as the simulator built them.  The scenario's position z is the
+    # mast height above the local ground; the antenna stands at ground height + mast
+    # (RadarNetEnv.__init__).  Using the raw z put antennas below the ground and made every
+    # line of sight look terrain-blocked.
     radars_spec = sc.get("radars", [])
-    for i, r in enumerate(radars_spec):
-        eff = eff_radars[i] if i < len(eff_radars) else {}
-        hd_deg = float(r.get("heading_deg", 0.0))
-        fov_deg = float(eff.get("fov_az_deg", r.get("fov_az_deg", 60.0)))
-        rmax = float(eff.get("r_max_m", r.get("r_max_m", 14000.0)))
-        bw_az_deg = float(eff.get("beamwidth_az_deg", 3.0))
-        bw_el_deg = float(eff.get("beamwidth_el_deg", 6.0))
+    radar_params = build_radars(sc) if radars_spec else []
+    for p in radar_params:
+        x, y, mast = p.position
+        p.position = (x, y, float(terrain.height(x, y)) + mast)
+
+    radars_payload = []
+    for i, p in enumerate(radar_params):
         radars_payload.append({
-            "name": r.get("name", f"R{i+1}"),
-            "pos": [float(x) for x in r["position"]],
-            "heading": float(np.deg2rad(hd_deg)),
-            "fov": float(np.deg2rad(fov_deg)),
-            "rmax": rmax,
-            "bw_az": float(np.deg2rad(bw_az_deg)),
-            "bw_el": float(np.deg2rad(bw_el_deg)),
+            "name": p.name,
+            "pos": [float(x) for x in p.position],
+            "heading": float(p.heading),
+            "fov": float(np.deg2rad(p.fov_az_deg)),
+            "rmax": float(p.r_max_m),
+            "bw_az": float(np.deg2rad(p.beamwidth_az_deg)),
+            "bw_el": float(np.deg2rad(p.beamwidth_el_deg)),
         })
+
+    # Recorded per-step radar state (schema v3); older records have none.
+    resources = {(r["step_index"], r["radar_id"]): r for r in records.get("radar_resources", [])}
 
     truth_by_step = {}
     for row in records.get("truth", []):
@@ -497,19 +509,22 @@ def records_to_viewer_payload(records: dict) -> dict:
         actions = step_trans.get("requested_actions", [1] * len(radars_spec))
 
         radars_frame = []
-        for i, r_spec in enumerate(radars_spec):
-            act = int(actions[i]) if i < len(actions) else 1
-            mode = 0 if act == 0 else (1 if act == 1 else 2)
-            r_pos = np.array(r_spec["position"], float)
-            los_list = []
-            for tgt_row in step_truth:
-                los_ok = terrain.line_of_sight(r_pos, tgt_row["p"])
-                los_list.append(1 if los_ok else 2)
+        for i, p in enumerate(radar_params):
+            res = resources.get((s_idx, i))
+            if res is not None:
+                mode, online = int(res["mode"]), bool(res["online"])
+            else:
+                act = int(actions[i]) if i < len(actions) else 1
+                mode, online = (0 if act == 0 else (1 if act == 1 else 2)), True
+            # Same rule as the live simulator: 0 = outside range / field of view (or radar
+            # offline), 1 = line of sight, 2 = hidden by terrain.
+            los_list = [los_status(_TruthPoint(tgt_row), p, terrain) if online else 0
+                        for tgt_row in step_truth]
 
             radars_frame.append({
                 "len": None,
                 "mode": mode,
-                "online": True,
+                "online": online,
                 "beams": [],
                 "energy": 1.0,
                 "heat": 1.0,

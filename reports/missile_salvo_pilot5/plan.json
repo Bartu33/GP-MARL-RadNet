@@ -52,6 +52,7 @@
               -1339.0,
               8.3
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -137,6 +138,7 @@
               3161.0,
               8.6
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -2017,6 +2019,8 @@
             "source": "procedural"
           },
           "tracker": {
+            "confirm_hits": 3,
+            "confirm_window": 48,
             "init_v_std_mps": 400.0,
             "q": 10000.0,
             "tentative_timeout_s": 1.0
@@ -2058,7 +2062,7 @@
         },
         "terrain_seed": 1789691071
       },
-      "dataset_episode_id": "ep-000000-4b1eb8e1ba86",
+      "dataset_episode_id": "ep-000000-8752edbc5e6a",
       "episode_index": 0,
       "episode_seed": 6636554541920703572,
       "generation_status": "planned",
@@ -2099,7 +2103,7 @@
       "profile_substitutions": [],
       "radar_count": 2,
       "recipe_version": 2,
-      "resolved_configuration_hash": "b757125e32057a9346db77369eefa865759fd0cb8bb19bf4a8fe0d2977fde24b",
+      "resolved_configuration_hash": "18af42f70d95f9c9012209c5a0b63fd29cb50dfd01160533c5e71561c9ed3615",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "2-missile converging salvo (random_jink_dive, dogleg_serpentine), 1 traffic, 2 radar(s) on high ground",
@@ -3933,6 +3937,8 @@
           "source": "procedural"
         },
         "tracker": {
+          "confirm_hits": 3,
+          "confirm_window": 48,
           "init_v_std_mps": 400.0,
           "q": 10000.0,
           "tentative_timeout_s": 1.0
@@ -4069,6 +4075,7 @@
               -2905.6,
               17.4
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -4151,6 +4158,7 @@
               -2405.6,
               20.0
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -4234,6 +4242,7 @@
               5594.4,
               18.4
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -6203,6 +6212,8 @@
             "valley_width_m": 3118.0
           },
           "tracker": {
+            "confirm_hits": 3,
+            "confirm_window": 48,
             "init_v_std_mps": 400.0,
             "q": 10000.0,
             "tentative_timeout_s": 1.0
@@ -6274,7 +6285,7 @@
         },
         "terrain_seed": 1341643182
       },
-      "dataset_episode_id": "ep-000001-e8975a2f2d44",
+      "dataset_episode_id": "ep-000001-3d7d039ad978",
       "episode_index": 1,
       "episode_seed": 4999425968777364861,
       "generation_status": "planned",
@@ -6315,7 +6326,7 @@
       "profile_substitutions": [],
       "radar_count": 3,
       "recipe_version": 2,
-      "resolved_configuration_hash": "be6dcfa079157cc2921d42f9f24c12ae308f13a6a1be3ebc3dee19d70109999f",
+      "resolved_configuration_hash": "d6f5655130be734c4f2b83bdf9d12f8fca3823e2de718b0a0bcb410b445c632a",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "3-missile diverging salvo (cruise_weave, popup_dive, shallow_dive), 0 traffic, 3 radar(s) on high ground",
@@ -8238,6 +8249,8 @@
           "valley_width_m": 3118.0
         },
         "tracker": {
+          "confirm_hits": 3,
+          "confirm_window": 48,
           "init_v_std_mps": 400.0,
           "q": 10000.0,
           "tentative_timeout_s": 1.0
@@ -8432,6 +8445,7 @@
               -5519.0,
               16.9
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -9121,6 +9135,8 @@
             "valley_width_m": 3869.0
           },
           "tracker": {
+            "confirm_hits": 3,
+            "confirm_window": 48,
             "init_v_std_mps": 400.0,
             "q": 10000.0,
             "tentative_timeout_s": 1.0
@@ -9172,7 +9188,7 @@
         },
         "terrain_seed": 110717220
       },
-      "dataset_episode_id": "ep-000002-f69d4fdeb72c",
+      "dataset_episode_id": "ep-000002-366839644e71",
       "episode_index": 2,
       "episode_seed": 2177332922576322562,
       "generation_status": "planned",
@@ -9197,7 +9213,7 @@
       "profile_substitutions": [],
       "radar_count": 1,
       "recipe_version": 2,
-      "resolved_configuration_hash": "6e9a4a107a83a241d5505611096ec035e28b58b5b2da5280c0d221d627817381",
+      "resolved_configuration_hash": "0adc53bd7925af71f6205ed62ab9ee18ecded1739a09630c6dce44469698ffb8",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "1-missile single salvo (barrel_roll_dive), 0 traffic, 1 radar(s) on high ground",
@@ -9842,6 +9858,8 @@
           "valley_width_m": 3869.0
         },
         "tracker": {
+          "confirm_hits": 3,
+          "confirm_window": 48,
           "init_v_std_mps": 400.0,
           "q": 10000.0,
           "tentative_timeout_s": 1.0
@@ -9988,6 +10006,7 @@
               728.0,
               14.2
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -10296,34 +10315,37 @@
               "motion": {
                 "segments": [
                   {
-                    "duration_s": 14.5,
-                    "model": "CT",
-                    "turn_rate_rad_s": -0.31187
+                    "duration_s": 9.5,
+                    "model": "CV"
                   },
                   {
-                    "duration_s": 10.0,
-                    "model": "CT",
-                    "turn_rate_rad_s": -0.26684
+                    "acceleration_mps2": [
+                      1.34603,
+                      0.32437,
+                      0.0
+                    ],
+                    "duration_s": 15.0,
+                    "model": "CA"
                   }
                 ]
               },
               "position": [
-                -968.437,
-                -2283.149,
-                3437.138
+                1835.672,
+                1933.907,
+                2745.64
               ],
               "rcs_dbsm": {
-                "nose": 6.052,
-                "side": 14.162,
-                "tail": 6.43,
-                "top": 17.63
+                "nose": 17.162,
+                "side": 19.9,
+                "tail": 17.63,
+                "top": 23.165
               },
               "target_class": "aircraft",
-              "variant": "fighter",
+              "variant": "transport",
               "velocity": [
-                217.7284,
-                102.0306,
-                -31.6967
+                103.6936,
+                24.9881,
+                1.7076
               ]
             }
           ],
@@ -10342,6 +10364,8 @@
             "valley_width_m": 3129.8
           },
           "tracker": {
+            "confirm_hits": 3,
+            "confirm_window": 48,
             "init_v_std_mps": 400.0,
             "q": 10000.0,
             "tentative_timeout_s": 1.0
@@ -10393,11 +10417,11 @@
         },
         "terrain_seed": 675337386
       },
-      "dataset_episode_id": "ep-000003-1be2ec0bac32",
+      "dataset_episode_id": "ep-000003-6983f9c33353",
       "episode_index": 3,
       "episode_seed": 2313105647517598259,
       "generation_status": "planned",
-      "geometry_group_id": "geometry-395ecec677ab800edb68",
+      "geometry_group_id": "geometry-96dfe971044cfbc6b20a",
       "lead_in_s": [
         4.0,
         0.0,
@@ -10415,8 +10439,8 @@
           "dive"
         ],
         [
-          "CT",
-          "CT"
+          "CV",
+          "CA"
         ]
       ],
       "master_seed": 20261127,
@@ -10432,7 +10456,7 @@
       "profile_substitutions": [],
       "radar_count": 1,
       "recipe_version": 2,
-      "resolved_configuration_hash": "ec2dc9cd862cd8ffa85aeed5204fb2e73405d2003ca4cf69630ed8271cac6d23",
+      "resolved_configuration_hash": "b9694eca746ae84de3f7cc59bc3d828c291a01e813099c671d08fdcb5b7a8068",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "2-missile converging salvo (jink_dive, steep_dive), 1 traffic, 1 radar(s) on high ground",
@@ -10694,34 +10718,37 @@
             "motion": {
               "segments": [
                 {
-                  "duration_s": 14.5,
-                  "model": "CT",
-                  "turn_rate_rad_s": -0.31187
+                  "duration_s": 9.5,
+                  "model": "CV"
                 },
                 {
-                  "duration_s": 10.0,
-                  "model": "CT",
-                  "turn_rate_rad_s": -0.26684
+                  "acceleration_mps2": [
+                    1.34603,
+                    0.32437,
+                    0.0
+                  ],
+                  "duration_s": 15.0,
+                  "model": "CA"
                 }
               ]
             },
             "position": [
-              -968.437,
-              -2283.149,
-              3437.138
+              1835.672,
+              1933.907,
+              2745.64
             ],
             "rcs_dbsm": {
-              "nose": 6.052,
-              "side": 14.162,
-              "tail": 6.43,
-              "top": 17.63
+              "nose": 17.162,
+              "side": 19.9,
+              "tail": 17.63,
+              "top": 23.165
             },
             "target_class": "aircraft",
-            "variant": "fighter",
+            "variant": "transport",
             "velocity": [
-              217.7284,
-              102.0306,
-              -31.6967
+              103.6936,
+              24.9881,
+              1.7076
             ]
           }
         ],
@@ -10740,6 +10767,8 @@
           "valley_width_m": 3129.8
         },
         "tracker": {
+          "confirm_hits": 3,
+          "confirm_window": 48,
           "init_v_std_mps": 400.0,
           "q": 10000.0,
           "tentative_timeout_s": 1.0
@@ -10777,12 +10806,12 @@
           }
         ]
       },
-      "route_group_id": "route-756538394a3daff60a45",
+      "route_group_id": "route-903557dbdd72b54f3525",
       "route_pattern": "converging",
       "salvo_profiles": [
         "jink_dive",
         "steep_dive",
-        "traffic/fighter"
+        "traffic/transport"
       ],
       "scenario_family": "missile_salvo_pilot5",
       "split": "train",
@@ -10795,7 +10824,7 @@
       "target_variants": [
         "terminal_dive",
         "terminal_dive",
-        "fighter"
+        "transport"
       ],
       "target_zones": [
         "Zone A",
@@ -10881,7 +10910,7 @@
             "gain_dbi": 36.0,
             "h_ambient_k": 300.0,
             "h_max_k": 360.0,
-            "heading_deg": 41.7,
+            "heading_deg": 88.55,
             "k_ang": 1.0,
             "k_r": 1.0,
             "k_rdot": 1.0,
@@ -10891,10 +10920,11 @@
             "pd_model": "marcum",
             "pfa": 1e-06,
             "position": [
-              -2212.8,
-              -963.8,
-              11.0
+              -712.8,
+              -5963.8,
+              15.2
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -10922,14 +10952,14 @@
             "r_max_m": 20000.0,
             "r_min_m": 300.0,
             "search_bars_deg": [
-              -1.5,
-              4.5,
-              10.5,
-              16.5,
-              22.5,
-              28.5,
-              34.5,
-              40.5
+              -11.0,
+              -5.0,
+              1.0,
+              7.0,
+              13.0,
+              19.0,
+              25.0,
+              31.0
             ],
             "search_sector_deg": 70.0,
             "snr_good_db": 25.0,
@@ -10966,7 +10996,7 @@
             "gain_dbi": 36.0,
             "h_ambient_k": 300.0,
             "h_max_k": 360.0,
-            "heading_deg": 95.09,
+            "heading_deg": 93.45,
             "k_ang": 1.0,
             "k_r": 1.0,
             "k_rdot": 1.0,
@@ -10976,10 +11006,11 @@
             "pd_model": "marcum",
             "pfa": 1e-06,
             "position": [
-              -712.8,
-              -4463.8,
-              19.0
+              -1212.8,
+              -2463.8,
+              12.7
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -11007,14 +11038,14 @@
             "r_max_m": 20000.0,
             "r_min_m": 300.0,
             "search_bars_deg": [
-              -7.1,
-              -1.1,
-              4.9,
-              10.9,
-              16.9,
-              22.9,
-              28.9,
-              34.9
+              0.0,
+              6.0,
+              12.0,
+              18.0,
+              24.0,
+              30.0,
+              36.0,
+              42.0
             ],
             "search_sector_deg": 70.0,
             "snr_good_db": 25.0,
@@ -11051,7 +11082,7 @@
             "gain_dbi": 36.0,
             "h_ambient_k": 300.0,
             "h_max_k": 360.0,
-            "heading_deg": 111.12,
+            "heading_deg": -94.89,
             "k_ang": 1.0,
             "k_r": 1.0,
             "k_rdot": 1.0,
@@ -11061,10 +11092,11 @@
             "pd_model": "marcum",
             "pfa": 1e-06,
             "position": [
-              1787.2,
-              -3963.8,
-              14.3
+              3037.2,
+              -963.8,
+              19.8
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -11092,12 +11124,14 @@
             "r_max_m": 20000.0,
             "r_min_m": 300.0,
             "search_bars_deg": [
-              13.7,
-              19.7,
-              25.7,
-              31.7,
-              37.7,
-              43.7
+              -1.2,
+              4.8,
+              10.8,
+              16.8,
+              22.8,
+              28.8,
+              34.8,
+              40.8
             ],
             "search_sector_deg": 70.0,
             "snr_good_db": 25.0,
@@ -11128,60 +11162,62 @@
           "radars": [
             {
               "el_min_deg": -20.0,
-              "heading_deg": 41.7,
+              "heading_deg": 88.55,
               "name": "R1",
               "position": [
-                -2212.8,
-                -963.8,
-                11.0
+                -712.8,
+                -5963.8,
+                15.2
               ],
               "search_bars_deg": [
-                -1.5,
-                4.5,
-                10.5,
-                16.5,
-                22.5,
-                28.5,
-                34.5,
-                40.5
+                -11.0,
+                -5.0,
+                1.0,
+                7.0,
+                13.0,
+                19.0,
+                25.0,
+                31.0
               ]
             },
             {
               "el_min_deg": -20.0,
-              "heading_deg": 95.09,
+              "heading_deg": 93.45,
               "name": "R2",
               "position": [
-                -712.8,
-                -4463.8,
-                19.0
+                -1212.8,
+                -2463.8,
+                12.7
               ],
               "search_bars_deg": [
-                -7.1,
-                -1.1,
-                4.9,
-                10.9,
-                16.9,
-                22.9,
-                28.9,
-                34.9
+                0.0,
+                6.0,
+                12.0,
+                18.0,
+                24.0,
+                30.0,
+                36.0,
+                42.0
               ]
             },
             {
               "el_min_deg": -20.0,
-              "heading_deg": 111.12,
+              "heading_deg": -94.89,
               "name": "R3",
               "position": [
-                1787.2,
-                -3963.8,
-                14.3
+                3037.2,
+                -963.8,
+                19.8
               ],
               "search_bars_deg": [
-                13.7,
-                19.7,
-                25.7,
-                31.7,
-                37.7,
-                43.7
+                -1.2,
+                4.8,
+                10.8,
+                16.8,
+                22.8,
+                28.8,
+                34.8,
+                40.8
               ]
             }
           ],
@@ -12071,36 +12107,28 @@
               "motion": {
                 "segments": [
                   {
-                    "duration_s": 3.5,
-                    "model": "CV"
-                  },
-                  {
-                    "duration_s": 10.0,
-                    "model": "CV"
-                  },
-                  {
-                    "duration_s": 9.5,
+                    "duration_s": 23.0,
                     "model": "CV"
                   }
                 ]
               },
               "position": [
-                1992.139,
-                3384.053,
-                1908.903
+                1878.337,
+                -2009.067,
+                222.32
               ],
               "rcs_dbsm": {
-                "nose": 14.234,
-                "side": 17.779,
-                "tail": 13.205,
-                "top": 22.544
+                "nose": 3.816,
+                "side": 14.668,
+                "tail": 4.42,
+                "top": 10.65
               },
               "target_class": "aircraft",
-              "variant": "transport",
+              "variant": "fighter",
               "velocity": [
-                -39.3625,
-                -113.2779,
-                -1.8331
+                35.8034,
+                -202.049,
+                -2.3076
               ]
             }
           ],
@@ -12120,30 +12148,22 @@
             "valley_width_m": 3892.1
           },
           "tracker": {
+            "confirm_hits": 3,
+            "confirm_window": 48,
             "init_v_std_mps": 400.0,
             "q": 10000.0,
             "tentative_timeout_s": 1.0
           },
           "zones": [
             {
-              "height_m": 75.1,
+              "height_m": 162.8,
               "kind": "zone",
               "name": "Zone A",
               "position": [
                 787.2,
                 -963.8
               ],
-              "radius_m": 596.7
-            },
-            {
-              "height_m": 109.6,
-              "kind": "facility",
-              "name": "Facility 1",
-              "position": [
-                -536.5,
-                3846.2
-              ],
-              "radius_m": 298.1
+              "radius_m": 518.4
             }
           ]
         },
@@ -12161,11 +12181,11 @@
         },
         "terrain_seed": 136539715
       },
-      "dataset_episode_id": "ep-000004-0afe92e2a3bb",
+      "dataset_episode_id": "ep-000004-40be95866547",
       "episode_index": 4,
       "episode_seed": 2843344555407308760,
       "generation_status": "planned",
-      "geometry_group_id": "geometry-fc1eeaaafffe9ddcf88f",
+      "geometry_group_id": "geometry-67723cc32a768df110f5",
       "lead_in_s": [
         0.0,
         0.0
@@ -12180,8 +12200,6 @@
           "terminal_dive"
         ],
         [
-          "CV",
-          "CV",
           "CV"
         ]
       ],
@@ -12189,15 +12207,15 @@
       "missile_count": 1,
       "obstacle_profile": "asymmetric",
       "planned_visible_fraction": [
-        0.979,
-        1.0
+        0.915,
+        0.979
       ],
       "planning_attempts": 1,
       "planning_rejections": [],
       "profile_substitutions": [],
       "radar_count": 3,
       "recipe_version": 2,
-      "resolved_configuration_hash": "110111adeba7028ea8638ac8596770d8b8b6c4b3b8d4307e48eb9a4568426b89",
+      "resolved_configuration_hash": "518d0fac5124d09221d67fcc21d867d6ae5a7d8bd549f5d62ef225d39b2fb4fd",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "1-missile single salvo (break_turn_dive), 1 traffic, 3 radar(s) on high ground",
@@ -12216,60 +12234,62 @@
         "radars": [
           {
             "el_min_deg": -20.0,
-            "heading_deg": 41.7,
+            "heading_deg": 88.55,
             "name": "R1",
             "position": [
-              -2212.8,
-              -963.8,
-              11.0
+              -712.8,
+              -5963.8,
+              15.2
             ],
             "search_bars_deg": [
-              -1.5,
-              4.5,
-              10.5,
-              16.5,
-              22.5,
-              28.5,
-              34.5,
-              40.5
+              -11.0,
+              -5.0,
+              1.0,
+              7.0,
+              13.0,
+              19.0,
+              25.0,
+              31.0
             ]
           },
           {
             "el_min_deg": -20.0,
-            "heading_deg": 95.09,
+            "heading_deg": 93.45,
             "name": "R2",
             "position": [
-              -712.8,
-              -4463.8,
-              19.0
+              -1212.8,
+              -2463.8,
+              12.7
             ],
             "search_bars_deg": [
-              -7.1,
-              -1.1,
-              4.9,
-              10.9,
-              16.9,
-              22.9,
-              28.9,
-              34.9
+              0.0,
+              6.0,
+              12.0,
+              18.0,
+              24.0,
+              30.0,
+              36.0,
+              42.0
             ]
           },
           {
             "el_min_deg": -20.0,
-            "heading_deg": 111.12,
+            "heading_deg": -94.89,
             "name": "R3",
             "position": [
-              1787.2,
-              -3963.8,
-              14.3
+              3037.2,
+              -963.8,
+              19.8
             ],
             "search_bars_deg": [
-              13.7,
-              19.7,
-              25.7,
-              31.7,
-              37.7,
-              43.7
+              -1.2,
+              4.8,
+              10.8,
+              16.8,
+              22.8,
+              28.8,
+              34.8,
+              40.8
             ]
           }
         ],
@@ -13159,36 +13179,28 @@
             "motion": {
               "segments": [
                 {
-                  "duration_s": 3.5,
-                  "model": "CV"
-                },
-                {
-                  "duration_s": 10.0,
-                  "model": "CV"
-                },
-                {
-                  "duration_s": 9.5,
+                  "duration_s": 23.0,
                   "model": "CV"
                 }
               ]
             },
             "position": [
-              1992.139,
-              3384.053,
-              1908.903
+              1878.337,
+              -2009.067,
+              222.32
             ],
             "rcs_dbsm": {
-              "nose": 14.234,
-              "side": 17.779,
-              "tail": 13.205,
-              "top": 22.544
+              "nose": 3.816,
+              "side": 14.668,
+              "tail": 4.42,
+              "top": 10.65
             },
             "target_class": "aircraft",
-            "variant": "transport",
+            "variant": "fighter",
             "velocity": [
-              -39.3625,
-              -113.2779,
-              -1.8331
+              35.8034,
+              -202.049,
+              -2.3076
             ]
           }
         ],
@@ -13208,38 +13220,30 @@
           "valley_width_m": 3892.1
         },
         "tracker": {
+          "confirm_hits": 3,
+          "confirm_window": 48,
           "init_v_std_mps": 400.0,
           "q": 10000.0,
           "tentative_timeout_s": 1.0
         },
         "zones": [
           {
-            "height_m": 75.1,
+            "height_m": 162.8,
             "kind": "zone",
             "name": "Zone A",
             "position": [
               787.2,
               -963.8
             ],
-            "radius_m": 596.7
-          },
-          {
-            "height_m": 109.6,
-            "kind": "facility",
-            "name": "Facility 1",
-            "position": [
-              -536.5,
-              3846.2
-            ],
-            "radius_m": 298.1
+            "radius_m": 518.4
           }
         ]
       },
-      "route_group_id": "route-4770306b08f22a77b85b",
+      "route_group_id": "route-0d82a02468454d3645da",
       "route_pattern": "single",
       "salvo_profiles": [
         "break_turn_dive",
-        "traffic/transport"
+        "traffic/fighter/hard_case"
       ],
       "scenario_family": "missile_salvo_pilot5",
       "split": "test",
@@ -13250,7 +13254,7 @@
       "target_count": 2,
       "target_variants": [
         "terminal_dive",
-        "transport"
+        "fighter"
       ],
       "target_zones": [
         "Zone A",
@@ -13267,24 +13271,14 @@
       ],
       "zones": [
         {
-          "height_m": 75.1,
+          "height_m": 162.8,
           "kind": "zone",
           "name": "Zone A",
           "position": [
             787.2,
             -963.8
           ],
-          "radius_m": 596.7
-        },
-        {
-          "height_m": 109.6,
-          "kind": "facility",
-          "name": "Facility 1",
-          "position": [
-            -536.5,
-            3846.2
-          ],
-          "radius_m": 298.1
+          "radius_m": 518.4
         }
       ]
     }
@@ -13316,6 +13310,10 @@
       34.0
     ],
     "episodes": 5,
+    "hard_cases": {
+      "share": 0.3,
+      "tries": 800
+    },
     "master_seed": 20261127,
     "max_track_slots": 4,
     "missile_count": [

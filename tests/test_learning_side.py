@@ -92,6 +92,21 @@ def test_classifier_study_runs_and_splits_by_episode():
     for r in rep["results"]:
         assert 0.0 <= r["macro_f1"] <= 1.0 and 0.0 <= r["ece"] <= 1.0
     assert {r["model"] for r in rep["results"]} >= {"mlp", "gru"}
+    assert 0.0 <= rep["dataset"]["speed_altitude_tree_accuracy"] <= 1.0
+
+
+def test_classifier_study_hard_band_targets_overlap():
+    """Overlap-band episodes: a low, fast fighter and a high cruise missile in the same
+    speed / altitude band, so speed and altitude alone no longer separate the pair."""
+    from src.services import classifier_study as cs
+    rng = np.random.default_rng(0)
+    for cls in ("aircraft", "missile"):
+        variant, (s_lo, s_hi), (a_lo, a_hi) = cs.HARD_BANDS[cls]
+        tgt = cs._hard_target(cls, rng, 40.0)
+        assert tgt is not None and tgt["target_class"] == cls and tgt["variant"] == variant
+        speed = float(np.linalg.norm(tgt["velocity"]))
+        assert s_lo - 30 <= speed <= s_hi + 30          # start state; the band holds for the path median
+        assert 0.0 < tgt["position"][2] <= a_hi + 100
 
 
 def test_ece_of_perfectly_calibrated_predictions_is_zero():

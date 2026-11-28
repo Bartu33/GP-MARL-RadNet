@@ -1,4 +1,4 @@
-"""Physically grounded target classes: UAV, aircraft and missile.
+﻿"""Physically grounded target classes: UAV, aircraft and missile.
 
 Single source of truth for the three target classes used by the dataset
 generator.  Every parameter is tied to a quantity the radar model in
@@ -94,6 +94,22 @@ TARGET_CLASSES: dict[str, dict] = {
                 max_lateral_accel_mps2=10.0, max_turn_rate_rad_s=0.35,
                 rcs_dbsm={"nose": (-15.0, -5.0), "side": (-5.0, 3.0),
                           "tail": (-15.0, -5.0), "top": (0.0, 8.0)},
+                swerling=1,
+            ),
+            # High-speed diving fixed-wing UAV (small fixed-wing or tube-launched airframe, 5-150 kg):
+            # cruise and loiter like a tactical fixed-wing UAV, then a powered terminal dive at 30-50 deg
+            # and 60-90 m/s.  |v_z| is the dive capability; the autopilot keeps the climb rate at a
+            # few m/s (src/services/uav_scenario_service.py).  Never drawn by the class_targets planner
+            # (no MANEUVER_WEIGHTS entry); flown by the UAV scenario planner.
+            "diving_uav": VariantSpec(
+                description="High-speed diving fixed-wing UAV (loiter, then terminal dive)",
+                weight=0.2,
+                speed_range_mps=(20.0, 90.0), speed_typical_mps=(25.0, 50.0),
+                altitude_agl_range_m=(40.0, 2500.0), altitude_agl_typical_m=(150.0, 1200.0),
+                max_climb_rate_mps=60.0, max_long_accel_mps2=6.0,
+                max_lateral_accel_mps2=20.0, max_turn_rate_rad_s=0.5,
+                rcs_dbsm={"nose": (-20.0, -10.0), "side": (-12.0, -3.0),
+                          "tail": (-20.0, -10.0), "top": (-8.0, 2.0)},
                 swerling=1,
             ),
         },

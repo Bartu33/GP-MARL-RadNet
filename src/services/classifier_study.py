@@ -30,6 +30,7 @@ from src.core.scenario import DEFAULTS, _merge
 from src.core.targets import CLASS_NAMES
 from src.models.baselines.policies import make_policy
 from src.models.classifier.features import FEATURE_NAMES, window_features
+from src.services.class_dataset_service import HARD_CASE_BANDS
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA_PATH = ROOT / "data" / "synthetic" / "classifier_study.npz"
@@ -41,8 +42,10 @@ SEQ_NAMES = ["vx", "vy", "vz", "speed", "alt_km", "pos_std_log"]
 
 
 # ---------------------------------------------------------------- dataset
-def _scenario(label: int, rng: np.random.Generator, duration_s: float, n_radars: int = 3) -> dict:
-    """One target, several radars around it at random ranges and bearings."""
+def _scenario(label: int, rng: np.random.Generator, duration_s: float, n_radars: int = 3,
+              target: dict | None = None) -> dict:
+    """One target, several radars around it at random ranges and bearings.  ``target`` is an
+    explicit (already planned) target; by default the environment plans one from the class."""
     radars = []
     for k in range(n_radars):
         bearing = rng.uniform(0, 2 * np.pi) if k == 0 else radars[0]["_b"] + k * 2 * np.pi / n_radars + rng.uniform(-0.4, 0.4)
@@ -55,8 +58,22 @@ def _scenario(label: int, rng: np.random.Generator, duration_s: float, n_radars:
     return _merge(DEFAULTS, {
         "name": "classifier_study", "duration_s": duration_s, "area_radius_m": 3000,
         "radar_defaults": {"fov_az_deg": 60, "search_sector_deg": 120, "r_max_m": 14000},
-        "radars": radars, "targets": [{"target_class": CLASS_NAMES[label]}], "max_track_slots": 3,
+        "radars": radars, "targets": [target or {"target_class": CLASS_NAMES[label]}], "max_track_slots": 3,
     })
+
+
+HARD_BANDS = HARD_CASE_BANDS     # overlap band of the aircraft / missile hard pair (dataset planner's)
+
+
+def _hard_target(class_name: str, rng: np.random.Generator, duration_s: float, tries: int = 800):
+    """A planned target of the class's hard variant whose path lies in HARD_BANDS
+    (the dataset planner's plan_hard_target on flat ground), or None if none is found."""
+    from src.core.env import _cached_terrain
+    from src.services.class_dataset_service import plan_hard_target, resolve_recipe
+    sc = _merge(DEFAULTS, {"duration_s": duration_s})
+    out = plan_hard_target(class_name, rng, _cached_terrain(sc), duration_s, float(sc["dt"]), (0.0, 0.0),
+                           resolve_recipe({})["trajectory"], tries)
+    return None if out is None else out[0]
 
 
 def _sequence(t: np.ndarray, X: np.ndarray, std: np.ndarray) -> np.ndarray:
@@ -103,14 +120,20 @@ def _early(hist, stds, length_s):
     return window_features(t[m], X[m], float(std[m].mean())), _sequence(t[m], X[m], std[m])
 
 
-def generate(n_per_class: int = 40, duration_s: float = 40.0, seed: int = 0, n_radars: int = 3) -> dict:
+def generate(n_per_class: int = 40, duration_s: float = 40.0, seed: int = 0, n_radars: int = 3,
+             hard_frac: float = 0.3) -> dict:
+    """``hard_frac`` of the aircraft and missile episodes fly in the overlap band of
+    HARD_BANDS (``hard`` = True); the others are drawn from the class envelope as usual."""
     rng = np.random.default_rng(seed)
-    out = {k: [] for k in ("feat", "seq", "y", "episode", "source", "radar", "variant")}
+    out = {k: [] for k in ("feat", "seq", "y", "episode", "source", "radar", "variant", "hard")}
     ep = 0
     for label in range(len(CLASS_NAMES)):
         for _ in range(n_per_class):
-            env = RadarNetEnv(_scenario(label, rng, duration_s, n_radars), seed=int(rng.integers(1 << 31)),
-                              local_tracks=True)
+            target = None
+            if CLASS_NAMES[label] in HARD_BANDS and rng.random() < hard_frac:
+                target = _hard_target(CLASS_NAMES[label], rng, duration_s)
+            env = RadarNetEnv(_scenario(label, rng, duration_s, n_radars, target),
+                              seed=int(rng.integers(1 << 31)), local_tracks=True)
             obs, _ = env.reset()
             pol = make_policy("central_greedy")
             pol.reset(env)
@@ -130,6 +153,7 @@ def generate(n_per_class: int = 40, duration_s: float = 40.0, seed: int = 0, n_r
             def add(f, s, src, radar):
                 out["feat"].append(f); out["seq"].append(s); out["y"].append(label); out["episode"].append(ep)
                 out["source"].append(src); out["radar"].append(radar); out["variant"].append(variant)
+                out["hard"].append(target is not None)
 
             for key, tracks in seen.items():
                 for hist, stds in tracks.values():
@@ -165,6 +189,10 @@ def check_dataset(d: dict, test_eps: set) -> dict:
         m = DecisionTreeClassifier(max_depth=2, random_state=0).fit(F[tr, j:j + 1], y[tr])
         stumps[name] = float((m.predict(F[te, j:j + 1]) == y[te]).mean())
     best = max(stumps, key=stumps.get)
+    # speed and altitude together: if this alone is (nearly) perfect, the dataset has no hard cases
+    two = [FEATURE_NAMES.index("speed_mean"), FEATURE_NAMES.index("alt_mean")]
+    m2 = DecisionTreeClassifier(max_depth=3, random_state=0).fit(F[tr][:, two], y[tr])
+    hard = d["hard"][fused] if "hard" in d else np.zeros(len(y), bool)
     means = {CLASS_NAMES[c]: {n: float(F[y == c, j].mean()) for j, n in enumerate(FEATURE_NAMES)
                               if n in ("speed_mean", "acc_mean", "turn_rate_absmean", "alt_mean", "hover_frac")}
              for c in range(len(CLASS_NAMES))}
@@ -176,6 +204,8 @@ def check_dataset(d: dict, test_eps: set) -> dict:
         "episodes_in_train_and_test": int(len(set(ep[tr]) & set(ep[te]))),
         "best_single_feature": best,
         "best_single_feature_accuracy": stumps[best],
+        "speed_altitude_tree_accuracy": float((m2.predict(F[te][:, two]) == y[te]).mean()),
+        "hard_band_episodes": int(len(set(ep[hard]))),
         "class_feature_means": means,
     }
 
@@ -368,13 +398,18 @@ def hard_case_analysis(d: dict, is_te: np.ndarray, models: dict) -> dict:
         tr = (d["source"] == "fused") & ~is_te & np.isin(d["variant"], [a, b])
         te = m.copy(); te[m] = ka | kb
         best = 0.0
-        for j, name in enumerate(FEATURE_NAMES):
+        for j, name in enumerate(FEATURE_NAMES if tr.any() else []):   # pair may be absent from training
             st = DecisionTreeClassifier(max_depth=2, random_state=0).fit(d["feat"][tr, j:j + 1], d["y"][tr])
             acc = float((st.predict(d["feat"][te, j:j + 1]) == d["y"][te]).mean())
             if acc > best:
                 best, row["best_single_feature"] = acc, name
         row["best_single_feature_accuracy"] = best
         out["hard_pairs"].append(row)
+    if "hard" in d:                              # episodes drawn in the HARD_BANDS overlap
+        k = d["hard"][m]
+        if k.any():
+            out["hard_band"] = {"n": int(k.sum()), **{f"{n}_accuracy": float((p[k] == y[k]).mean())
+                                                       for n, p in pred.items()}}
     for length in EARLY_S:
         k = (d["source"] == f"fused_early{length:g}") & is_te
         if not k.any():
@@ -404,6 +439,9 @@ def train_simulation_model(d: dict, path: Path = SIM_MODEL_PATH, seed: int = 0) 
         idx = np.concatenate([rng.choice(idx[d["y"][idx] == c], n_min, replace=False)
                               for c in range(len(CLASS_NAMES))])
     clf = FlightProfileClassifier(window_s=WINDOW_S).fit(d["feat"][idx], d["y"][idx])
+    if path.exists():                    # the simulator's model: keep the previous one to roll back to
+        import shutil
+        shutil.copy2(path, path.with_name(path.stem + ".prev" + path.suffix))
     clf.save(path)
     meta = {"trained_on": "fused tracks of multi-radar episodes (classifier_study)",
             "n_train": int(len(idx)), "windows_per_class": int(n_min)}
@@ -435,7 +473,7 @@ def main():
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     REPORT_PATH.write_text(json.dumps(rep, indent=2))
     print(json.dumps(rep["dataset"], indent=1)[:1500])
-    for key in ("by_variant", "hard_pairs", "early"):
+    for key in ("by_variant", "hard_pairs", "hard_band", "early"):
         if key in rep:
             print(key, json.dumps(rep[key], indent=1))
     for r in rep["results"]:

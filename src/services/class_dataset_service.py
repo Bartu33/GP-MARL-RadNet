@@ -78,6 +78,18 @@ RUGGED_PROFILES = {
                       "relief_height_m": (850.0, 1300.0), "ridge_width_m": (1000.0, 1700.0),
                       "obstacle_profiles": ["sparse", "dense"]},
 }
+# Overlap band of the aircraft / missile hard pair.  The class envelopes overlap there
+# (src/core/target_classes.py), but plain draws rarely land in it: a fighter flies
+# 200-280 m/s below 200 m AGL in under 1 % of draws, so without forcing it every fighter
+# sits far above every cruise missile and altitude alone separates the two classes.
+# class -> (variant, speed band m/s, AGL band m), tested on the median of the planned path.
+HARD_CASE_BANDS = {
+    "aircraft": ("fighter", (200.0, 280.0), (100.0, 200.0)),
+    "missile": ("subsonic_cruise", (200.0, 280.0), (120.0, 200.0)),
+}
+# Opt-in recipe field (absent = plans unchanged): ``share`` of the targets of a class in
+# HARD_CASE_BANDS is planned inside its band; ``tries`` trajectory draws before falling back.
+DEFAULT_HARD_CASES = {"share": 0.3, "tries": 800}
 ROUTE_PATTERNS = ("converging", "diverging", "hub")
 ZONE_NAMES = ("Zone A", "Zone B", "Zone C", "Zone D")
 
@@ -163,7 +175,9 @@ def _merge(base, over):
 
 def resolve_recipe(recipe: dict | None = None) -> dict:
     """Defaults + overrides, with the checks the planner relies on."""
-    r = _merge(DEFAULT_RECIPE, recipe or {})
+    recipe = dict(recipe or {})
+    hard = recipe.pop("hard_cases", None)
+    r = _merge(DEFAULT_RECIPE, recipe)
     if r["recipe_version"] != RECIPE_VERSION:
         raise ValueError(f"recipe_version: expected {RECIPE_VERSION}")
     unknown = set(r) - set(DEFAULT_RECIPE)
@@ -188,6 +202,14 @@ def resolve_recipe(recipe: dict | None = None) -> dict:
         raise ValueError(f"terrain.rugged_profiles: non-empty subset of {list(RUGGED_PROFILES)}")
     if r["missile_focus"] is not None:
         r["missile_focus"] = _resolve_focus(r["missile_focus"], r)
+    if hard is not None:
+        # only present when asked for, so recipes and plan hashes without it stay unchanged
+        h = _merge(DEFAULT_HARD_CASES, hard)
+        if set(h) - set(DEFAULT_HARD_CASES):
+            raise ValueError(f"hard_cases: unsupported fields {sorted(set(h) - set(DEFAULT_HARD_CASES))}")
+        if not (0.0 <= float(h["share"]) <= 1.0) or not (isinstance(h["tries"], int) and h["tries"] >= 1):
+            raise ValueError("hard_cases: share in [0, 1] and a positive integer tries")
+        r["hard_cases"] = h
     return r
 
 
@@ -493,6 +515,25 @@ def plan_target(class_name, rng, terrain, duration, dt, centre, cfg, variant=Non
                      f"{cfg['max_attempts']} attempts ({rejected})")
 
 
+def plan_hard_target(class_name, rng, terrain, duration, dt, centre, cfg, tries=800):
+    """A target of the class's hard variant whose planned path lies in HARD_CASE_BANDS
+    (median speed and AGL), by rejection sampling over :func:`plan_target`.
+
+    Returns (target, info) like plan_target, or None if no draw lands in the band."""
+    variant, (s_lo, s_hi), (a_lo, a_hi) = HARD_CASE_BANDS[class_name]
+    for _ in range(tries):
+        try:
+            target, info = plan_target(class_name, rng, terrain, duration, dt, centre, cfg, variant=variant)
+        except ValueError:
+            continue
+        P = info["trajectory"]
+        speed = float(np.median(np.linalg.norm(np.diff(P, axis=0), axis=1))) * (len(P) - 1) / duration
+        agl = float(np.median(P[:, 2] - terrain.height(P[:, 0], P[:, 1])))
+        if s_lo <= speed <= s_hi and a_lo <= agl <= a_hi:
+            return target, info
+    return None
+
+
 # ---------------------------------------------------------------------------
 # radars and coverage
 # ---------------------------------------------------------------------------
@@ -772,8 +813,15 @@ def plan_class_episodes(recipe: dict | None = None) -> dict:
                                                                    duration, dt, centre)
                         aim = rinfo["anchor"]
                     else:
+                        hard_cfg = r.get("hard_cases")
                         for c in classes:
-                            t, meta = plan_target(c, rng, terrain, duration, dt, centre, r["trajectory"])
+                            planned = None
+                            if hard_cfg and c in HARD_CASE_BANDS and rng.random() < hard_cfg["share"]:
+                                planned = plan_hard_target(c, rng, terrain, duration, dt, centre,
+                                                           r["trajectory"], hard_cfg["tries"])
+                            t, meta = planned or plan_target(c, rng, terrain, duration, dt, centre,
+                                                             r["trajectory"])
+                            meta["hard_case"] = planned is not None
                             targets.append(t)
                             info.append(meta)
                         aim = np.mean([m["trajectory"][len(m["trajectory"]) // 2, :2] for m in info], axis=0)
@@ -833,6 +881,8 @@ def plan_class_episodes(recipe: dict | None = None) -> dict:
         })
         if rugged_profile:
             episodes[-1]["rugged_profile"] = rugged_profile
+        if r.get("hard_cases"):
+            episodes[-1]["hard_case_targets"] = [bool(m.get("hard_case")) for m in info]
         if focus:
             episodes[-1].update({
                 "route_pattern": pattern, "missile_count": classes.count("missile"),
@@ -1068,6 +1118,18 @@ def audit_markdown(audit: dict, plan: dict) -> str:
                      "- Füze–bölge en yakın geçiş (m): " + "; ".join(
                          f"T{t['target_id']} " + ", ".join(f"{k} {v:.0f}" for k, v in t['zone_min_dist_m'].items())
                          for t in e['targets'] if t['zone_min_dist_m'])] if "salvo_profiles" in p else []),
+                  *([f"- Arazi: **{p['terrain_kind']}**, ölçülen kabartı {e['terrain_relief_m']:.0f} m, "
+                     f"süre {sc['duration_s']:g} s"]
+                    + [f"- G{g['group_id']} **{g['group_type']}** {g['size']}× {g['variant']} · "
+                       f"{g.get('behaviour') or g['mission']}"
+                       + (f" · formasyon {g['formation']} (aralık {g['spacing_m']:.0f} m)" if g.get("formation") else "")
+                       + (f" · formasyon değişimi {g['formation_change']['t_s']:.0f} s → {g['formation_change']['to']}"
+                          if g.get("formation_change") else "")
+                       + f" · hedefler {['T%d' % k for k in g['target_ids']]} ({', '.join(g['roles'])})"
+                       + f" · üyeler arası en yakın mesafe {g['min_member_distance_m'] if g['min_member_distance_m'] is not None else '—'} m"
+                       + (" · olaylar " + ", ".join(f"{ev['event']} @{ev['t_s']:.0f} s" for ev in g["events"])
+                          if g.get("events") else "")
+                       for g in p["uav_groups"]] if "uav_groups" in p else []),
                   f"- Radar: {p['radar_count']} — " + ", ".join(
                       f"{r['name']} ({r['position'][0]:.0f}, {r['position'][1]:.0f}) yön {r['heading_deg']:.0f}°"
                       for r in sc["radars"]),
@@ -1077,6 +1139,9 @@ def audit_markdown(audit: dict, plan: dict) -> str:
                   *([f"- Dalış profili: **{p['dive_profile']}**, yaklaşma yönü {p['approach_deg']:.0f}°, "
                      f"başlangıç AGL {p['start_agl_m']:.0f} m, süre {sc['duration_s']:g} s, "
                      f"korunan nokta {p['defended_point']}"] if "dive_profile" in p else []),
+                  *([f"- Örtüşme bandında planlanan hedefler (zor durumlar): "
+                     + (", ".join(f"T{k}" for k, h in enumerate(p["hard_case_targets"]) if h) or "yok")]
+                    if "hard_case_targets" in p else []),
                   "- Arama barları (°): " + "; ".join(f"{r['name']} {r.get('search_bars_deg', sc['radar_defaults'].get('search_bars_deg'))}"
                                                      for r in sc["radars"]),
                   f"- Yanlış alarm raporu: {e['false_alarm_reports']}", "",

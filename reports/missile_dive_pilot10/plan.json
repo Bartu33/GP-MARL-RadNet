@@ -51,6 +51,7 @@
               -3566.0,
               10.8
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -370,7 +371,7 @@
         },
         "terrain_seed": 1719976267
       },
-      "dataset_episode_id": "ep-000000-0b4b55710c1c",
+      "dataset_episode_id": "ep-000000-892a3507bc30",
       "defended_point": [
         -475.3,
         184.0
@@ -397,7 +398,7 @@
       ],
       "radar_count": 1,
       "recipe_version": 2,
-      "resolved_configuration_hash": "f22b342b723c8ac8359863ebd6da289ba5c7d66ff04aad1895755a0f5eca5eef",
+      "resolved_configuration_hash": "052d9c79651398f653d2590894eefd515a7c385d6d45e398b31c7eb5165d90e5",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive steep_dive, 1 radar(s) on high ground around the defended point",
@@ -724,6 +725,7 @@
               -845.3,
               10.0
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -805,6 +807,7 @@
               4404.7,
               10.7
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -888,6 +891,7 @@
               -3345.3,
               15.8
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -1250,7 +1254,7 @@
         },
         "terrain_seed": 515779913
       },
-      "dataset_episode_id": "ep-000001-3967c4d60108",
+      "dataset_episode_id": "ep-000001-643f7f3d8377",
       "defended_point": [
         20.2,
         904.7
@@ -1279,7 +1283,7 @@
       ],
       "radar_count": 3,
       "recipe_version": 2,
-      "resolved_configuration_hash": "c37515874f0241bca2cd9c82cdb0c8940dc7ff77a35a4aaad5322b9cf934df58",
+      "resolved_configuration_hash": "4ecf35874719ec6833c5813daef93647765f01e51ec1371db6b17b3c06d5fd73",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive shallow_dive, 3 radar(s) on high ground around the defended point",
@@ -1650,6 +1654,7 @@
               -2280.2,
               14.4
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -1733,6 +1738,7 @@
               -6280.2,
               12.8
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -2133,7 +2139,7 @@
         },
         "terrain_seed": 1152926702
       },
-      "dataset_episode_id": "ep-000002-e9e66d53560c",
+      "dataset_episode_id": "ep-000002-358b5d947b9b",
       "defended_point": [
         74.5,
         219.8
@@ -2161,7 +2167,7 @@
       ],
       "radar_count": 2,
       "recipe_version": 2,
-      "resolved_configuration_hash": "41269f6dfdb7196b5e25e07ed7b9e36887cd40855287b706b46333449695ebeb",
+      "resolved_configuration_hash": "08937a6e510993096f14962ad8e7118efcca55759dc16c90419c78387fcac14d",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive jink_dive, 2 radar(s) on high ground around the defended point",
@@ -2570,6 +2576,7 @@
               -4264.0,
               14.1
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -2652,6 +2659,7 @@
               6486.0,
               19.7
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -3083,7 +3091,7 @@
         },
         "terrain_seed": 927140522
       },
-      "dataset_episode_id": "ep-000003-dcdcf5028b0b",
+      "dataset_episode_id": "ep-000003-41deddb8c27f",
       "defended_point": [
         1285.3,
         -14.0
@@ -3113,7 +3121,7 @@
       ],
       "radar_count": 2,
       "recipe_version": 2,
-      "resolved_configuration_hash": "1a2c5bbe866b07ead093cdeba1bb3969fe96c4ae2c5a55f5cc4b84ede17394b6",
+      "resolved_configuration_hash": "54d65d6661a65073fc89076b1ce0c8ad4ce4f40d4c1c317c71cca473fdb7c32b",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive dive_pullout, 2 radar(s) on high ground around the defended point",
@@ -3552,6 +3560,7 @@
               -5212.2,
               16.4
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -3635,6 +3644,7 @@
               -5212.2,
               12.2
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -3717,6 +3727,7 @@
               1287.8,
               14.0
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -4116,7 +4127,7 @@
         },
         "terrain_seed": 1486814370
       },
-      "dataset_episode_id": "ep-000004-99f9de356f9d",
+      "dataset_episode_id": "ep-000004-c8d1d3ee8084",
       "defended_point": [
         -357.8,
         -712.2
@@ -4146,7 +4157,7 @@
       ],
       "radar_count": 3,
       "recipe_version": 2,
-      "resolved_configuration_hash": "d3f788e6d4b7b712f5d0843980b6887c935d3557beaccfe6cc3533603b6d1a5c",
+      "resolved_configuration_hash": "7654f18b0897d4ed5a0a41013be711a85296cfe3bda22c62fa211933efca3592",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive weave_dive, 3 radar(s) on high ground around the defended point",
@@ -4553,6 +4564,7 @@
               -6378.4,
               8.7
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -5679,7 +5691,7 @@
         },
         "terrain_seed": 1483967609
       },
-      "dataset_episode_id": "ep-000005-7304b0202c49",
+      "dataset_episode_id": "ep-000005-9f47edee5320",
       "defended_point": [
         -1105.0,
         -628.4
@@ -5706,7 +5718,7 @@
       ],
       "radar_count": 1,
       "recipe_version": 2,
-      "resolved_configuration_hash": "67dff16035dc8cbb0010eebca8b447e7e094d8f509ad2006fb7d89445ab1a973",
+      "resolved_configuration_hash": "40cf225e9acfda3b5d11fe72acb1c056a492c78bb787caf8b4aeb9cf8e02caf7",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive popup_dive, 1 radar(s) on high ground around the defended point",
@@ -6844,6 +6856,7 @@
               -2232.8,
               16.7
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -6927,6 +6940,7 @@
               1767.2,
               13.9
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -7899,7 +7913,7 @@
         },
         "terrain_seed": 731186680
       },
-      "dataset_episode_id": "ep-000006-005bf5b62b6d",
+      "dataset_episode_id": "ep-000006-882540e30ca4",
       "defended_point": [
         -1178.4,
         517.2
@@ -7926,7 +7940,7 @@
       ],
       "radar_count": 2,
       "recipe_version": 2,
-      "resolved_configuration_hash": "3532e964ad2be4f3eef8fbd75763d78db65450b8a0b9c17e87a50dc6a3ac1837",
+      "resolved_configuration_hash": "430ca59f06ab38eb8c1968675634616811259da2c1c8af593e66e1c09c95db55",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive barrel_roll_dive, 2 radar(s) on high ground around the defended point",
@@ -8906,6 +8920,7 @@
               -3428.8,
               14.5
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -10068,7 +10083,7 @@
         },
         "terrain_seed": 786453471
       },
-      "dataset_episode_id": "ep-000007-e2987d073df1",
+      "dataset_episode_id": "ep-000007-c02b367ac425",
       "defended_point": [
         -605.8,
         821.2
@@ -10097,7 +10112,7 @@
       ],
       "radar_count": 1,
       "recipe_version": 2,
-      "resolved_configuration_hash": "02f057cdbc7b107ebaa14ede0e0f9c7afc75ac4a41f35a38d0e9d28d5d6823f3",
+      "resolved_configuration_hash": "e3a9142e45c870cbb60e7721536e769cac1190d82e38f45fc75b6be520d60879",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive dogleg_serpentine, 1 radar(s) on high ground around the defended point",
@@ -11271,6 +11286,7 @@
               -4301.0,
               11.1
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -11354,6 +11370,7 @@
               -801.0,
               13.5
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -11436,6 +11453,7 @@
               -2051.0,
               16.2
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -12610,7 +12628,7 @@
         },
         "terrain_seed": 1648914755
       },
-      "dataset_episode_id": "ep-000008-eb8d5c023b50",
+      "dataset_episode_id": "ep-000008-2f0f1811d68a",
       "defended_point": [
         -844.4,
         -51.0
@@ -12642,7 +12660,7 @@
       ],
       "radar_count": 3,
       "recipe_version": 2,
-      "resolved_configuration_hash": "2f0d04a7b2d6f503a749ee566e7a516e9e70a5657fa1a40a6704d53f8054d6a8",
+      "resolved_configuration_hash": "0b5dee90b3f578572b1ac4ff7ceb72b8325d74d0f448cd6853b7c62ab9d707eb",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive break_turn_dive, 3 radar(s) on high ground around the defended point",
@@ -13824,6 +13842,7 @@
               57.0,
               12.2
             ],
+            "prf_m_of_n": 2,
             "prf_stagger_hz": [
               14000.0,
               16000.0,
@@ -14617,7 +14636,7 @@
         },
         "terrain_seed": 1599255847
       },
-      "dataset_episode_id": "ep-000009-bd678e845729",
+      "dataset_episode_id": "ep-000009-d0ab9588473f",
       "defended_point": [
         353.0,
         -193.0
@@ -14643,7 +14662,7 @@
       ],
       "radar_count": 1,
       "recipe_version": 2,
-      "resolved_configuration_hash": "3f0c09f423f02ec64c2d493924b458ce647cce6f25662f34d78bc5804093396b",
+      "resolved_configuration_hash": "f0109ab303415d018f741c841acd56daecfb940e535e5a1eaa818c8f92a7d0fe",
       "resolved_scenario": {
         "area_radius_m": 12000.0,
         "description": "missile/terminal_dive random_jink_dive, 1 radar(s) on high ground around the defended point",

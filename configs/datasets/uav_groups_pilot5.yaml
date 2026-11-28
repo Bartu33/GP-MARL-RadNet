@@ -1,0 +1,23 @@
+﻿# UAV-only pilot: 5 episodes, every target a UAV (label 0) flown by its variant autopilot.
+#   variants  multirotor, fixed_wing, diving_uav (src/core/target_classes.py)
+#   groups    solo (one UAV on a mission), leader_follower (formation: v / echelon / line_abreast /
+#             trail / diamond, optional formation change), swarm (leaderless flocking: flock_transit,
+#             flock_loiter, split, encircle, converging_descent)
+#   missions  multirotor: waypoint_hover, poi_orbit, grid_survey, hover_stare
+#             fixed_wing: waypoint_transit, orbit_loiter, racetrack, lawnmower_survey
+#             diving_uav: waypoint_transit, orbit_loiter, loiter_descent
+# Unset fields take DEFAULT_RECIPE of src/services/uav_scenario_service.py.
+#
+#   python scripts/produce_class_targets_dataset.py --recipe configs/datasets/uav_groups_pilot5.yaml \
+#       --output data/processed/uav_groups_pilot5 --report reports/uav_groups_pilot5
+kind: uav_groups
+recipe_version: 2
+dataset_name: uav_groups_pilot5
+master_seed: 20261201
+episodes: 5
+duration_s: [60.0, 90.0]
+group_count: [1, 2]
+max_targets: 8
+max_track_slots: 8
+radar_count: [1, 3]
+split_ratios: {train: 0.60, validation: 0.20, test: 0.20}

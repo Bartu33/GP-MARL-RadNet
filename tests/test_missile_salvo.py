@@ -23,6 +23,25 @@ def test_recipe_checks():
     with pytest.raises(ValueError):
         resolve_recipe({"missile_count": [1, 4]})
     assert "weave_dive" not in resolve_recipe({})["profiles"]
+    assert "hard_cases" not in resolve_recipe({})                       # opt-in only
+    assert resolve_recipe({"hard_cases": {"share": 0.5}})["hard_cases"]["share"] == 0.5
+    with pytest.raises(ValueError, match="hard_cases"):
+        resolve_recipe({"hard_cases": {"share": -0.1}})
+
+
+def test_hard_case_traffic_flies_in_the_overlap_band():
+    from src.services.class_dataset_service import HARD_CASE_BANDS
+    variant, (s_lo, s_hi), (a_lo, a_hi) = HARD_CASE_BANDS["aircraft"]
+    p = plan_salvo_episodes({"episodes": 5, "master_seed": 20261127, "hard_cases": {"share": 1.0}})
+    hard = [(e, k) for e in p["episodes"] for k, prof in enumerate(e["salvo_profiles"]) if prof.endswith("/hard_case")]
+    assert hard
+    for e, k in hard:
+        sc = e["resolved_scenario"]
+        t, terrain = sc["targets"][k], _cached_terrain(sc)
+        assert (t["target_class"], t["variant"]) == ("aircraft", variant)
+        P, V = propagate(t["position"], t["velocity"], t["motion"], sc["duration_s"])
+        assert s_lo <= np.median(np.linalg.norm(V, axis=1)) <= s_hi
+        assert a_lo <= np.median(P[:, 2] - terrain.height(P[:, 0], P[:, 1])) <= a_hi
 
 
 def test_salvo_targets_follow_their_variant_and_end_together(plan):

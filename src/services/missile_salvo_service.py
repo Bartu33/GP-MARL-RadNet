@@ -45,8 +45,8 @@ from src.core.env import _cached_terrain
 from src.core.scenario import scenario_snapshot, validate_scenario
 from src.core.target_classes import RCS_ASPECTS, TARGET_CLASSES, variant_spec
 from src.services.class_dataset_service import (
-    CHECK_STEP_S, GRID_MARGIN_M, RECIPE_VERSION, RUGGED_PROFILES, _effective_radar, _inside_grid,
-    check_trajectory, plan_target, propagate,
+    CHECK_STEP_S, GRID_MARGIN_M, HARD_CASE_BANDS, RECIPE_VERSION, RUGGED_PROFILES, _effective_radar, _inside_grid,
+    check_trajectory, plan_hard_target, plan_target, propagate, resolve_recipe as class_resolve_recipe,
 )
 from src.services.missile_dive_service import (
     EVASIVE_PROFILES, PROFILES as DIVE_SERVICE_PROFILES, _Autopilot, _bars, _candidate_sites, _dir, _heading_to,
@@ -119,7 +119,9 @@ def _merge(base, over):
 
 
 def resolve_recipe(recipe=None):
-    r = _merge(DEFAULT_RECIPE, recipe or {})
+    recipe = dict(recipe or {})
+    hard = recipe.pop("hard_cases", None)      # opt-in, see class_dataset_service.DEFAULT_HARD_CASES
+    r = _merge(DEFAULT_RECIPE, recipe)
     if r["recipe_version"] != RECIPE_VERSION:
         raise ValueError(f"recipe_version: expected {RECIPE_VERSION}")
     if set(r) - set(DEFAULT_RECIPE):
@@ -139,6 +141,9 @@ def resolve_recipe(recipe=None):
         raise ValueError("radar_count: 1 <= lo <= hi <= 3")
     if sum(Fraction(str(r["split_ratios"][s])) for s in SPLITS) != 1:
         raise ValueError("split_ratios: must sum to 1")
+    if hard is not None:
+        # the class planner's rules; only present when asked for, so plan hashes stay unchanged otherwise
+        r["hard_cases"] = class_resolve_recipe({"hard_cases": hard})["hard_cases"]
     return r
 
 
@@ -596,12 +601,19 @@ def plan_salvo_episodes(recipe=None):
                     infos.append(info)
                 needs = [r["coverage"]["min_visible_fraction_low_level"] if i["profile"] in LOW_LEVEL
                          else r["coverage"]["min_visible_fraction"] for i in infos]
+                hard_cfg = r.get("hard_cases")
                 for _ in range(n_other):
                     cls = ("uav", "aircraft")[int(rng.integers(2))]
-                    t, meta = plan_target(cls, rng, terrain, total, dt, tuple(points[0]),
-                                          {"cpa_radius_m": 5000.0, "segments": [1, 3], "max_attempts": 300})
+                    t_cfg = {"cpa_radius_m": 5000.0, "segments": [1, 3], "max_attempts": 300}
+                    planned = None
+                    if hard_cfg and cls in HARD_CASE_BANDS and rng.random() < hard_cfg["share"]:
+                        # low, fast fighter in the cruise missiles' speed / altitude band
+                        planned = plan_hard_target(cls, rng, terrain, total, dt, tuple(points[0]), t_cfg,
+                                                   hard_cfg["tries"])
+                    t, meta = planned or plan_target(cls, rng, terrain, total, dt, tuple(points[0]), t_cfg)
                     targets.append(t)
-                    infos.append({"profile": f"traffic/{t['variant']}", "maneuvers": meta["maneuvers"],
+                    infos.append({"profile": f"traffic/{t['variant']}" + ("/hard_case" if planned else ""),
+                                  "maneuvers": meta["maneuvers"],
                                   "trajectory": meta["trajectory"], "lead_in_s": 0.0, "zone": None,
                                   "approach_deg": None})
                     needs.append(r["coverage"]["min_visible_fraction_traffic"])

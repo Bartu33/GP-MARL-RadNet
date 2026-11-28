@@ -103,6 +103,27 @@ def test_planned_trajectories_respect_envelopes(plan):
                         or t["variant"] == "multirotor"
 
 
+def test_hard_cases_are_opt_in_and_land_in_the_overlap_band(plan):
+    from src.services.class_dataset_service import HARD_CASE_BANDS
+    assert "hard_cases" not in plan["recipe"]              # absent: recipe (and plan hashes) unchanged
+    assert all("hard_case_targets" not in e for e in plan["episodes"])
+    hard = plan_class_episodes({"episodes": 2, "master_seed": 4, "target_count": [1, 1],
+                                "class_weights": {"uav": 0.0, "aircraft": 0.0, "missile": 1.0},
+                                "hard_cases": {"share": 1.0}})
+    _validate_plan(hard)
+    variant, (s_lo, s_hi), (a_lo, a_hi) = HARD_CASE_BANDS["missile"]
+    for e in hard["episodes"]:
+        assert e["hard_case_targets"] == [True]
+        sc = e["resolved_scenario"]
+        terrain, t = _cached_terrain(sc), sc["targets"][0]
+        assert t["variant"] == variant
+        P, V = propagate(t["position"], t["velocity"], t["motion"], sc["duration_s"])
+        assert s_lo <= np.median(np.linalg.norm(V, axis=1)) <= s_hi
+        assert a_lo <= np.median(P[:, 2] - terrain.height(P[:, 0], P[:, 1])) <= a_hi
+    with pytest.raises(ValueError, match="hard_cases"):
+        plan_class_episodes({"episodes": 1, "hard_cases": {"share": 2.0}})
+
+
 def test_generate_and_audit(tmp_path):
     small = plan_class_episodes({"episodes": 2, "master_seed": 5})
     manifest = generate_dataset(small, tmp_path / "ds")

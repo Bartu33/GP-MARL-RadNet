@@ -4,3 +4,6 @@ recipe_version: 2
 dataset_name: missile_salvo_pilot5
 master_seed: 20261127
 episodes: 5
+# 30 % of aircraft traffic planned as low, fast fighters in the cruise missiles' speed-altitude band
+# (class_dataset_service.HARD_CASE_BANDS); without it altitude alone separates aircraft from missiles.
+hard_cases: {share: 0.3}

@@ -267,7 +267,7 @@ with tab_scen:
 
         v_opt = st.radio("Visualization Mode", ["3-D WebGL View", "2-D Top-Down View (Plotly)"], horizontal=True, key="scen_v_opt")
         if v_opt == "3-D WebGL View":
-            viewer3d.render(viewer_payload_data, height=620)
+            viewer3d.render(viewer_payload_data, height=1080)
             st.caption("3-D Interactive View: Left click drag = orbit · Right click drag = pan · Wheel = zoom. "
                        "In Replay mode, detections and tracks are played back directly from records.")
         else:
@@ -604,13 +604,27 @@ with tab_cls:
     with right:
         import json
         study_path = ROOT / "models" / "metadata" / "classifier_study.json"
-        rows = json.loads(study_path.read_text())["results"] if study_path.exists() else []
+        study_rep = json.loads(study_path.read_text()) if study_path.exists() else {}
+        rows = study_rep.get("results", [])
         gbm = next((r for r in rows if r["model"] == "gbm" and r["train_on"] == r["test_on"] == "fused"
                     and "confusion" in r and len(r["confusion"]) == len(CLASS_NAMES)), None)
         if gbm:
             st.caption(f"Simulator classifier (GBM, fused tracks) on held-out episodes: {gbm['n']} windows · "
                        f"macro-F1 {gbm['macro_f1']:.2f} · balanced accuracy {gbm['balanced_accuracy']:.2f}")
             st.plotly_chart(plots.confusion(gbm["confusion"], CLASS_SHORT), width="stretch")
+            # read the matrix against how easy the dataset is: speed + altitude alone, and the overlap band
+            two = study_rep.get("dataset", {}).get("speed_altitude_tree_accuracy")
+            band = study_rep.get("hard_band")
+            notes = []
+            if two is not None:
+                notes.append(f"speed + altitude alone (depth-3 tree): {two:.0%}")
+            if band:
+                notes.append(f"aircraft / missile overlap band ({band['n']} windows): GBM {band['gbm_accuracy']:.0%}")
+            elif two is not None:
+                notes.append("no overlap-band episodes in this study")
+            if notes:
+                st.caption(" · ".join(notes) + (" – the classes barely overlap, so a near-perfect matrix "
+                                                 "says little" if two is not None and two >= 0.99 else ""))
         st.plotly_chart(plots.trajectories_3d(sample_class_trajectories(), "One sample trajectory per class (30 s)"),
                         width="stretch")
 
