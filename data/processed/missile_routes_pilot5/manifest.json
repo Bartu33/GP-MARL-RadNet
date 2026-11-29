@@ -16,7 +16,7 @@
         "transitions": 60,
         "truth": 122
       },
-      "cpu_time_s": 0.21237931399999965,
+      "cpu_time_s": 0.171875,
       "dataset_episode_id": "ep-000000-d35912e0daf7",
       "episode_index": 0,
       "episode_preview": {
@@ -62,23 +62,23 @@
       "episode_seed": 4474440346618437414,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "85160002dd339bbeceb2ee3cbbe62ca4d4049fe1af2915793c3d8faccde90de0",
-        "records.npz": "bc42feb257c19619aee1e2c5087f5630a54609cf9a2c9e1f1b0539ce5ec0e00e"
+        "metadata.json": "a212e2a674e10972f8e175d70c622c98961d99ede341be533f218cdb657c5468",
+        "records.npz": "2f11d54384e481a9946852b1a65fe794076ae06737cbb90b9a025c5f36e5db36"
       },
       "generation_status": "completed",
       "master_seed": 20261125,
-      "output_bytes": 72128,
+      "output_bytes": 72662,
       "output_paths": {
         "metadata.json": "train/ep-000000-d35912e0daf7/metadata.json",
         "records.npz": "train/ep-000000-d35912e0daf7/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "582f8e35e0efa918fa3c8343d2e26aed8e3ae2c8dc24eed216441c087fa62a21",
-      "runtime_episode_id": "18eb039e2c96e8cb-7f73452d27b0-1",
+      "runtime_episode_id": "18ec8865dc5f11c4-1e9cd6cf950-1",
       "scenario_family": "missile_routes_pilot5",
       "split": "train",
       "terrain_group_id": "terrain-ca63ac6f10b261484d3a",
-      "wall_time_s": 0.21566309999991518
+      "wall_time_s": 0.29165469999998095
     },
     {
       "counts": {
@@ -95,7 +95,7 @@
         "transitions": 60,
         "truth": 183
       },
-      "cpu_time_s": 0.2169242760000003,
+      "cpu_time_s": 0.21875,
       "dataset_episode_id": "ep-000001-5bd9a94dd1c7",
       "episode_index": 1,
       "episode_preview": {
@@ -146,23 +146,23 @@
       "episode_seed": 7967058699555305636,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "2598da07ead653af76b5543d04490ccb4cb4c562630af315214b27ade750c2c4",
-        "records.npz": "e10201a050a6246ac2b875ad0e4e5d8881d6322255cdeba106c45e4b1ad9bcfd"
+        "metadata.json": "b011f34ff9235db763cbbe955f61bc1d7026fe2a169c2410ceb05fc8470a9fde",
+        "records.npz": "d880c58d9b79fc510763a95a1fcce7ff5023d1f89a474720800a24e2830a0e2f"
       },
       "generation_status": "completed",
       "master_seed": 20261125,
-      "output_bytes": 59755,
+      "output_bytes": 60196,
       "output_paths": {
         "metadata.json": "train/ep-000001-5bd9a94dd1c7/metadata.json",
         "records.npz": "train/ep-000001-5bd9a94dd1c7/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "bd5571a4510bc41ffe699fe2a0c6933fc266bab52962e30335fc82d73108f03b",
-      "runtime_episode_id": "18eb039e399c5ab4-7f734527fed0-1",
+      "runtime_episode_id": "18ec8865ededa068-1e9cdeab690-1",
       "scenario_family": "missile_routes_pilot5",
       "split": "train",
       "terrain_group_id": "terrain-6aa03f9821ab40cc11cc",
-      "wall_time_s": 0.22027801699994143
+      "wall_time_s": 0.25498430000016015
     },
     {
       "counts": {
@@ -179,7 +179,7 @@
         "transitions": 60,
         "truth": 183
       },
-      "cpu_time_s": 0.3655317020000002,
+      "cpu_time_s": 0.296875,
       "dataset_episode_id": "ep-000002-a5562e3d4bcb",
       "episode_index": 2,
       "episode_preview": {
@@ -230,23 +230,23 @@
       "episode_seed": 8689893069832811935,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "759124639419c2d8c4d713bd332df3d7c071e74e884ead98265750ab0bfa4155",
-        "records.npz": "767bb6e36ee62ac0a91a3e0d6c3fe8a918d47f045cee457cfa1b575af4605ff0"
+        "metadata.json": "4ce9c9b3e78e1799a4b111a5d0dfba668de30ce1bb983ac2d838643605bd39bf",
+        "records.npz": "63d9688ee1257dd533b0056c7f787242a7fc643048cc261b7a3636484235be7c"
       },
       "generation_status": "completed",
       "master_seed": 20261125,
-      "output_bytes": 101995,
+      "output_bytes": 102601,
       "output_paths": {
         "metadata.json": "validation/ep-000002-a5562e3d4bcb/metadata.json",
         "records.npz": "validation/ep-000002-a5562e3d4bcb/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "65382c879bf29e849384a0c29af5932e134e06731d2b0f9ac5a2bf8c8e834e2b",
-      "runtime_episode_id": "18eb039e46df8509-7f734527fed0-1",
+      "runtime_episode_id": "18ec8865fd5ff438-1e9cd6cdc10-1",
       "scenario_family": "missile_routes_pilot5",
       "split": "validation",
       "terrain_group_id": "terrain-cfc763d547cdd9e254a4",
-      "wall_time_s": 0.3683655510000108
+      "wall_time_s": 0.4362058000001525
     },
     {
       "counts": {
@@ -263,7 +263,7 @@
         "transitions": 60,
         "truth": 122
       },
-      "cpu_time_s": 0.1638160469999992,
+      "cpu_time_s": 0.15625,
       "dataset_episode_id": "ep-000003-2ad4bc8fcf50",
       "episode_index": 3,
       "episode_preview": {
@@ -309,23 +309,23 @@
       "episode_seed": 4724209572628961330,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "b3e410b68a69e0560d0e0167b6f854c65d69e701251a0b6beb3225467028d9cb",
-        "records.npz": "4a0db20610d844ed5301b81d079e153c555d4fceadff9fde4e50b4ca39f7c22a"
+        "metadata.json": "9213e28bc04615d6420e2ecfde6f63f0559306e6c3d80146a32ce693651eff5d",
+        "records.npz": "bbf031c4676bb0b1a8a743c88d5a5ab9b74df19848480283883ec1122bc22e2c"
       },
       "generation_status": "completed",
       "master_seed": 20261125,
-      "output_bytes": 62295,
+      "output_bytes": 62707,
       "output_paths": {
         "metadata.json": "train/ep-000003-2ad4bc8fcf50/metadata.json",
         "records.npz": "train/ep-000003-2ad4bc8fcf50/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "5550d8e11e96477ba1fe4c8f5e553104dd63fd1b9a23fb9443427cae8a5cf367",
-      "runtime_episode_id": "18eb039e5cbcba01-7f734527fed0-1",
+      "runtime_episode_id": "18ec88661747e9dc-1e9cd6cdc10-1",
       "scenario_family": "missile_routes_pilot5",
       "split": "train",
       "terrain_group_id": "terrain-e393d1ddbd35be461db4",
-      "wall_time_s": 0.16567915999996785
+      "wall_time_s": 0.18383059999996476
     },
     {
       "counts": {
@@ -342,7 +342,7 @@
         "transitions": 60,
         "truth": 183
       },
-      "cpu_time_s": 0.32590530300000076,
+      "cpu_time_s": 0.28125,
       "dataset_episode_id": "ep-000004-1ef44b816c84",
       "episode_index": 4,
       "episode_preview": {
@@ -393,33 +393,33 @@
       "episode_seed": 7859925214371535490,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "031ce3562faf981341be385e9f2e9a506f926c9a6491153a97c71f2cc04f6515",
-        "records.npz": "81b44c684dd7262b8aa5c72cbbe4939b15810448a1d436f4a11708cc4fc4fa45"
+        "metadata.json": "29990beb9925c237584ab1ffaa9ddba1911cd30a579a07b5d408dd69b6a4df87",
+        "records.npz": "25bfca986262d122c853c4ceb97759feef5a611283fae006de60cdb37056a57c"
       },
       "generation_status": "completed",
       "master_seed": 20261125,
-      "output_bytes": 94763,
+      "output_bytes": 95270,
       "output_paths": {
         "metadata.json": "test/ep-000004-1ef44b816c84/metadata.json",
         "records.npz": "test/ep-000004-1ef44b816c84/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "6e6ed7638adeb3d0989f5e7923ab412f4498d929f1674b63d78b29d0b447e9ec",
-      "runtime_episode_id": "18eb039e66bad721-7f734527fed0-1",
+      "runtime_episode_id": "18ec88662290d844-1e9cbec7950-1",
       "scenario_family": "missile_routes_pilot5",
       "split": "test",
       "terrain_group_id": "terrain-24fa72485e053c0fcaab",
-      "wall_time_s": 0.3288472519999459
+      "wall_time_s": 0.4215306999999484
     }
   ],
   "generation_status": "completed",
   "last_run": {
-    "cpu_time_s": 1.287053545000001,
+    "cpu_time_s": 1.125,
     "skipped_verified": 0,
-    "wall_time_s": 1.305314779000014
+    "wall_time_s": 1.6007759999997688
   },
   "manifest_schema_version": 1,
-  "numpy_version": "2.5.5",
+  "numpy_version": "1.26.4",
   "plan_hash": "72f39f86886e476f236fd657999bb11c61a06827f886e6e353f541eda45f87da",
   "policy_name": "central_greedy",
   "recipe_hash": "e2837a6eec4679468f7487c3228b4e1e81d4e18dacee317eb17c3f74399c5baf",

@@ -67,12 +67,12 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 1 — R1 (-5941, 728) yön -4°
 - Planlanan görünürlük oranı: [0.7, 0.84, 1.0]
 - Arama barları (°): R1 [-8.1, -2.1, 3.9, 9.9, 15.9, 21.9, 27.9, 33.9]
-- Yanlış alarm raporu: 9
+- Yanlış alarm raporu: 8
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 879 / 934 / 981 | 277 / 7863 / 8655 | -708.4 / -409.9 / 0.0 | 0.00 / 9.80 / 19.98 | 0.0 / 0.0 / 11.9 | -7.2 / -3.5 / 1.9 | 2 {0: 2} | 4% | 2% | 14.5 / 24.5 | 18.3 / 20.3 / 22.4 | 847 / 863 / 880 | tamam |
-| T1 | missile/terminal_dive (L2) | cruise+push_over+dive | 765 / 784 / 804 | 316 / 7828 / 8783 | -718.3 / -432.0 / 0.0 | 0.00 / 0.00 / 10.02 | 0.0 / 0.0 / 0.0 | -4.0 / -0.2 / 4.1 | 4 {0: 4} | 8% | 27% | 17.5 / 18.5 | 25.0 / 42.6 / 50.7 | 530 / 645 / 664 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 879 / 934 / 981 | 277 / 7863 / 8655 | -708.4 / -409.9 / 0.0 | 0.00 / 9.80 / 19.98 | 0.0 / 0.0 / 11.9 | -7.2 / -3.5 / 1.9 | 5 {0: 5} | 10% | 39% | 14.5 / 15.5 | 18.3 / 31.1 / 39.1 | 719 / 847 / 880 | tamam |
+| T1 | missile/terminal_dive (L2) | cruise+push_over+dive | 765 / 784 / 804 | 316 / 7828 / 8783 | -718.3 / -432.0 / 0.0 | 0.00 / 0.00 / 10.02 | 0.0 / 0.0 / 0.0 | -4.0 / -0.2 / 4.1 | 4 {0: 4} | 8% | 29% | 17.0 / 18.0 | 23.2 / 35.3 / 48.7 | 557 / 658 / 675 | tamam |
 | T2 | aircraft/transport (L1) | CV+CA | 107 / 110 / 127 | 1611 / 1970 / 2702 | 1.7 / 1.7 / 1.7 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | 19.6 / 19.7 / 19.8 | 11 {0: 11} | 22% | 80% | 4.5 / 5.5 | 21.5 / 55.8 / 62.6 | 105 / 106 / 122 | tamam |
 
 ## ep-000004-40be95866547 (test)

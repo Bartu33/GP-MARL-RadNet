@@ -16,7 +16,7 @@
         "transitions": 43,
         "truth": 44
       },
-      "cpu_time_s": 0.078125,
+      "cpu_time_s": 0.109375,
       "dataset_episode_id": "ep-000000-892a3507bc30",
       "episode_index": 0,
       "episode_preview": {
@@ -57,23 +57,23 @@
       "episode_seed": 981352733223189955,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "bcc76945f94b2bc0a19808947c34698acc4027b583c1edf15c9c7bae9b09e056",
-        "records.npz": "f1733c76e69cc86d7a00819b00eb3ca0186be892e2fe587b3691f9d066993541"
+        "metadata.json": "b07a6b97cf3b3d46b2686c02c11604f5f3b77741c430930b4ef994b17e1d154e",
+        "records.npz": "a7d2d8e9b83beea02913908895ba6940dae2bc4c52b5c2fa18302478ab4865de"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 39911,
+      "output_bytes": 39944,
       "output_paths": {
         "metadata.json": "train/ep-000000-892a3507bc30/metadata.json",
         "records.npz": "train/ep-000000-892a3507bc30/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "052d9c79651398f653d2590894eefd515a7c385d6d45e398b31c7eb5165d90e5",
-      "runtime_episode_id": "18ec556c90acc284-269d4d90790-1",
+      "runtime_episode_id": "18ec8862300ca204-27b93ddc390-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-138bdddcb879765cd62a",
-      "wall_time_s": 0.08003869999993185
+      "wall_time_s": 0.1279143000001568
     },
     {
       "counts": {
@@ -90,7 +90,7 @@
         "transitions": 39,
         "truth": 40
       },
-      "cpu_time_s": 0.109375,
+      "cpu_time_s": 0.140625,
       "dataset_episode_id": "ep-000001-643f7f3d8377",
       "episode_index": 1,
       "episode_preview": {
@@ -131,23 +131,23 @@
       "episode_seed": 8847162655112714363,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "ad56ec1742be2d1e41fa3ee4bf321ef25bdf4fca062fa3c9c903c07d53c95f92",
-        "records.npz": "e302d23188f1702c350660c891f0c75c3b8e922c37d0447e1dc9572c2902b176"
+        "metadata.json": "3bf93041f7a079c47d428ac76fde2930878d5ae04ff3a36df931d4753e2c55a2",
+        "records.npz": "27a3fa303bc2d6fccb094e9023f78b290350ce390c11edbcff64c44f86bcd7aa"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 62109,
+      "output_bytes": 62139,
       "output_paths": {
         "metadata.json": "train/ep-000001-643f7f3d8377/metadata.json",
         "records.npz": "train/ep-000001-643f7f3d8377/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "4ecf35874719ec6833c5813daef93647765f01e51ec1371db6b17b3c06d5fd73",
-      "runtime_episode_id": "18ec556c95a8f208-269d4dbd350-1",
+      "runtime_episode_id": "18ec886237ef1a88-27b93ccd510-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-a5ccda598e7f089c4d57",
-      "wall_time_s": 0.13006700000005367
+      "wall_time_s": 0.20937469999989844
     },
     {
       "counts": {
@@ -205,23 +205,23 @@
       "episode_seed": 2839217834615208678,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "f719093be745b18f7e391ec17e6a0a8705b33f9d6e59093713666e9942a77a7d",
-        "records.npz": "4c8b55168c5a917f647ded4b67b67ac3733cae09bf25d0f5e514825c1d85e5e2"
+        "metadata.json": "77461237fba7174df467327bda64b6635ceabc64ecab6b50650fcec1bec4abc8",
+        "records.npz": "2f04676ca970dac27519b2843488e7ab19c89f6fae5988715a3117802324afa0"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 66089,
+      "output_bytes": 66115,
       "output_paths": {
         "metadata.json": "validation/ep-000002-358b5d947b9b/metadata.json",
         "records.npz": "validation/ep-000002-358b5d947b9b/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "08937a6e510993096f14962ad8e7118efcca55759dc16c90419c78387fcac14d",
-      "runtime_episode_id": "18ec556c9d7544a0-269d4c8bb50-1",
+      "runtime_episode_id": "18ec8862448b3c7c-27b93f02d90-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "validation",
       "terrain_group_id": "terrain-5f7bd297e29944aaee23",
-      "wall_time_s": 0.12719279999873834
+      "wall_time_s": 0.20339179999973567
     },
     {
       "counts": {
@@ -238,7 +238,7 @@
         "transitions": 56,
         "truth": 57
       },
-      "cpu_time_s": 0.125,
+      "cpu_time_s": 0.171875,
       "dataset_episode_id": "ep-000003-41deddb8c27f",
       "episode_index": 3,
       "episode_preview": {
@@ -279,23 +279,23 @@
       "episode_seed": 2021612141065252849,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "4ebb3f084a2537571409fc0dac99c104677074549db15791e40000398b163344",
-        "records.npz": "5f6cd919ddca4436f58563487cecaa4cfb14e7a8938beedf33441caece2a23cf"
+        "metadata.json": "96c686fa9eaf9f12726e681b495cad985861e7ba5761b49fb3c96f73acb6cf45",
+        "records.npz": "cc8734fe4e0e887324e9e4351e8271aed3a706b4dedda2b65ea1d00c583a33f4"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 72715,
+      "output_bytes": 72742,
       "output_paths": {
         "metadata.json": "train/ep-000003-41deddb8c27f/metadata.json",
         "records.npz": "train/ep-000003-41deddb8c27f/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "54d65d6661a65073fc89076b1ce0c8ad4ce4f40d4c1c317c71cca473fdb7c32b",
-      "runtime_episode_id": "18ec556ca5299e80-269d4971c50-1",
+      "runtime_episode_id": "18ec886250ea9454-27b9392c790-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-fd3147a063a4e0c0c000",
-      "wall_time_s": 0.13627869999982067
+      "wall_time_s": 0.21163990000013655
     },
     {
       "counts": {
@@ -312,7 +312,7 @@
         "transitions": 59,
         "truth": 60
       },
-      "cpu_time_s": 0.15625,
+      "cpu_time_s": 0.171875,
       "dataset_episode_id": "ep-000004-c8d1d3ee8084",
       "episode_index": 4,
       "episode_preview": {
@@ -353,23 +353,23 @@
       "episode_seed": 1968543107530850384,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "88efa613803dc4dc0849220afa4aed537b289c1112f1465bfb33f8df7360891b",
-        "records.npz": "79f191fb48f25caf2dda5d2ba40314ba6d58cee7356765801b81c18e433c1ee1"
+        "metadata.json": "d6caec1ecede95527a023527fb78a41c616e08971dff0e749ffe822bc989b855",
+        "records.npz": "12db6e322f91e17d67cc7262a4e816e44f2c2c7c96a05bda7a798d19871cf0d1"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 69305,
+      "output_bytes": 69331,
       "output_paths": {
         "metadata.json": "test/ep-000004-c8d1d3ee8084/metadata.json",
         "records.npz": "test/ep-000004-c8d1d3ee8084/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "7654f18b0897d4ed5a0a41013be711a85296cfe3bda22c62fa211933efca3592",
-      "runtime_episode_id": "18ec556cad8b9740-269d4c0ef10-1",
+      "runtime_episode_id": "18ec88625db6e82c-27b93b179d0-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "test",
       "terrain_group_id": "terrain-9168e1b16a5c7fad5aa9",
-      "wall_time_s": 0.17346739999993588
+      "wall_time_s": 0.25859559999980775
     },
     {
       "counts": {
@@ -386,7 +386,7 @@
         "transitions": 46,
         "truth": 47
       },
-      "cpu_time_s": 0.09375,
+      "cpu_time_s": 0.125,
       "dataset_episode_id": "ep-000005-9f47edee5320",
       "episode_index": 5,
       "episode_preview": {
@@ -427,23 +427,23 @@
       "episode_seed": 7811404089209716848,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "6cc51762d270e81596153eb5a3f29cdf536ab570c60d537f3867880c167cd98e",
+        "metadata.json": "f79e8bba130d058a730726b829893978fa84bf911a329ef130e7789a12e025f1",
         "records.npz": "c964025da7045151dbfcd99c5bea9817af1f5a4b65a64a1a11d29f6f99116e16"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 66571,
+      "output_bytes": 66603,
       "output_paths": {
         "metadata.json": "train/ep-000005-9f47edee5320/metadata.json",
         "records.npz": "train/ep-000005-9f47edee5320/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "40cf225e9acfda3b5d11fe72acb1c056a492c78bb787caf8b4aeb9cf8e02caf7",
-      "runtime_episode_id": "18ec556cb80ea374-269d4dca850-1",
+      "runtime_episode_id": "18ec88626d785980-27b92eff850-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-8dd94ddbe9a4b641148a",
-      "wall_time_s": 0.09465040000031877
+      "wall_time_s": 0.1428313999999773
     },
     {
       "counts": {
@@ -460,7 +460,7 @@
         "transitions": 37,
         "truth": 38
       },
-      "cpu_time_s": 0.09375,
+      "cpu_time_s": 0.078125,
       "dataset_episode_id": "ep-000006-882540e30ca4",
       "episode_index": 6,
       "episode_preview": {
@@ -501,23 +501,23 @@
       "episode_seed": 6312162142688795087,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "1c6f3bb7469a3c8301d9e9d58ba50a4560cbbfce90035d71df09dd94ba8b95c2",
-        "records.npz": "731f27674f202ab98688867fb82e1730cbcc1083e872a9ea9cdcb77f76675cf6"
+        "metadata.json": "319aca2be463751dd5f8cd47614e3f40c281d1411238ba4730d525180c5a026f",
+        "records.npz": "56bfa527fec2c932abb0ec182ee33862a9f9cbfbfb10db18f084e50d17b0fc60"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 70766,
+      "output_bytes": 70803,
       "output_paths": {
         "metadata.json": "train/ep-000006-882540e30ca4/metadata.json",
         "records.npz": "train/ep-000006-882540e30ca4/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "430ca59f06ab38eb8c1968675634616811259da2c1c8af593e66e1c09c95db55",
-      "runtime_episode_id": "18ec556cbdcc773c-269d3c8b0d0-1",
+      "runtime_episode_id": "18ec886276286818-27b93582810-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-a31b72813d07cd96c95f",
-      "wall_time_s": 0.1089854000001651
+      "wall_time_s": 0.1705416999998306
     },
     {
       "counts": {
@@ -534,7 +534,7 @@
         "transitions": 48,
         "truth": 49
       },
-      "cpu_time_s": 0.078125,
+      "cpu_time_s": 0.109375,
       "dataset_episode_id": "ep-000007-c02b367ac425",
       "episode_index": 7,
       "episode_preview": {
@@ -575,23 +575,23 @@
       "episode_seed": 7972923293989885002,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "a2014c0bb4af3f54c68084c2de34656241c7edbdd46f4de0735f20e6f4b13675",
-        "records.npz": "d0f90e0dae1f8e1c784292a183721f73a00bae4f20892ec070bf0752e6a1d8c3"
+        "metadata.json": "461a11edbda4206c069e78c0efa0c7d5309b423cd1513af3b347f555302076f2",
+        "records.npz": "aeeacfae919a3724cd19cfd285a58b7ff8c04c3e4224026b9efb4295ae9f6392"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 72387,
+      "output_bytes": 72418,
       "output_paths": {
         "metadata.json": "train/ep-000007-c02b367ac425/metadata.json",
         "records.npz": "train/ep-000007-c02b367ac425/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "e3a9142e45c870cbb60e7721536e769cac1190d82e38f45fc75b6be520d60879",
-      "runtime_episode_id": "18ec556cc47854e8-269d4c8be50-1",
+      "runtime_episode_id": "18ec8862807f28d8-27b931cb4d0-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-acbf52e82b6890a2934b",
-      "wall_time_s": 0.09861980000096082
+      "wall_time_s": 0.1560285999998996
     },
     {
       "counts": {
@@ -608,7 +608,7 @@
         "transitions": 46,
         "truth": 47
       },
-      "cpu_time_s": 0.15625,
+      "cpu_time_s": 0.171875,
       "dataset_episode_id": "ep-000008-2f0f1811d68a",
       "episode_index": 8,
       "episode_preview": {
@@ -649,29 +649,29 @@
       "episode_seed": 401321463970757208,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "9bd5c1b2589c04f62337cb5c5731ec100bc9270868e2ac49ea69d6399de44bd2",
-        "records.npz": "b3a6914960f504eef1ad7d58904cc8035898f10af1791e2e3317317e94918215"
+        "metadata.json": "edbf27b867566461bb4b645ca79aede31503a25fb43812eca3b20f75d2a5a400",
+        "records.npz": "e816ec7980abdc8dbe41cdd78911f8dea132432928db7ca034a08c5fee3067e7"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 94228,
+      "output_bytes": 94262,
       "output_paths": {
         "metadata.json": "validation/ep-000008-2f0f1811d68a/metadata.json",
         "records.npz": "validation/ep-000008-2f0f1811d68a/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "0b5dee90b3f578572b1ac4ff7ceb72b8325d74d0f448cd6853b7c62ab9d707eb",
-      "runtime_episode_id": "18ec556cca7e7480-269d4c3a590-1",
+      "runtime_episode_id": "18ec886289f860b4-27b93d7e450-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "validation",
       "terrain_group_id": "terrain-d3049dcaf53219a7988f",
-      "wall_time_s": 0.1684904000012466
+      "wall_time_s": 0.2551331999998183
     },
     {
       "counts": {
         "annotations": 10,
         "communication": 10,
-        "confirmed_track_rows": 52,
+        "confirmed_track_rows": 54,
         "deliveries": 10,
         "fused_track_rows": 41,
         "radar_resources": 30,
@@ -682,7 +682,7 @@
         "transitions": 30,
         "truth": 31
       },
-      "cpu_time_s": 0.0625,
+      "cpu_time_s": 0.078125,
       "dataset_episode_id": "ep-000009-d0ab9588473f",
       "episode_index": 9,
       "episode_preview": {
@@ -723,30 +723,30 @@
       "episode_seed": 2068404718060261862,
       "error_reason": null,
       "file_sha256": {
-        "metadata.json": "88b81ed933d72a66dad7660eac13bcc3bb9fbcfcbb6b1d453b8fec7d4d813a50",
-        "records.npz": "131ad7a4e412904a5568d0743b68d6f198588ad3e90909627ee0186008f6edc1"
+        "metadata.json": "57d3a7d5d77c11147d75135023792ff4ce6a61b45a9b3e1ffefd27d488fedbe1",
+        "records.npz": "3c66c5c3f7ca86ba136ef5a5e1507375b422fa083a7cf3934d675a7d1b3f44f2"
       },
       "generation_status": "completed",
       "master_seed": 20261124,
-      "output_bytes": 54150,
+      "output_bytes": 54257,
       "output_paths": {
         "metadata.json": "train/ep-000009-d0ab9588473f/metadata.json",
         "records.npz": "train/ep-000009-d0ab9588473f/records.npz"
       },
       "recipe_version": 2,
       "resolved_configuration_hash": "f0109ab303415d018f741c841acd56daecfb940e535e5a1eaa818c8f92a7d0fe",
-      "runtime_episode_id": "18ec556cd4896764-269d5e4ab90-1",
+      "runtime_episode_id": "18ec8862993f7f30-27b94ef9350-1",
       "scenario_family": "missile_dive_pilot10",
       "split": "train",
       "terrain_group_id": "terrain-dc0bac23f2153098e7ea",
-      "wall_time_s": 0.08014529999854858
+      "wall_time_s": 0.12288680000028762
     }
   ],
   "generation_status": "completed",
   "last_run": {
-    "cpu_time_s": 1.09375,
+    "cpu_time_s": 1.28125,
     "skipped_verified": 0,
-    "wall_time_s": 1.2186403000014252
+    "wall_time_s": 1.8878752000000532
   },
   "manifest_schema_version": 1,
   "numpy_version": "1.26.4",

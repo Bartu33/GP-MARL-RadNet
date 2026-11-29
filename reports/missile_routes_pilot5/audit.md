@@ -1,6 +1,6 @@
 # Hedef sınıfları pilot dataset denetimi
 
-Dataset: `data`  
+Dataset: `data/processed/missile_routes_pilot5`  
 Tüm kontrolleri geçen hedef: **13 / 13**
 
 Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/core/target_classes.py` ile aynı kaynaktan.
@@ -94,6 +94,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 |---|---|---|---|---|---|
 | uav/multirotor | 0–20 | 30–400 | 8 | 0.8 | 57.3 |
 | uav/fixed_wing | 18–62 | 100–1500 | 5 | 1.0 | 20.1 |
+| uav/diving_uav | 20–90 | 40–2500 | 60 | 2.0 | 28.6 |
 | aircraft/transport | 80–200 | 300–4000 | 15 | 0.6 | 3.4 |
 | aircraft/fighter | 120–320 | 100–4000 | 60 | 8.2 | 20.1 |
 | missile/subsonic_cruise | 200–280 | 30–200 | 20 | 4.1 | 8.6 |

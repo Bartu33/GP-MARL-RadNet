@@ -3,7 +3,8 @@
 o_t = [ {tau_j}_{j=1..K}, {rho_i}_{i=1..N}, Q_t, last answers ]
 
 * ``tracks``  (K x len(TRACK_FEATURES)): summary tau_j of the fused tracks, in
-  the same order as ``env.slots`` (confirmed first, then the most uncertain);
+  the same order as ``env.slots`` (stable slots: a track keeps its slot while it
+  stays in the table; the table holds the confirmed, then the most uncertain tracks);
 * ``radars``  (N x len(RADAR_FEATURES)): summary rho_i of every radar, incl.
   its local scheduler's queue and its answers to the last requests;
 * ``quality`` (N x K x len(QUALITY_FEATURES)): expected service quality of

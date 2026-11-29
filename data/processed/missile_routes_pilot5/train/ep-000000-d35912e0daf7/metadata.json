@@ -54,7 +54,7 @@
         "position": [
           -4550.7,
           2742.3,
-          901.6902397310905
+          901.6902397310904
         ],
         "prf_m_of_n": 2,
         "prf_stagger_hz": [
@@ -406,7 +406,7 @@
     "split": "train",
     "terrain_group_id": "terrain-ca63ac6f10b261484d3a"
   },
-  "episode_id": "18eb039e2c96e8cb-7f73452d27b0-1",
+  "episode_id": "18ec8865dc5f11c4-1e9cd6cf950-1",
   "label_space": "target_classes_v1",
   "local_tracks_enabled": true,
   "measurement_order": [
@@ -422,6 +422,7 @@
     "fused_radar_id": -1,
     "missing_truth_id": -1
   },
+  "slot_assignment": "stable",
   "state_order": [
     "px_m",
     "py_m",

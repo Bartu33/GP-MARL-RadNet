@@ -44,6 +44,7 @@ from src.models.classifier.classifier import accumulate
 from src.models.tracking.tracker import TrackManager
 
 SLOT_FEATURES = 12
+SLOT_ASSIGNMENT = "stable"          # recorded in episode metadata; see _update_slots
 OWN_FEATURES = 6 + 4 + 2           # resources + mode one-hot + (online, time fraction)
 REPORT_FINAL_STATUSES = ("outage_suppressed", "bandwidth_dropped", "packet_lost",
                          "sharing_withheld", "delivered")
@@ -229,6 +230,9 @@ class RadarNetEnv(ParallelEnv):
                     # or the legacy 4-class behaviour labels (legacy_behaviour_v1)
                     "label_space": ("target_classes_v1" if any(s.target_class for s in self.targets)
                                     else "legacy_behaviour_v1"),
+                    # meaning of action 2+k: "stable" = a track keeps slot k while it stays in the
+                    # table (_update_slots); records without it re-sorted the table every step
+                    "slot_assignment": SLOT_ASSIGNMENT,
                 },
                 **{key: [] for key in ("states", "truth", "reports", "annotations", "tracks", "transitions",
                                        "communication", "deliveries", "radar_resources", "reward_terms")},
@@ -525,11 +529,25 @@ class RadarNetEnv(ParallelEnv):
         return RadarAction(mode, beam=(meas[1], meas[2]))
 
     def _update_slots(self):
-        """Shared, ordered track table: confirmed tracks first, then the most
-        uncertain.  The same ordering is shown to every agent so that
-        "slot k" means the same track for everyone."""
-        trs = sorted(self.tracker.tracks, key=lambda t: (not t.confirmed, -t.ekf.pos_std))
-        self.slots = (trs[: self.K] + [None] * self.K)[: self.K]
+        """Shared track table with stable slots.  Which tracks get a slot is
+        unchanged: the K first by (confirmed first, then the most uncertain).
+        A track keeps its slot as long as it stays in the table; new entries
+        take the freed slots in that priority order.  So "slot k" means the
+        same track for every agent *and* from one step to the next -- before,
+        the table was re-sorted every step and a slot pointed to another live
+        track in roughly a quarter to 40 % of the steps, so "action 2+k" kept
+        changing meaning under the agent."""
+        chosen = sorted(self.tracker.tracks, key=lambda t: (not t.confirmed, -t.ekf.pos_std))[: self.K]
+        by_id = {t.id: t for t in chosen}
+        prev = getattr(self, "slots", None) or [None] * self.K
+        slots = [by_id.get(t.id) if t is not None else None for t in prev[: self.K]]
+        slots += [None] * (self.K - len(slots))
+        placed = {t.id for t in slots if t is not None}
+        free = (k for k in range(self.K) if slots[k] is None)
+        for t in chosen:
+            if t.id not in placed:
+                slots[next(free)] = t
+        self.slots = slots
 
     def _update_channels(self):
         for i, (p, st) in enumerate(zip(self.radar_params, self.radar_states)):

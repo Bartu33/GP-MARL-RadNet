@@ -123,7 +123,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+random_jinks | 756 / 757 / 865 | 497 / 4042 / 4239 | -599.8 / -122.9 / 0.0 | 0.00 / 4.52 / 26.09 | 0.0 / 0.8 / 10.2 | -5.1 / -3.3 / 3.0 | 6 {0: 6} | 20% | 43% | 1.0 / 2.5 | 18.0 / 23.1 / 39.5 | 631 / 677 / 700 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+random_jinks | 756 / 757 / 865 | 497 / 4042 / 4239 | -599.8 / -122.9 / 0.0 | 0.00 / 4.52 / 26.09 | 0.0 / 0.8 / 10.2 | -5.1 / -3.3 / 3.0 | 6 {0: 6} | 20% | 63% | 1.0 / 2.0 | 21.4 / 30.2 / 44.9 | 618 / 694 / 800 | tamam |
 
 ## Varyant bantları (referans)
 

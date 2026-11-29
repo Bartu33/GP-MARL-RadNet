@@ -361,7 +361,7 @@
     "split": "train",
     "terrain_group_id": "terrain-6aa03f9821ab40cc11cc"
   },
-  "episode_id": "18eb039e399c5ab4-7f734527fed0-1",
+  "episode_id": "18ec8865ededa068-1e9cdeab690-1",
   "label_space": "target_classes_v1",
   "local_tracks_enabled": true,
   "measurement_order": [
@@ -377,6 +377,7 @@
     "fused_radar_id": -1,
     "missing_truth_id": -1
   },
+  "slot_assignment": "stable",
   "state_order": [
     "px_m",
     "py_m",

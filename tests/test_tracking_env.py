@@ -146,3 +146,27 @@ def test_fast_class_targets_get_a_trajectory_for_long_episodes():
         assert env.targets[0].variant == "supersonic"
         while env.agents:
             env.step({a: 1 for a in env.agents})
+
+
+def test_track_keeps_its_slot_while_in_the_table():
+    """Slot k must mean the same track from step to step (stable action meaning);
+    the set of tracks in the table is still the K first by (confirmed, uncertainty)."""
+    from src.models.baselines.policies import make_policy
+    env = RadarNetEnv(load_scenario("multi_target"), seed=1)
+    obs, _ = env.reset(seed=1)
+    pol = make_policy("central_greedy")
+    pol.reset(env)
+    prev, kept, moved = None, 0, 0
+    while env.agents:
+        obs, *_ = env.step(pol.act(env, obs))
+        ids = [t.id if t is not None else None for t in env.slots]
+        chosen = sorted(env.tracker.tracks, key=lambda t: (not t.confirmed, -t.ekf.pos_std))[: env.K]
+        assert {t.id for t in chosen} == {i for i in ids if i is not None}
+        assert len([i for i in ids if i is not None]) == len(set(i for i in ids if i is not None))
+        if prev:
+            for k, i in enumerate(prev):
+                if i is not None and i in ids:
+                    kept += 1
+                    moved += ids[k] != i
+        prev = ids
+    assert kept > 50 and moved == 0      # a track still in the table never changes slot

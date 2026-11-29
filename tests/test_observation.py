@@ -105,8 +105,10 @@ def test_quality_mask_matches_coverage():
 
 def test_information_gain_larger_for_uncertain_tracks():
     env, _ = _env()
+    # a coverable track whose gain feature is not already saturated at 1 (slot order carries no meaning)
     i, tr = next((i, tr) for tr in env.slots if tr is not None
-                 for i in range(env.n_radars) if ob._coverable(env.radar_params[i], tr))
+                 for i in range(env.n_radars) if ob._coverable(env.radar_params[i], tr)
+                 and ob.service_quality(env, i, tr)[0][3] < 1.0)
     q0, _ = ob.service_quality(env, i, tr)
     P0 = tr.ekf.P.copy()
     tr.ekf.P = P0 * 25.0                         # 5x larger position / velocity sigma

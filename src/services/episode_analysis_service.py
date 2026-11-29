@@ -292,6 +292,10 @@ def replay_episode(records: dict) -> dict:
                                  or n_reports != reports_by_step.get(tr["step_index"], 0)):
             mismatch = {"step_index": tr["step_index"], "recorded_reward": rec_reward, "replayed_reward": got,
                         "recorded_reports": reports_by_step.get(tr["step_index"], 0), "replayed_reports": n_reports}
+    if mismatch is not None and meta.get("slot_assignment") != env.episode_records["metadata"]["slot_assignment"]:
+        # recorded actions are slot indices: under another slot rule they point to other tracks
+        mismatch["reason"] = ("recorded with an older slot rule (track table re-sorted every step); "
+                              "regenerate the dataset with the current code")
     out = {
         "verified": mismatch is None, "mismatch": mismatch, "policy_name": policy_name,
         "policy_actions_match": (float(np.mean(policy_match)) if policy_match else None),
