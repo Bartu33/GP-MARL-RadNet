@@ -217,6 +217,16 @@ def visible(meas, p: RadarParams) -> bool:
             and np.deg2rad(p.el_min_deg) <= e <= np.deg2rad(p.el_max_deg))
 
 
+def in_coverage(p: RadarParams, tr) -> bool:
+    """Can radar ``p`` look at this track?  ``tr``: a track (anything with a state
+    ``x`` [p, v] in ENU) or such a state vector.  The single coverage test of the
+    project (range, field of view, elevation; :func:`visible`): the scheduler, the
+    dispatcher, the observation and the baselines all use it, so the centre never
+    sends a request the radar rejects as out of coverage for another reason."""
+    x = tr if isinstance(tr, np.ndarray) else tr.x
+    return visible(geo.measure(x[:3], x[3:], p.pos, p.heading), p)
+
+
 def resource_vector(s: RadarState, p: RadarParams, profile_dwell_max: float) -> np.ndarray:
     """Normalised resource observation s_resource of Eq. (57)."""
     h_margin = 1 - np.clip((s.heat_k - p.h_ambient_k) / (p.h_max_k - p.h_ambient_k), 0, 1)  # Eq. (54)

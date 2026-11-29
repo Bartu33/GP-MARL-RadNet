@@ -15,13 +15,13 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 3 — R1 (4125, 72) yön 158°, R2 (-4875, 3322) yön -139°, R3 (3375, -4928) yön 123°
 - Planlanan görünürlük oranı: [1.0, 0.956, 1.0]
 - Arama barları (°): R1 [6.5, 12.5, 18.5, 24.5, 30.5, 36.5, 42.5]; R2 [7.2, 13.2, 19.2, 25.2, 31.2, 37.2, 43.2, 49.2]; R3 [3.6, 9.6, 15.6, 21.6, 27.6, 33.6]
-- Yanlış alarm raporu: 20
+- Yanlış alarm raporu: 19
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+break_turn+boost_reacquire+dive+dive_break+terminal_dive | 762 / 884 / 1008 | 619 / 9323 / 10019 | -849.8 / -456.1 / 0.0 | 0.00 / 9.47 / 26.20 | 0.0 / 8.0 / 16.9 | -6.5 / -0.2 / 5.2 | 4 {0: 2, 2: 2} | 9% | 5% | 11.0 / 21.5 | 20.0 / 25.5 / 53.1 | 372 / 509 / 601 | tamam |
-| T1 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 775 / 807 / 932 | 604 / 8084 / 8538 | -772.4 / -382.3 / 0.0 | 0.00 / 13.28 / 25.74 | 0.0 / 2.7 / 15.5 | -7.4 / -0.6 / 4.3 | 6 {0: 3, 2: 3} | 14% | 14% | 8.5 / 9.5 | 18.0 / 29.3 / 52.8 | 332 / 610 / 699 | tamam |
-| T2 | uav/fixed_wing (L0) | CT+CT | 38 / 38 / 38 | 702 / 722 / 743 | 1.1 / 1.1 / 1.1 | 0.62 / 0.62 / 0.68 | 9.2 / 9.2 / 10.1 | -11.5 / -1.8 / 1.4 | 7 {2: 7} | 16% | 45% | 11.5 / 12.5 | 40.9 / 52.9 / 54.7 | 10 / 22 / 36 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+break_turn+boost_reacquire+dive+dive_break+terminal_dive | 762 / 884 / 1008 | 619 / 9323 / 10019 | -849.8 / -456.1 / 0.0 | 0.00 / 9.47 / 26.20 | 0.0 / 8.0 / 16.9 | -6.5 / -0.2 / 5.2 | 4 {0: 3, 2: 1} | 9% | 9% | 11.0 / 12.5 | 20.0 / 24.3 / 31.5 | 424 / 622 / 813 | tamam |
+| T1 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 775 / 807 / 932 | 604 / 8084 / 8538 | -772.4 / -382.3 / 0.0 | 0.00 / 13.28 / 25.74 | 0.0 / 2.7 / 15.5 | -7.4 / -0.6 / 4.3 | 4 {0: 3, 2: 1} | 9% | 9% | 8.5 / 9.5 | 18.0 / 31.1 / 34.9 | 393 / 593 / 699 | tamam |
+| T2 | uav/fixed_wing (L0) | CT+CT | 38 / 38 / 38 | 702 / 722 / 743 | 1.1 / 1.1 / 1.1 | 0.62 / 0.62 / 0.68 | 9.2 / 9.2 / 10.1 | -11.5 / -1.8 / 1.4 | 4 {2: 4} | 9% | 45% | 11.5 / 12.5 | 40.9 / 47.0 / 52.8 | 7 / 35 / 36 | tamam |
 
 ## ep-000001-e5db5bd3df07 (train)
 - Arazi: valley_sinuous_pass / asymmetric / snowy_highlands
@@ -71,7 +71,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+random_jinks | 818 / 835 / 940 | 516 / 3000 / 3333 | -685.8 / -58.0 / 0.0 | 0.00 / 2.52 / 26.08 | 0.0 / 1.0 / 17.1 | -7.5 / -3.8 / 2.9 | 5 {0: 2, 1: 3} | 18% | 32% | 8.0 / 10.0 | 16.3 / 25.7 / 40.0 | 324 / 685 / 853 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+random_jinks | 818 / 835 / 940 | 516 / 3000 / 3333 | -685.8 / -58.0 / 0.0 | 0.00 / 2.52 / 26.08 | 0.0 / 1.0 / 17.1 | -7.5 / -3.8 / 2.9 | 5 {0: 2, 1: 3} | 14% | 39% | 8.0 / 9.0 | 20.0 / 34.0 / 40.7 | 551 / 759 / 853 | tamam |
 | T1 | uav/multirotor (L0) | hover+hover | 0 / 0 / 20 | 44 / 50 / 50 | -0.0 / -0.0 / 2.2 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -21.0 / -18.9 / -13.9 | 0 {} | 0% | 0% | — / — | — | — | tamam |
 
 ## ep-000004-9fc81360d82a (test)
@@ -90,7 +90,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 841 / 877 / 877 | 179 / 2260 / 6548 | -620.7 / -506.5 / 0.0 | 0.00 / 0.00 / 17.52 | 0.0 / 0.0 / 0.0 | -7.4 / -0.1 / 3.9 | 6 {0: 3, 1: 3} | 16% | 51% | 5.0 / 6.0 | 23.9 / 33.7 / 42.8 | 618 / 704 / 837 | tamam |
 | T1 | missile/terminal_dive (L2) | terrain_follow+dogleg_turn+serpentine+pop_up+dive | 512 / 636 / 639 | 35 / 416 / 873 | -339.1 / 0.9 / 313.8 | 0.11 / 11.10 / 26.26 | 0.0 / 0.0 / 16.8 | -3.8 / -2.0 / 3.1 | 2 {0: 2} | 5% | 0% | 7.5 / — | 35.1 / 39.9 / 44.8 | 464 / 474 / 484 | tamam |
-| T2 | missile/supersonic (L2) | terrain_follow+terminal_weave | 608 / 610 / 611 | 52 / 87 / 105 | 0.0 / 19.2 / 26.4 | 0.02 / 0.31 / 10.66 | 0.0 / 0.0 / 9.8 | -6.5 / -3.0 / 3.2 | 7 {0: 7} | 19% | 57% | 7.5 / 8.5 | 20.7 / 28.7 / 43.9 | 521 / 576 / 584 | tamam |
+| T2 | missile/supersonic (L2) | terrain_follow+terminal_weave | 608 / 610 / 611 | 52 / 87 / 105 | 0.0 / 19.2 / 26.4 | 0.02 / 0.31 / 10.66 | 0.0 / 0.0 / 9.8 | -6.5 / -3.0 / 3.2 | 8 {0: 8} | 22% | 57% | 7.5 / 8.5 | 20.7 / 32.2 / 43.9 | 495 / 560 / 584 | tamam |
 
 ## ep-000005-0c32ce8c4f59 (train)
 - Arazi: valley_linear_canyon / sparse / green_forest_valley
@@ -120,12 +120,12 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 3 — R1 (3450, 4749) yön -168°, R2 (700, 6499) yön 6°, R3 (-2800, -1501) yön 41°
 - Planlanan görünürlük oranı: [0.817, 1.0]
 - Arama barları (°): R1 [6.0, 12.0, 18.0, 24.0, 30.0, 36.0, 42.0, 48.0]; R2 [4.8, 10.8, 16.8, 22.8, 28.8, 34.8, 40.8, 46.8]; R3 [-18.0, -12.0, -6.0, 0.0, 6.0, 12.0, 18.0, 24.0]
-- Yanlış alarm raporu: 22
+- Yanlış alarm raporu: 20
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 796 / 834 / 834 | 96 / 4129 / 8074 | -678.6 / -192.0 / 0.0 | 0.00 / 0.00 / 16.12 | 0.0 / 0.0 / 0.0 | -6.4 / -1.6 / 2.9 | 5 {1: 4, 2: 1} | 8% | 25% | 13.0 / 14.0 | 22.1 / 41.8 / 55.4 | 519 / 662 / 743 | tamam |
-| T1 | uav/fixed_wing (L0) | CV | 35 / 35 / 35 | 427 / 451 / 454 | 2.0 / 2.0 / 2.0 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -5.4 / -4.2 / -1.6 | 11 {0: 11} | 19% | 93% | 1.5 / 2.5 | 29.2 / 51.7 / 55.6 | 1 / 3 / 6 | tamam |
+| T1 | uav/fixed_wing (L0) | CV | 35 / 35 / 35 | 427 / 451 / 454 | 2.0 / 2.0 / 2.0 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -5.4 / -4.2 / -1.6 | 12 {0: 12} | 20% | 93% | 1.5 / 2.5 | 29.2 / 52.0 / 55.6 | 1 / 3 / 7 | tamam |
 
 ## ep-000007-747d7b594657 (train)
 - Arazi: valley_sinuous_pass / dense / snowy_highlands
@@ -154,14 +154,14 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 2 — R1 (5587, 3170) yön 173°, R2 (4337, -1580) yön 86°
 - Planlanan görünürlük oranı: [0.75, 0.733, 0.333, 1.0]
 - Arama barları (°): R1 [3.0, 9.0, 15.0, 21.0, 27.0, 33.0, 39.0, 45.0]; R2 [2.3, 8.3, 14.3, 20.3, 26.3, 32.3, 38.3, 44.3]
-- Yanlış alarm raporu: 19
+- Yanlış alarm raporu: 15
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 765 / 801 / 821 | 340 / 9505 / 10891 | -642.7 / -472.0 / 0.0 | 0.00 / 9.35 / 12.48 | 0.0 / 0.0 / 13.8 | -5.3 / 0.4 / 6.2 | 0 {} | 0% | 0% | — / — | — | — | tamam |
-| T1 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 716 / 748 / 872 | 674 / 9028 / 9057 | -731.5 / 0.0 / 0.0 | 0.00 / 0.00 / 25.93 | 0.0 / 0.0 / 14.0 | -0.1 / 2.3 / 4.5 | 6 {1: 6} | 10% | 27% | 9.0 / 10.0 | 15.5 / 27.5 / 37.4 | 417 / 521 / 555 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 765 / 801 / 821 | 340 / 9505 / 10891 | -642.7 / -472.0 / 0.0 | 0.00 / 9.35 / 12.48 | 0.0 / 0.0 / 13.8 | -5.3 / 0.4 / 6.2 | 1 {0: 1} | 2% | 0% | 29.0 / — | 25.1 / 25.1 / 25.1 | 273 / 273 / 273 | tamam |
+| T1 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 716 / 748 / 872 | 674 / 9028 / 9057 | -731.5 / 0.0 / 0.0 | 0.00 / 0.00 / 25.93 | 0.0 / 0.0 / 14.0 | -0.1 / 2.3 / 4.5 | 11 {0: 3, 1: 8} | 19% | 66% | 9.0 / 10.0 | 15.5 / 27.7 / 53.5 | 51 / 541 / 671 | tamam |
 | T2 | missile/subsonic_cruise (L2) | terrain_follow+weave | 238 / 239 / 239 | 50 / 50 / 50 | -0.0 / 0.0 / 0.0 | 0.00 / 0.00 / 3.08 | 0.0 / 0.0 / 7.3 | -8.9 / -6.1 / 2.7 | 0 {} | 0% | 0% | — / — | — | — | tamam |
-| T3 | aircraft/fighter (L1) | CT+CV | 218 / 218 / 218 | 107 / 166 / 225 | -4.0 / -4.0 / -4.0 | 0.00 / 6.56 / 6.56 | 0.0 / 17.0 / 17.0 | 3.1 / 10.9 / 13.7 | 12 {0: 11, 1: 1} | 20% | 92% | 1.0 / 2.0 | 24.1 / 51.1 / 64.0 | 15 / 98 / 214 | tamam |
+| T3 | aircraft/fighter (L1) | CT+CV | 218 / 218 / 218 | 107 / 166 / 225 | -4.0 / -4.0 / -4.0 | 0.00 / 6.56 / 6.56 | 0.0 / 17.0 / 17.0 | 3.1 / 10.9 / 13.7 | 14 {0: 14} | 24% | 95% | 1.0 / 2.0 | 24.1 / 50.3 / 64.0 | 4 / 98 / 215 | tamam |
 
 ## ep-000009-a3024f8771f7 (train)
 - Arazi: valley_linear_canyon / asymmetric / rocky_mountain
@@ -242,7 +242,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 2 — R1 (-713, 2091) yön -70°, R2 (5037, 841) yön 137°
 - Planlanan görünürlük oranı: [0.975, 0.475, 0.375, 0.75]
 - Arama barları (°): R1 [1.9, 7.9, 13.9, 19.9, 25.9, 31.9, 37.9, 43.9]; R2 [-3.7, 2.3, 8.3, 14.3, 20.3, 26.3, 32.3]
-- Yanlış alarm raporu: 9
+- Yanlış alarm raporu: 10
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -294,7 +294,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 1 — R1 (1031, -5347) yön 97°
 - Planlanan görünürlük oranı: [0.872, 0.809]
 - Arama barları (°): R1 [1.5, 7.5, 13.5, 19.5, 25.5, 31.5]
-- Yanlış alarm raporu: 7
+- Yanlış alarm raporu: 9
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -318,7 +318,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 | T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 771 / 776 / 776 | 80 / 1123 / 6629 | -587.4 / -489.3 / -0.0 | 0.00 / 0.00 / 13.56 | 0.0 / 0.0 / 0.0 | -2.9 / 2.0 / 4.0 | 4 {0: 3, 1: 1} | 11% | 34% | 4.0 / 5.0 | 14.4 / 40.0 / 44.0 | 465 / 569 / 636 | tamam |
 | T1 | missile/terminal_dive (L2) | terrain_follow+pop_up+dive | 573 / 631 / 730 | 101 / 430 / 1947 | -552.1 / 68.0 / 352.6 | 0.02 / 0.64 / 26.24 | 0.0 / 0.0 / 0.0 | -4.2 / -1.0 / 3.6 | 4 {0: 3, 1: 1} | 11% | 18% | 10.5 / 12.0 | 24.4 / 32.0 / 42.1 | 325 / 419 / 458 | tamam |
 | T2 | missile/terminal_dive (L2) | terrain_follow+dogleg_turn+serpentine+pop_up+dive | 482 / 539 / 614 | 48 / 267 / 802 | -230.7 / 50.7 / 258.9 | 0.10 / 5.81 / 26.27 | 0.0 / 0.0 / 16.8 | -7.0 / 3.2 / 6.0 | 0 {} | 0% | 0% | — / — | — | — | tamam |
-| T3 | aircraft/transport (L1) | CV | 151 / 151 / 151 | 2118 / 2178 / 2222 | 6.3 / 6.3 / 6.3 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | 18.4 / 20.9 / 21.8 | 4 {1: 4} | 11% | 58% | 7.0 / 8.5 | 50.3 / 65.1 / 73.0 | 6 / 8 / 15 | tamam |
+| T3 | aircraft/transport (L1) | CV | 151 / 151 / 151 | 2118 / 2178 / 2222 | 6.3 / 6.3 / 6.3 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | 18.4 / 20.9 / 21.8 | 5 {1: 5} | 13% | 58% | 7.0 / 8.5 | 50.3 / 67.6 / 73.0 | 6 / 9 / 46 | tamam |
 
 ## ep-000018-6fc640541287 (train)
 - Arazi: mountain_chokepoint / asymmetric / rocky_mountain
@@ -488,13 +488,13 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 2 — R1 (-7750, -2011) yön 60°, R2 (500, -3011) yön 114°
 - Planlanan görünürlük oranı: [0.674, 0.674, 0.978]
 - Arama barları (°): R1 [4.5, 10.5, 16.5, 22.5, 28.5, 34.5]; R2 [-18.0, -12.0, -6.0, 0.0, 6.0, 12.0, 18.0]
-- Yanlış alarm raporu: 10
+- Yanlış alarm raporu: 11
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | terrain_follow+dogleg_turn+serpentine+pop_up+dive | 486 / 536 / 590 | 42 / 245 / 682 | -322.9 / 24.2 / 254.6 | 0.08 / 4.31 / 26.26 | 0.0 / 0.1 / 16.8 | -3.9 / 0.5 / 4.8 | 5 {0: 4, 1: 1} | 9% | 40% | 13.0 / 13.5 | 23.7 / 46.5 / 58.0 | 94 / 282 / 445 | tamam |
+| T0 | missile/terminal_dive (L2) | terrain_follow+dogleg_turn+serpentine+pop_up+dive | 486 / 536 / 590 | 42 / 245 / 682 | -322.9 / 24.2 / 254.6 | 0.08 / 4.31 / 26.26 | 0.0 / 0.1 / 16.8 | -3.9 / 0.5 / 4.8 | 6 {0: 5, 1: 1} | 11% | 40% | 13.0 / 13.5 | 23.7 / 38.9 / 58.0 | 94 / 299 / 445 | tamam |
 | T1 | missile/terminal_dive (L2) | cruise+push_over+dive | 671 / 788 / 788 | 245 / 3171 / 6595 | -345.9 / -345.9 / 0.0 | 0.00 / 0.00 / 11.99 | 0.0 / 0.0 / 0.0 | -6.0 / -3.1 / 5.3 | 0 {} | 0% | 2% | — / 22.5 | — | — | tamam |
-| T2 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 744 / 751 / 875 | 199 / 5273 / 5379 | -628.3 / -29.7 / 0.0 | 0.00 / 5.15 / 25.77 | 0.0 / 0.0 / 12.6 | -8.4 / -0.1 / 5.6 | 12 {0: 7, 1: 5} | 24% | 69% | 6.5 / 7.5 | 14.9 / 29.1 / 45.3 | 154 / 527 / 761 | tamam |
+| T2 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 744 / 751 / 875 | 199 / 5273 / 5379 | -628.3 / -29.7 / 0.0 | 0.00 / 5.15 / 25.77 | 0.0 / 0.0 / 12.6 | -8.4 / -0.1 / 5.6 | 12 {0: 7, 1: 5} | 24% | 69% | 6.5 / 7.5 | 14.9 / 27.9 / 44.1 | 36 / 527 / 761 | tamam |
 
 ## ep-000028-903976e2945b (validation)
 - Arazi: mountain_chokepoint / asymmetric / green_forest_valley
@@ -609,12 +609,12 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 3 — R1 (-5053, 1804) yön 138°, R2 (447, 304) yön 140°, R3 (3197, 554) yön 156°
 - Planlanan görünürlük oranı: [0.919, 1.0]
 - Arama barları (°): R1 [3.4, 9.4, 15.4, 21.4, 27.4, 33.4, 39.4, 45.4]; R2 [3.2, 9.2, 15.2, 21.2, 27.2, 33.2, 39.2, 45.2]; R3 [0.5, 6.5, 12.5, 18.5, 24.5, 30.5, 36.5, 42.5]
-- Yanlış alarm raporu: 21
+- Yanlış alarm raporu: 20
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 859 / 874 / 874 | 154 / 5440 / 9211 | -600.1 / -600.1 / -214.4 | 0.22 / 11.06 / 13.61 | 0.0 / 7.5 / 12.0 | -4.1 / -0.5 / 4.2 | 4 {1: 2, 2: 2} | 11% | 39% | 10.5 / 11.5 | 26.9 / 37.9 / 50.9 | 378 / 839 / 855 | tamam |
-| T1 | missile/supersonic (L2) | terrain_follow+terminal_weave | 581 / 581 / 582 | 52 / 53 / 82 | -12.8 / 0.0 / 18.0 | 0.00 / 0.69 / 8.48 | 0.0 / 0.0 / 8.1 | -9.1 / -7.3 / 1.8 | 1 {1: 1} | 3% | 0% | 18.0 / — | 28.2 / 28.2 / 28.2 | 520 / 520 / 520 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 859 / 874 / 874 | 154 / 5440 / 9211 | -600.1 / -600.1 / -214.4 | 0.22 / 11.06 / 13.61 | 0.0 / 7.5 / 12.0 | -4.1 / -0.5 / 4.2 | 4 {1: 2, 2: 2} | 11% | 39% | 10.5 / 11.5 | 26.9 / 38.3 / 50.9 | 499 / 839 / 855 | tamam |
+| T1 | missile/supersonic (L2) | terrain_follow+terminal_weave | 581 / 581 / 582 | 52 / 53 / 82 | -12.8 / 0.0 / 18.0 | 0.00 / 0.69 / 8.48 | 0.0 / 0.0 / 8.1 | -9.1 / -7.3 / 1.8 | 2 {1: 2} | 6% | 0% | 17.0 / — | 36.1 / 39.3 / 42.6 | 509 / 512 / 516 | tamam |
 
 ## ep-000035-65adcc6334d0 (validation)
 - Arazi: rolling_hills / open / None
@@ -645,11 +645,11 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 3 — R1 (5336, -400) yön 89°, R2 (-414, -3400) yön 69°, R3 (-3414, -4900) yön 63°
 - Planlanan görünürlük oranı: [0.695]
 - Arama barları (°): R1 [1.5, 7.5, 13.5, 19.5, 25.5, 31.5]; R2 [1.5, 7.5, 13.5, 19.5]; R3 [1.5, 7.5, 13.5, 19.5]
-- Yanlış alarm raporu: 25
+- Yanlış alarm raporu: 30
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 791 / 831 / 835 | 157 / 4973 / 8183 | -679.4 / -157.7 / 0.0 | 0.00 / 0.00 / 16.13 | 0.0 / 0.0 / 0.0 | -7.3 / 0.6 / 6.4 | 6 {0: 4, 1: 2} | 10% | 22% | 15.0 / 16.0 | 18.1 / 25.7 / 47.2 | 470 / 533 / 625 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 791 / 831 / 835 | 157 / 4973 / 8183 | -679.4 / -157.7 / 0.0 | 0.00 / 0.00 / 16.13 | 0.0 / 0.0 / 0.0 | -7.3 / 0.6 / 6.4 | 4 {0: 1, 1: 2, 2: 1} | 7% | 21% | 16.0 / 17.0 | 18.8 / 34.4 / 40.7 | 503 / 542 / 596 | tamam |
 
 ## ep-000037-c64a2f751f98 (test)
 - Arazi: rolling_hills / open / None
@@ -698,7 +698,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 1 — R1 (-444, 3696) yön -85°
 - Planlanan görünürlük oranı: [0.889, 0.867, 0.933]
 - Arama barları (°): R1 [17.5, 23.5, 29.5, 35.5, 41.5, 47.5, 53.5, 59.5]
-- Yanlış alarm raporu: 5
+- Yanlış alarm raporu: 6
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -767,12 +767,12 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 3 — R1 (-4215, -3194) yön 92°, R2 (35, -3444) yön 115°, R3 (-1215, 4056) yön 175°
 - Planlanan görünürlük oranı: [0.922, 1.0]
 - Arama barları (°): R1 [-6.1, -0.1, 5.9, 11.9, 17.9, 23.9]; R2 [0.5, 6.5, 12.5, 18.5, 24.5]; R3 [-0.3, 5.7, 11.7, 17.7, 23.7, 29.7, 35.7, 41.7]
-- Yanlış alarm raporu: 26
+- Yanlış alarm raporu: 24
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/subsonic_cruise (L2) | terrain_follow+dogleg_turn+weave+pop_up+terminal_descent | 251 / 261 / 261 | 51 / 77 / 179 | -19.6 / -1.9 / 19.6 | 0.00 / 0.37 / 3.47 | 0.0 / 0.0 / 7.6 | -14.5 / -7.0 / -1.3 | 11 {1: 6, 2: 5} | 22% | 90% | 2.0 / 3.0 | 18.1 / 35.8 / 58.9 | 222 / 260 / 262 | tamam |
-| T1 | missile/terminal_dive (L2) | cruise+push_over+dive | 729 / 796 / 796 | 265 / 6638 / 7667 | -440.4 / -440.4 / 0.0 | 0.00 / 0.00 / 15.70 | 0.0 / 0.0 / 0.0 | -6.0 / -1.9 / 3.5 | 10 {0: 5, 1: 3, 2: 2} | 20% | 58% | 10.0 / 11.0 | 15.0 / 30.2 / 40.9 | 57 / 554 / 746 | tamam |
+| T0 | missile/subsonic_cruise (L2) | terrain_follow+dogleg_turn+weave+pop_up+terminal_descent | 251 / 261 / 261 | 51 / 77 / 179 | -19.6 / -1.9 / 19.6 | 0.00 / 0.37 / 3.47 | 0.0 / 0.0 / 7.6 | -14.5 / -7.0 / -1.3 | 12 {1: 7, 2: 5} | 24% | 90% | 2.0 / 3.0 | 17.5 / 31.7 / 58.9 | 222 / 260 / 263 | tamam |
+| T1 | missile/terminal_dive (L2) | cruise+push_over+dive | 729 / 796 / 796 | 265 / 6638 / 7667 | -440.4 / -440.4 / 0.0 | 0.00 / 0.00 / 15.70 | 0.0 / 0.0 / 0.0 | -6.0 / -1.9 / 3.5 | 9 {0: 3, 1: 4, 2: 2} | 18% | 58% | 10.0 / 11.0 | 15.0 / 32.3 / 40.9 | 389 / 585 / 746 | tamam |
 
 ## ep-000044-d21990441698 (test)
 - Arazi: rolling_hills / open / None
@@ -840,7 +840,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/supersonic (L2) | terrain_follow+terminal_weave | 531 / 551 / 552 | 103 / 141 / 558 | -49.0 / 5.6 / 35.6 | 0.01 / 2.28 / 9.57 | 0.0 / 1.0 / 9.8 | -2.7 / -1.9 / 0.7 | 5 {0: 5} | 13% | 18% | 15.5 / 16.5 | 21.0 / 37.9 / 46.3 | 464 / 510 / 538 | tamam |
+| T0 | missile/supersonic (L2) | terrain_follow+terminal_weave | 531 / 551 / 552 | 103 / 141 / 558 | -49.0 / 5.6 / 35.6 | 0.01 / 2.28 / 9.57 | 0.0 / 1.0 / 9.8 | -2.7 / -1.9 / 0.7 | 6 {0: 5, 1: 1} | 13% | 18% | 15.5 / 16.5 | 21.0 / 31.7 / 46.3 | 457 / 497 / 538 | tamam |
 | T1 | missile/subsonic_cruise (L2) | terrain_follow+dogleg_turn+weave | 244 / 251 / 251 | 74 / 74 / 101 | -14.5 / -0.0 / 0.2 | 0.00 / 0.75 / 3.47 | 0.0 / 1.7 / 8.0 | -14.3 / -9.3 / -1.1 | 3 {0: 3} | 8% | 8% | 17.0 / 18.5 | 26.5 / 30.1 / 43.1 | 223 / 230 / 231 | tamam |
 | T2 | missile/terminal_dive (L2) | cruise+random_jinks | 725 / 779 / 886 | 198 / 5608 / 6488 | -746.0 / -444.2 / 0.0 | 0.00 / 7.59 / 26.21 | 0.0 / 3.4 / 16.8 | -4.5 / -1.5 / 2.0 | 5 {0: 3, 1: 2} | 13% | 36% | 11.5 / 12.5 | 24.2 / 31.6 / 40.7 | 38 / 707 / 777 | tamam |
 | T3 | aircraft/fighter (L1) | CV+CV+CV | 214 / 214 / 214 | 563 / 1222 / 2511 | 16.9 / 16.9 / 16.9 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | 8.4 / 10.3 / 16.1 | 0 {} | 0% | 0% | — / — | — | — | tamam |
@@ -875,9 +875,9 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 758 / 814 / 852 | 198 / 9170 / 9787 | -658.0 / -411.5 / 0.0 | 0.00 / 5.19 / 15.21 | 0.0 / 0.0 / 13.2 | -6.4 / -2.3 / 2.9 | 0 {} | 0% | 0% | — / — | — | — | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+push_over+jinks | 758 / 814 / 852 | 198 / 9170 / 9787 | -658.0 / -411.5 / 0.0 | 0.00 / 5.19 / 15.21 | 0.0 / 0.0 / 13.2 | -6.4 / -2.3 / 2.9 | 1 {1: 1} | 2% | 0% | 26.0 / — | 43.1 / 43.1 / 43.1 | 347 / 347 / 347 | tamam |
 | T1 | missile/terminal_dive (L2) | cruise+barrel_roll_dive | 710 / 739 / 866 | 421 / 7605 / 9348 | -738.4 / 0.0 / 0.0 | 0.00 / 0.00 / 25.23 | 0.0 / 0.0 / 15.8 | -6.8 / -0.4 / 4.5 | 4 {0: 3, 1: 1} | 7% | 16% | 13.5 / 14.5 | 16.4 / 35.7 / 38.6 | 454 / 562 / 579 | tamam |
-| T2 | missile/subsonic_cruise (L2) | terrain_follow+weave+pop_up | 249 / 250 / 250 | 50 / 61 / 179 | -3.1 / 6.4 / 18.0 | 0.00 / 0.10 / 2.65 | 0.0 / 0.0 / 4.4 | -16.3 / -10.1 / 0.7 | 5 {0: 5} | 9% | 41% | 16.0 / 17.0 | 16.5 / 26.6 / 34.0 | 246 / 249 / 250 | tamam |
+| T2 | missile/subsonic_cruise (L2) | terrain_follow+weave+pop_up | 249 / 250 / 250 | 50 / 61 / 179 | -3.1 / 6.4 / 18.0 | 0.00 / 0.10 / 2.65 | 0.0 / 0.0 / 4.4 | -16.3 / -10.1 / 0.7 | 5 {0: 5} | 9% | 41% | 16.0 / 17.0 | 16.5 / 27.6 / 39.1 | 247 / 249 / 250 | tamam |
 | T3 | aircraft/fighter (L1) | CV | 224 / 224 / 224 | 173 / 183 / 272 | -0.9 / -0.9 / -0.9 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | 7.7 / 12.5 / 14.9 | 10 {1: 10} | 18% | 93% | 1.5 / 2.5 | 37.9 / 61.6 / 78.0 | 220 / 223 / 224 | tamam |
 
 ## Varyant bantları (referans)

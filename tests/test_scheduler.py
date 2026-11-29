@@ -236,7 +236,8 @@ def test_environment_task_manager_interface():
     rates = [s[k] for k in ("request_accept_rate", "request_delay_rate", "request_partial_rate",
                             "request_reject_rate")]
     assert sum(rates) == pytest.approx(1.0) and all(0 <= r <= 1 for r in rates)
-    assert env.control_stats == {"requests_lost": 0, "answers_lost": 0}      # nominal: lossless link
+    assert env.control_stats == {"requests_lost": 0, "answers_lost": 0,       # nominal: lossless link
+                                 "requests_to_silent_radar": 0}
 
 
 def test_task_manager_episode_reports_request_metrics():
@@ -287,10 +288,9 @@ def test_offline_radar_and_low_energy_in_the_environment():
         st.energy_j = 0.0
     env.step_requests({i: [Request.for_track(tr, env.t, deadline_s=env.t + 2.0)]})
     assert env.step_answers[i][0].response in (Response.PARTIAL, Response.REJECTED)
-    st.online = False
+    st.online = False                                  # a failed radar neither receives nor answers
     env.step_requests({i: [Request.for_track(tr, env.t, deadline_s=env.t + 2.0)]})
-    [ans] = env.step_answers[i]
-    assert ans.response == Response.REJECTED and ans.reason == "offline"
+    assert env.step_answers[i] == [] and env.control_stats["requests_to_silent_radar"] == 1
 
 
 def test_direct_track_actions_hold_channels():

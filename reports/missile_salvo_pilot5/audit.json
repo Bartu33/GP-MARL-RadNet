@@ -368,15 +368,15 @@
             "tail": -3.253,
             "top": 7.611
           },
-          "reports": 10,
-          "detected_step_share": 0.2127659574468085,
+          "reports": 7,
+          "detected_step_share": 0.14893617021276595,
           "tracked_step_share": 0.425531914893617,
           "first_report_t_s": 9.0,
           "first_tracked_t_s": 10.5,
           "reports_per_radar": {
             "0": 5,
             "1": 1,
-            "2": 4
+            "2": 1
           },
           "zone_min_dist_m": {
             "Zone A": 3639.2814745844507,
@@ -385,18 +385,18 @@
           },
           "snr_db": {
             "min": 14.392548282318439,
-            "p50": 27.10548785955524,
-            "max": 51.083855136770175
+            "p50": 26.896323807226914,
+            "max": 52.43801698799288
           },
           "abs_doppler_khz": {
-            "min": 3.0610289350950324,
-            "p50": 18.19236242680622,
-            "max": 29.159036586704985
+            "min": 1.5647972965334662,
+            "p50": 17.833672656838658,
+            "max": 29.051104948288465
           },
           "abs_rdot_mps": {
-            "min": 45.88366942306311,
-            "p50": 272.69665243795407,
-            "max": 437.08296256201083
+            "min": 23.455721389976134,
+            "p50": 267.32002804805256,
+            "max": 435.4651080031681
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -465,17 +465,17 @@
           },
           "snr_db": {
             "min": 25.85727306142499,
-            "p50": 38.70171955592525,
-            "max": 61.740753697471796
+            "p50": 36.43137540470111,
+            "max": 75.65083671329185
           },
           "abs_doppler_khz": {
-            "min": 38.83703243668885,
-            "p50": 43.510201668764665,
+            "min": 38.82712068225659,
+            "p50": 43.51619383009347,
             "max": 44.40422214146028
           },
           "abs_rdot_mps": {
-            "min": 582.152470781034,
-            "p50": 652.2015153177331,
+            "min": 582.003897319817,
+            "p50": 652.2913355564078,
             "max": 665.6025450683201
           },
           "checks": {
@@ -547,7 +547,7 @@
         "valley_width_m": 3118.0
       },
       "terrain_relief_m": 1614.489618460581,
-      "false_alarm_reports": 34,
+      "false_alarm_reports": 30,
       "label_space": "target_classes_v1"
     },
     {
@@ -1002,18 +1002,32 @@
             "tail": -2.512,
             "top": 3.37
           },
-          "reports": 0,
-          "detected_step_share": 0.0,
-          "tracked_step_share": 0.0,
-          "first_report_t_s": null,
-          "first_tracked_t_s": null,
-          "reports_per_radar": {},
+          "reports": 3,
+          "detected_step_share": 0.06521739130434782,
+          "tracked_step_share": 0.2391304347826087,
+          "first_report_t_s": 16.0,
+          "first_tracked_t_s": 18.0,
+          "reports_per_radar": {
+            "1": 3
+          },
           "zone_min_dist_m": {
             "Zone A": 299.6901477201043
           },
-          "snr_db": null,
-          "abs_doppler_khz": null,
-          "abs_rdot_mps": null,
+          "snr_db": {
+            "min": 22.766807325042397,
+            "p50": 35.60292555663155,
+            "max": 46.10971462394869
+          },
+          "abs_doppler_khz": {
+            "min": 47.50925993024031,
+            "p50": 47.892420889119826,
+            "max": 49.3847387180322
+          },
+          "abs_rdot_mps": {
+            "min": 712.1458906123826,
+            "p50": 717.8893288959889,
+            "max": 740.2586103983322
+          },
           "checks": {
             "speed_in_hard_band": true,
             "agl_in_hard_band": true,
@@ -1076,18 +1090,18 @@
           "zone_min_dist_m": {},
           "snr_db": {
             "min": 20.962876782046532,
-            "p50": 58.90493535649507,
+            "p50": 59.67201987650265,
             "max": 75.93259896564614
           },
           "abs_doppler_khz": {
             "min": 8.876010916329681,
             "p50": 12.299389507953439,
-            "max": 13.260171662283538
+            "max": 13.27493294502988
           },
           "abs_rdot_mps": {
             "min": 133.04805649206537,
             "p50": 184.36321062443858,
-            "max": 198.76497280689637
+            "max": 198.9862388687843
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -1118,7 +1132,7 @@
         "valley_width_m": 3892.1
       },
       "terrain_relief_m": 2152.62824594251,
-      "false_alarm_reports": 26,
+      "false_alarm_reports": 22,
       "label_space": "target_classes_v1"
     }
   ],

@@ -51,7 +51,7 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 753 / 776 / 780 | 156 / 5737 / 9406 | -668.4 / -305.7 / 0.0 | 0.00 / 0.00 / 16.31 | 0.0 / 0.0 / 0.0 | -4.3 / 1.2 / 7.2 | 11 {0: 6, 1: 5} | 20% | 68% | 0.5 / 2.5 | 17.7 / 29.4 / 42.6 | 441 / 561 / 729 | tamam |
+| T0 | missile/terminal_dive (L2) | cruise+push_over+dive+pull_out+low_dash | 753 / 776 / 780 | 156 / 5737 / 9406 | -668.4 / -305.7 / 0.0 | 0.00 / 0.00 / 16.31 | 0.0 / 0.0 / 0.0 | -4.3 / 1.2 / 7.2 | 10 {0: 5, 1: 5} | 18% | 68% | 0.5 / 2.5 | 17.7 / 31.2 / 42.4 | 441 / 550 / 729 | tamam |
 
 ## ep-000004-c8d1d3ee8084 (test)
 - Arazi: rolling_hills / open / None

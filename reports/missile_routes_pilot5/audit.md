@@ -14,12 +14,12 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 2 — R1 (-4551, 2742) yön -57°, R2 (-1708, -2286) yön 13°
 - Planlanan görünürlük oranı: [0.903, 0.71]
 - Arama barları (°): R1 [2.0, 7.0, 15.0, 25.0]; R2 [2.0, 7.0, 15.0, 25.0]
-- Yanlış alarm raporu: 11
+- Yanlış alarm raporu: 20
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/subsonic_cruise (L2) | CA+CV | 256 / 274 / 274 | 50 / 62 / 73 | 0.8 / 0.8 / 0.8 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -10.5 / -2.9 / 2.1 | 3 {1: 3} | 5% | 0% | 1.0 / — | 20.1 / 21.6 / 59.9 | 256 / 274 / 277 | tamam |
-| T1 | missile/subsonic_cruise (L2) | CV+CV+CV | 252 / 252 / 252 | 46 / 61 / 73 | 0.9 / 0.9 / 0.9 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -17.4 / -1.5 / 1.7 | 2 {1: 2} | 3% | 0% | 23.0 / — | 42.0 / 47.0 / 52.1 | 252 / 252 / 253 | tamam |
+| T0 | missile/subsonic_cruise (L2) | CA+CV | 256 / 274 / 274 | 50 / 62 / 73 | 0.8 / 0.8 / 0.8 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -10.5 / -2.9 / 2.1 | 7 {1: 7} | 12% | 42% | 1.0 / 18.0 | 21.6 / 48.1 / 59.2 | 256 / 274 / 274 | tamam |
+| T1 | missile/subsonic_cruise (L2) | CV+CV+CV | 252 / 252 / 252 | 46 / 61 / 73 | 0.9 / 0.9 / 0.9 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -17.4 / -1.5 / 1.7 | 8 {1: 8} | 13% | 50% | 14.5 / 15.5 | 28.3 / 48.8 / 63.7 | 252 / 252 / 253 | tamam |
 
 ## ep-000001-5bd9a94dd1c7 (train)
 - Arazi: ridge_multi_obstacle / asymmetric / rocky_mountain
@@ -47,13 +47,13 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 3 — R1 (-5458, -1385) yön 26°, R2 (955, -2567) yön 152°, R3 (270, 4072) yön -134°
 - Planlanan görünürlük oranı: [0.419, 0.484, 0.742]
 - Arama barları (°): R1 [2.0, 7.0, 15.0, 25.0]; R2 [2.0, 7.0, 15.0, 25.0]; R3 [2.0, 7.0, 15.0, 25.0]
-- Yanlış alarm raporu: 18
+- Yanlış alarm raporu: 12
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | missile/supersonic (L2) | CV | 577 / 577 / 577 | 39 / 93 / 405 | 2.9 / 2.9 / 2.9 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -8.8 / -4.8 / 4.5 | 7 {0: 2, 1: 5} | 12% | 35% | 18.5 / 20.0 | 11.9 / 44.4 / 64.6 | 59 / 448 / 576 | tamam |
+| T0 | missile/supersonic (L2) | CV | 577 / 577 / 577 | 39 / 93 / 405 | 2.9 / 2.9 / 2.9 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -8.8 / -4.8 / 4.5 | 1 {1: 1} | 2% | 0% | 18.0 / — | 20.8 / 20.8 / 20.8 | 471 / 471 / 471 | tamam |
 | T1 | missile/supersonic (L2) | CA+CV+CV | 450 / 450 / 722 | 153 / 203 / 413 | 1.5 / 1.5 / 1.5 | 0.00 / 0.00 / 0.01 | 0.0 / 0.0 / 0.0 | -5.7 / -2.4 / 1.7 | 2 {0: 1, 1: 1} | 3% | 0% | 1.5 / — | 18.9 / 27.0 / 35.0 | 384 / 535 / 685 | tamam |
-| T2 | missile/supersonic (L2) | CV | 575 / 575 / 575 | 47 / 169 / 306 | 12.1 / 12.1 / 12.1 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -3.1 / -1.1 / 4.4 | 4 {1: 4} | 7% | 65% | 10.0 / 11.0 | 28.8 / 37.3 / 49.2 | 562 / 564 / 571 | tamam |
+| T2 | missile/supersonic (L2) | CV | 575 / 575 / 575 | 47 / 169 / 306 | 12.1 / 12.1 / 12.1 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -3.1 / -1.1 / 4.4 | 6 {1: 6} | 10% | 65% | 10.0 / 11.0 | 31.8 / 38.5 / 49.2 | 562 / 566 / 571 | tamam |
 
 ## ep-000003-2ad4bc8fcf50 (train)
 - Arazi: valley_sinuous_pass / dense / grassland_valley
@@ -80,12 +80,12 @@ Değerler `min / medyan / max`. Bantlar `docs/target_classification.md` ve `src/
 - Radar: 2 — R1 (-4748, 2239) yön -10°, R2 (5366, -2362) yön 151°
 - Planlanan görünürlük oranı: [1.0, 0.806, 0.387]
 - Arama barları (°): R1 [2.0, 7.0, 15.0, 25.0]; R2 [2.0, 7.0, 15.0, 25.0]
-- Yanlış alarm raporu: 10
+- Yanlış alarm raporu: 12
 
 | T | Sınıf/varyant | Manevra | Hız m/s | AGL m | v_z m/s | a_n g | Dönüş °/s | RCS (görülen) dBsm | Rapor (radar başına) | Tespit adımı | İzlenen adım | İlk rapor / iz s | SNR dB | \|ṙ\| m/s | Kontroller |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| T0 | aircraft/transport (L1) | CT+CV | 127 / 127 / 127 | 1111 / 2304 / 2399 | 7.8 / 7.8 / 7.8 | 0.00 / 0.00 / 0.60 | 0.0 / 0.0 / 2.7 | 16.7 / 21.8 / 25.4 | 9 {0: 6, 1: 3} | 13% | 50% | 13.5 / 15.5 | 13.6 / 61.8 / 79.3 | 32 / 51 / 87 | tamam |
-| T1 | missile/subsonic_cruise (L2) | CV | 259 / 259 / 259 | 49 / 100 / 149 | 1.0 / 1.0 / 1.0 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -9.7 / -9.3 / -2.3 | 8 {0: 8} | 13% | 53% | 13.0 / 14.5 | 26.9 / 47.7 / 58.6 | 257 / 258 / 259 | tamam |
+| T0 | aircraft/transport (L1) | CT+CV | 127 / 127 / 127 | 1111 / 2304 / 2399 | 7.8 / 7.8 / 7.8 | 0.00 / 0.00 / 0.60 | 0.0 / 0.0 / 2.7 | 16.7 / 21.8 / 25.4 | 3 {0: 2, 1: 1} | 5% | 2% | 25.5 / 30.0 | 19.0 / 30.7 / 52.2 | 31 / 87 / 91 | tamam |
+| T1 | missile/subsonic_cruise (L2) | CV | 259 / 259 / 259 | 49 / 100 / 149 | 1.0 / 1.0 / 1.0 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -9.7 / -9.3 / -2.3 | 16 {0: 16} | 27% | 57% | 12.5 / 13.5 | 19.8 / 31.6 / 61.3 | 257 / 258 / 259 | tamam |
 | T2 | missile/supersonic (L2) | CV+CV | 634 / 634 / 634 | 115 / 234 / 360 | -8.5 / -8.5 / -8.5 | 0.00 / 0.00 / 0.00 | 0.0 / 0.0 / 0.0 | -4.2 / -2.1 / 1.8 | 2 {0: 1, 1: 1} | 3% | 0% | 1.0 / — | 35.5 / 38.4 / 41.2 | 430 / 509 / 587 | tamam |
 
 ## Varyant bantları (referans)

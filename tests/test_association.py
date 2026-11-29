@@ -141,9 +141,11 @@ def test_requests_carry_the_radars_local_track_number(monkeypatch):
     env = _env()
     for _ in range(16):
         env.step({a: 1 for a in env.agents})
-    radar, lid = next(iter(env.assoc.links))
+    from src.core.dispatch import Decision
+    tracks = {t.id: t for t in env.tracker.tracks}
+    radar, lid = next((r, l) for (r, l), link in env.assoc.links.items()
+                      if env.dispatcher.can_request(r, tracks[link.fused_id]))
     fid = env.assoc.fused_of(radar, lid)
-    tr = next(t for t in env.tracker.tracks if t.id == fid)
     sch, received = env.schedulers[radar], []
     real = sch.submit
 
@@ -152,11 +154,15 @@ def test_requests_carry_the_radars_local_track_number(monkeypatch):
         return real(t, reqs, st, local)
 
     monkeypatch.setattr(sch, "submit", spy)
-    original = Request.for_track(tr, env.t, deadline_s=env.t + 5.0)
-    env.step_requests({radar: [original]})
+    # the dispatcher (centre) fills in the radar's own local track number from the table
+    env.step_requests(env.dispatcher.build([Decision(radar, fid, deadline_s=env.t + 5.0)]))
     [req] = received
-    assert req.track_id == fid and req.local_track_id == lid       # the centre filled in the radar's own number
-    assert original.local_track_id is None                         # the caller's request is not modified
+    assert req.track_id == fid and req.local_track_id == lid
+    # step_requests only carries messages: it does not add a local number by itself
+    received.clear()
+    env.step_requests({radar: [Request.for_track(tracks[fid], env.t, deadline_s=env.t + 5.0)]})
+    [plain] = received
+    assert plain.local_track_id is None
 
 
 # ---------------------------------------------------------------- aiming at the radar

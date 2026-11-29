@@ -35,19 +35,50 @@ from __future__ import annotations
 import numpy as np
 from gymnasium import Env, spaces
 
+from src.core.dispatch import DEFAULT_DEADLINE_S, Decision
 from src.core.env import RadarNetEnv
-from src.core.observation import _coverable, central_observation, observation_size
-from src.core.scheduler import Request, Response
+from src.core.observation import central_observation, observation_size
+from src.core.scheduler import Response
 from src.models.baselines.policies import _due
 
 DEFAULT_REWARD = {"w_gain": 0.05, "w_aoi": 2.0, "w_del": 2.0, "w_new": 1.0, "w_rej": 0.05, "w_dup": 0.2,
                   "w_redundant": 0.2}
 
 
+def task_action_mask(obs: dict) -> np.ndarray:
+    """(N, K+1) booleans from a central observation: slot k is selectable for radar
+    i if the dispatcher may send that radar a request for it (assumed online and in
+    coverage); 'no request' (last column) is always allowed."""
+    q = obs["quality_mask"]
+    m = np.zeros((q.shape[0], q.shape[1] + 1), bool)
+    m[:, :-1] = q
+    m[:, -1] = True
+    return m
+
+
+def decisions_from_action(env, action, mask, deadline_s: float = DEFAULT_DEADLINE_S):
+    """Task-manager action (radar i -> slot k, or K = no request) as dispatcher
+    decisions; also the number of duplicate requests (same track for several
+    radars) and of requests for tracks that are not due (reward terms)."""
+    K = env.K
+    decisions, seen, dup, redundant = [], set(), 0, 0
+    for i, k in enumerate(np.asarray(action, int)):
+        if k >= K or not mask[i, k]:
+            continue
+        tr = env.slots[k]
+        if tr is None:
+            continue
+        dup += tr.id in seen
+        redundant += not _due(env, tr)
+        seen.add(tr.id)
+        decisions.append(Decision(i, tr.id, deadline_s=env.t + deadline_s))
+    return decisions, dup, redundant
+
+
 class TaskManagerEnv(Env):
     metadata = {"render_modes": []}
 
-    def __init__(self, scenario: dict, decision_s: float = 1.0, deadline_s: float = 2.0,
+    def __init__(self, scenario: dict, decision_s: float = 1.0, deadline_s: float = DEFAULT_DEADLINE_S,
                  reward: dict | None = None, local_tracks: bool = False, record: bool = False,
                  classifier=None):
         self.sc = scenario
@@ -70,33 +101,18 @@ class TaskManagerEnv(Env):
         return self._obs["vector"], {"action_mask": self.action_mask()}
 
     def action_mask(self) -> np.ndarray:
-        """(N, K+1) booleans: slot k is selectable for radar i if the radar can
-        cover that track; 'no request' (last column) is always allowed."""
-        m = np.zeros((self.N, self.K + 1), bool)
-        m[:, :self.K] = self._obs["quality_mask"]
-        m[:, self.K] = True
-        return m
+        """(N, K+1) booleans, see :func:`task_action_mask`."""
+        return task_action_mask(self._obs)
 
     def requests(self, action) -> tuple[dict, int]:
-        """Turn an action into scheduler requests; also returns the number of
-        duplicate requests (same track asked from several radars)."""
+        """Turn an action into scheduler requests (through the dispatcher); also
+        returns the number of duplicate requests (same track asked from several radars)."""
         reqs, dup, _ = self._requests(action)
         return reqs, dup
 
     def _requests(self, action):
-        reqs, seen, dup, redundant = {}, set(), 0, 0
-        mask = self.action_mask()
-        for i, k in enumerate(np.asarray(action, int)):
-            if k >= self.K or not mask[i, k]:
-                continue
-            tr = self.sim.slots[k]
-            if tr is None:
-                continue
-            dup += tr.id in seen
-            redundant += not _due(self.sim, tr)
-            seen.add(tr.id)
-            reqs[i] = [Request.for_track(tr, self.sim.t, deadline_s=self.sim.t + self.deadline_s)]
-        return reqs, dup, redundant
+        decisions, dup, redundant = decisions_from_action(self.sim, action, self.action_mask(), self.deadline_s)
+        return self.sim.dispatcher.build(decisions), dup, redundant
 
     def greedy_action(self) -> np.ndarray:
         """Teacher: the rule-based task manager (``task_greedy``) in this action
@@ -157,14 +173,11 @@ class TaskPolicy:
     simulator steps, requests go through ``env.step_requests``."""
     name = "ppo_task"
 
-    def __init__(self, net, greedy: bool = True, decision_s: float = 1.0, deadline_s: float = 2.0):
+    def __init__(self, net, greedy: bool = True, decision_s: float = 1.0, deadline_s: float = DEFAULT_DEADLINE_S):
         self.net, self.greedy = net, greedy
         self.decision_s, self.deadline_s = decision_s, deadline_s
 
     def reset(self, env):
-        self.wrap = TaskManagerEnv.__new__(TaskManagerEnv)
-        self.wrap.sim, self.wrap.K, self.wrap.N = env, env.K, env.n_radars
-        self.wrap.deadline_s = self.deadline_s
         self.substeps = max(1, int(round(self.decision_s / env.dt)))
         need = self.net.obs_dim, self.net.n_radars, self.net.n_choices
         have = observation_size(env.K, env.n_radars), env.n_radars, env.K + 1
@@ -181,6 +194,8 @@ class TaskPolicy:
     def requests(self, env) -> dict:
         if env.step_count % self.substeps:
             return {}
-        self.wrap._obs = central_observation(env)
-        action = self.net.act(self.wrap._obs["vector"], self.wrap.action_mask(), greedy=self.greedy)
-        return self.wrap.requests(action)[0]
+        obs = central_observation(env)
+        mask = task_action_mask(obs)
+        action = self.net.act(obs["vector"], mask, greedy=self.greedy)
+        decisions, _, _ = decisions_from_action(env, action, mask, self.deadline_s)
+        return env.dispatcher.build(decisions)

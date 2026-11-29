@@ -15,7 +15,8 @@ o_t = [ {tau_j}_{j=1..K}, {rho_i}_{i=1..N}, Q_t, last answers ]
 
 Everything is computed from what the centre really has: the fused track table
 (estimates and covariances), the radars' published parameters and resource
-reports, and the schedulers' answers.  Simulation truth is never used.  Each
+reports, the schedulers' answers and the radars' status messages (status board,
+src/core/status.py).  Simulation truth and radar internals are never read.  Each
 feature is scaled to roughly [0, 1] (or [-1, 1] for directions); the scale
 constants are listed next to the feature names and in
 doc/research/gozlem_gereksinimleri.md.
@@ -26,7 +27,7 @@ import numpy as np
 
 from . import geometry as geo
 from .modes import Mode
-from .radar import antenna_gain, measurement_sigmas, snr_linear
+from .radar import antenna_gain, in_coverage, measurement_sigmas, snr_linear
 from .targets import CLASS_NAMES
 
 REF_RCS_M2 = 0.1            # reference target for the predicted SNR (the centre does not know the true RCS)
@@ -61,7 +62,7 @@ TRACK_FEATURES = [
     "dwell history available",
 ]
 RADAR_FEATURES = [
-    "online",
+    "assumed online (status board: online in its last status, heard within the timeout)",
     "x / (2 area_radius)", "y / (2 area_radius)",
     "sin(heading)", "cos(heading)",
     "energy / E_max", "heat margin", "free tracking channels / c_max",
@@ -70,6 +71,7 @@ RADAR_FEATURES = [
     "reports delivered last step / 20 (clipped)",
     "tracking now (track or interleaved dwell)",
     "share of steps spent on track dwells (cumulative)",
+    "status age / status timeout (clipped at 1)",
 ]
 QUALITY_FEATURES = [
     "coverable (range, field of view, elevation)",
@@ -110,10 +112,7 @@ def dwell_detection_rate(tr, radar: int | None = None):
     return float(np.mean([d for _, d in hist])) if hist else None
 
 
-def _coverable(p, tr) -> bool:
-    r, a, e, _ = geo.measure(tr.x[:3], tr.x[3:], p.pos, p.heading)
-    return (abs(a) <= np.deg2rad(p.fov_az_deg) and p.r_min_m <= r <= p.r_max_m
-            and np.deg2rad(p.el_min_deg) <= e <= np.deg2rad(p.el_max_deg))
+_coverable = in_coverage               # the project's single coverage test (radar.in_coverage)
 
 
 def track_summary(env, tr) -> tuple[np.ndarray, bool]:
@@ -127,7 +126,7 @@ def track_summary(env, tr) -> tuple[np.ndarray, bool]:
         q = np.clip(np.asarray(tr.class_probs, float), 1e-12, 1)
         ent = float(-(q * np.log(q)).sum() / np.log(len(CLASS_NAMES)))
     recent = sum(1 for t in tr.updated_by.values() if env.t - t < 3.0)
-    pending = any(q.req.track_id == tr.id for sch in env.schedulers for q in sch.queue)
+    pending = tr.id in env.dispatcher.pending_track_ids()      # the centre's record, not the radars' queues
     f = np.array([
         1.0,
         tr.x[0] / (POS_SCALE * area), tr.x[1] / (POS_SCALE * area), tr.x[2] / 5000.0,
@@ -155,7 +154,11 @@ def _snr_features(tr) -> list:
 
 
 def radar_summary(env, i: int) -> np.ndarray:
-    p, st, sch = env.radar_params[i], env.radar_states[i], env.schedulers[i]
+    """Summary rho_i of radar i from what the centre has: the radar's published
+    parameters, its last status message (status board, possibly old or lost),
+    its answers and the reports that arrived -- never its internal state."""
+    p, board = env.radar_params[i], env.status_board
+    s = board.get(i)
     area = float(env.sc["area_radius_m"])
     answers = env.last_answers.get(i, [])
     frac = np.zeros(4)
@@ -163,24 +166,25 @@ def radar_summary(env, i: int) -> np.ndarray:
         for a in answers:
             frac[["accepted", "delayed", "partial", "rejected"].index(a.response.value)] += 1
         frac /= len(answers)
-    h_margin = 1 - np.clip((st.heat_k - p.h_ambient_k) / (p.h_max_k - p.h_ambient_k), 0, 1)
+    age = min(1.0, board.age(i, env.t) / board.timeout_s)
     return np.array([
-        float(st.online),
+        float(board.assumed_online(i, env.t)),
         p.pos[0] / (POS_SCALE * area), p.pos[1] / (POS_SCALE * area),
         np.sin(p.heading), np.cos(p.heading),
-        st.energy_j / p.e_max_j, h_margin, st.channels_free / p.c_max,
-        len(sch.queue) / p.c_max,
+        s.energy_frac if s else 0.0, s.heat_margin if s else 0.0,
+        s.channels_free / p.c_max if s else 0.0, s.queue_len / p.c_max if s else 0.0,
         *frac,
         min(1.0, env.last_report_counts.get(i, 0) / 20.0),
-        float(st.mode in (Mode.TRACK, Mode.INTERLEAVED)),
-        min(1.0, env.track_load[i] / max(env.step_count * p.profiles[Mode.TRACK].dwell_s, 1e-9)),
+        float(s.tracking) if s else 0.0,
+        s.track_share if s else 0.0,
+        age,
     ])
 
 
 def service_quality(env, i: int, tr) -> tuple[np.ndarray, bool]:
     """Expected result if radar i updated track tr with a full track dwell now."""
-    p, st = env.radar_params[i], env.radar_states[i]
-    if not (st.online and _coverable(p, tr)):
+    p = env.radar_params[i]
+    if not env.dispatcher.can_request(i, tr):          # same eligibility as the requests themselves
         return np.zeros(len(QUALITY_FEATURES)), False
     prof = p.profiles[Mode.TRACK]
     r = float(np.linalg.norm(tr.x[:3] - p.pos))

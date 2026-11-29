@@ -23,9 +23,9 @@ class Policy:
 
 
 def _coverable(env, i, tr) -> bool:
-    p = env.radar_params[i]
-    r, a, _, _ = geo.measure(tr.x[:3], tr.x[3:], p.pos, p.heading)
-    return abs(a) <= np.deg2rad(p.fov_az_deg) and r <= p.r_max_m
+    """Radar i can look at track tr (radar.in_coverage: range, field of view, elevation)."""
+    from src.core.radar import in_coverage
+    return in_coverage(env.radar_params[i], tr)
 
 
 def _low_energy(env, i, frac=0.15) -> bool:
@@ -64,7 +64,7 @@ def task_order(env, confirm_sent: dict) -> list:
     live = {tr.id for tr in env.tracker.tracks}
     for tid in [t for t in confirm_sent if t not in live]:
         del confirm_sent[tid]
-    pending = {q.req.track_id for sch in env.schedulers for q in sch.queue}
+    pending = env.dispatcher.pending_track_ids()     # the centre's record of answered requests
     fresh = sorted([tr for tr in env.tracker.tracks if not tr.confirmed and tr.id not in pending
                     and confirm_sent.get(tr.id) != tr.hits], key=lambda tr: -tr.born_t)
     due = sorted([tr for tr in env.tracker.tracks if tr.confirmed and tr.id not in pending and _due(env, tr)],
@@ -188,25 +188,23 @@ class TaskManagerGreedy(Policy):
         return {a: 1 for a in env.agents}
 
     def requests(self, env) -> dict:
-        from src.core.scheduler import Request
+        from src.core.dispatch import Decision
         if not hasattr(self, "confirm_sent"):
             self.confirm_sent = {}
         load = {i: 0 for i in range(env.n_radars)}
-        out: dict = {}
+        decisions = []
         for tr, confirm in task_order(env, self.confirm_sent):
-            cands = [i for i in range(env.n_radars)
-                     if env.radar_states[i].online and _coverable(env, i, tr)]
+            cands = [i for i in range(env.n_radars) if env.dispatcher.can_request(i, tr)]
             if not cands:
                 continue
             i = min(cands, key=lambda j: (load[j], np.linalg.norm(tr.x[:3] - env.radar_params[j].pos)))
             load[i] += 1
             if confirm:
                 self.confirm_sent[tr.id] = tr.hits
-                req = Request.for_track(tr, env.t, deadline_s=env.t + CONFIRM_S, priority=10.0)
+                decisions.append(Decision(i, tr.id, deadline_s=env.t + CONFIRM_S, priority=10.0))
             else:
-                req = Request.for_track(tr, env.t, deadline_s=env.t + REVISIT_S, priority=tr.ekf.pos_std / 100.0)
-            out.setdefault(i, []).append(req)
-        return out
+                decisions.append(Decision(i, tr.id, deadline_s=env.t + REVISIT_S, priority=tr.ekf.pos_std / 100.0))
+        return env.dispatcher.build(decisions)
 
 
 class ConfirmGreedy(GreedyCentral):

@@ -49,31 +49,31 @@
             "tail": -10.526,
             "top": -1.386
           },
-          "reports": 3,
-          "detected_step_share": 0.05,
-          "tracked_step_share": 0.0,
+          "reports": 7,
+          "detected_step_share": 0.11666666666666667,
+          "tracked_step_share": 0.4166666666666667,
           "first_report_t_s": 1.0,
-          "first_tracked_t_s": null,
+          "first_tracked_t_s": 18.0,
           "reports_per_radar": {
-            "1": 3
+            "1": 7
           },
           "zone_min_dist_m": {
             "Zone A": 203.9150394319097
           },
           "snr_db": {
-            "min": 20.0546236519552,
-            "p50": 21.635981800425444,
-            "max": 59.92309043588893
+            "min": 21.635981800425444,
+            "p50": 48.07962005785835,
+            "max": 59.236902340912856
           },
           "abs_doppler_khz": {
             "min": 17.100856462021884,
-            "p50": 18.252201207442102,
-            "max": 18.46458467740063
+            "p50": 18.280836859687554,
+            "max": 18.308360467619785
           },
           "abs_rdot_mps": {
             "min": 256.3353896327362,
-            "p50": 273.5936131944818,
-            "max": 276.7771613193536
+            "p50": 274.02285082313665,
+            "max": 274.4354193268882
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -126,31 +126,31 @@
             "tail": -6.648,
             "top": -1.214
           },
-          "reports": 2,
-          "detected_step_share": 0.03333333333333333,
-          "tracked_step_share": 0.0,
-          "first_report_t_s": 23.0,
-          "first_tracked_t_s": null,
+          "reports": 8,
+          "detected_step_share": 0.13333333333333333,
+          "tracked_step_share": 0.5,
+          "first_report_t_s": 14.5,
+          "first_tracked_t_s": 15.5,
           "reports_per_radar": {
-            "1": 2
+            "1": 8
           },
           "zone_min_dist_m": {
             "Zone A": 178.9150641456469
           },
           "snr_db": {
-            "min": 41.97210240326305,
-            "p50": 47.04313648238491,
-            "max": 52.11417056150676
+            "min": 28.30104706064262,
+            "p50": 48.83326505138763,
+            "max": 63.660732091751655
           },
           "abs_doppler_khz": {
-            "min": 16.834087476462585,
-            "p50": 16.842748372780612,
-            "max": 16.851409269098635
+            "min": 16.8137012157335,
+            "p50": 16.82048270742784,
+            "max": 16.845386254374745
           },
           "abs_rdot_mps": {
-            "min": 252.33662313778677,
-            "p50": 252.46644670756996,
-            "max": 252.59627027735314
+            "min": 252.0310407771167,
+            "p50": 252.1326927803143,
+            "max": 252.5059875579209
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -201,7 +201,7 @@
         "valley_width_m": 3232.7
       },
       "terrain_relief_m": 2472.0071512447134,
-      "false_alarm_reports": 11,
+      "false_alarm_reports": 20,
       "label_space": "target_classes_v1"
     },
     {
@@ -543,14 +543,13 @@
             "tail": -6.677,
             "top": 7.323
           },
-          "reports": 7,
-          "detected_step_share": 0.11666666666666667,
-          "tracked_step_share": 0.35,
-          "first_report_t_s": 18.5,
-          "first_tracked_t_s": 20.0,
+          "reports": 1,
+          "detected_step_share": 0.016666666666666666,
+          "tracked_step_share": 0.0,
+          "first_report_t_s": 18.0,
+          "first_tracked_t_s": null,
           "reports_per_radar": {
-            "0": 2,
-            "1": 5
+            "1": 1
           },
           "zone_min_dist_m": {
             "Zone A": 186.17442504940385,
@@ -558,19 +557,19 @@
             "Zone C": 3331.2743477778117
           },
           "snr_db": {
-            "min": 11.853548311154507,
-            "p50": 44.38166920149268,
-            "max": 64.6094076762934
+            "min": 20.76372148304396,
+            "p50": 20.76372148304396,
+            "max": 20.76372148304396
           },
           "abs_doppler_khz": {
-            "min": 3.9663149310495167,
-            "p50": 29.89658308554231,
-            "max": 38.42337645548239
+            "min": 31.444819516853833,
+            "p50": 31.444819516853833,
+            "max": 31.444819516853833
           },
           "abs_rdot_mps": {
-            "min": 59.453565119071754,
-            "p50": 448.13850645079765,
-            "max": 575.9519236124197
+            "min": 471.34598671619915,
+            "p50": 471.34598671619915,
+            "max": 471.34598671619915
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -703,13 +702,13 @@
             "tail": -3.076,
             "top": 6.067
           },
-          "reports": 4,
-          "detected_step_share": 0.06666666666666667,
+          "reports": 6,
+          "detected_step_share": 0.1,
           "tracked_step_share": 0.65,
           "first_report_t_s": 10.0,
           "first_tracked_t_s": 11.0,
           "reports_per_radar": {
-            "1": 4
+            "1": 6
           },
           "zone_min_dist_m": {
             "Zone A": 186.08426452382375,
@@ -717,19 +716,19 @@
             "Zone C": 57.41876293730255
           },
           "snr_db": {
-            "min": 28.772922556280488,
-            "p50": 37.3091589040815,
+            "min": 31.765451484970146,
+            "p50": 38.485778816156,
             "max": 49.245037993546326
           },
           "abs_doppler_khz": {
             "min": 37.5197748158317,
-            "p50": 37.65001429900883,
-            "max": 38.08097807357347
+            "p50": 37.783444931714456,
+            "max": 38.07249884716222
           },
           "abs_rdot_mps": {
             "min": 562.4072757822341,
-            "p50": 564.3595165217503,
-            "max": 570.8195009860347
+            "p50": 566.3595913893159,
+            "max": 570.6924005796463
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -800,7 +799,7 @@
         "valley_width_m": 4163.0
       },
       "terrain_relief_m": 1307.2953607583,
-      "false_alarm_reports": 18,
+      "false_alarm_reports": 12,
       "label_space": "target_classes_v1"
     },
     {
@@ -1068,30 +1067,30 @@
             "tail": 16.656,
             "top": 25.654
           },
-          "reports": 9,
-          "detected_step_share": 0.13333333333333333,
-          "tracked_step_share": 0.5,
-          "first_report_t_s": 13.5,
-          "first_tracked_t_s": 15.5,
+          "reports": 3,
+          "detected_step_share": 0.05,
+          "tracked_step_share": 0.016666666666666666,
+          "first_report_t_s": 25.5,
+          "first_tracked_t_s": 30.0,
           "reports_per_radar": {
-            "0": 6,
-            "1": 3
+            "0": 2,
+            "1": 1
           },
           "zone_min_dist_m": {},
           "snr_db": {
-            "min": 13.599309793043297,
-            "p50": 61.76372582445311,
-            "max": 79.31065405842938
+            "min": 19.040335599694146,
+            "p50": 30.707147955131312,
+            "max": 52.21105182219537
           },
           "abs_doppler_khz": {
-            "min": 2.1128971910776344,
-            "p50": 3.400898475210019,
-            "max": 5.820314151282305
+            "min": 2.076147799703555,
+            "p50": 5.78173245245304,
+            "max": 6.0724220541862515
           },
           "abs_rdot_mps": {
-            "min": 31.671532120722986,
-            "p50": 50.97818566458318,
-            "max": 87.24431428725529
+            "min": 31.12067260222102,
+            "p50": 86.66598917096326,
+            "max": 91.02331668189527
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -1144,32 +1143,32 @@
             "tail": -11.079,
             "top": -1.805
           },
-          "reports": 8,
-          "detected_step_share": 0.13333333333333333,
-          "tracked_step_share": 0.5333333333333333,
-          "first_report_t_s": 13.0,
-          "first_tracked_t_s": 14.5,
+          "reports": 16,
+          "detected_step_share": 0.26666666666666666,
+          "tracked_step_share": 0.5666666666666667,
+          "first_report_t_s": 12.5,
+          "first_tracked_t_s": 13.5,
           "reports_per_radar": {
-            "0": 8
+            "0": 16
           },
           "zone_min_dist_m": {
             "Zone A": 44.377993371501944,
             "Zone B": 2105.0764995510485
           },
           "snr_db": {
-            "min": 26.945447877009563,
-            "p50": 47.697138720124116,
-            "max": 58.5735234390339
+            "min": 19.81096218284155,
+            "p50": 31.642062825543306,
+            "max": 61.292440663725586
           },
           "abs_doppler_khz": {
-            "min": 17.141809684579872,
-            "p50": 17.216941960371656,
-            "max": 17.245949136628457
+            "min": 17.148137109119943,
+            "p50": 17.221149136545442,
+            "max": 17.2478156899578
           },
           "abs_rdot_mps": {
-            "min": 256.9492629954202,
-            "p50": 258.0754674771579,
-            "max": 258.51027411064115
+            "min": 257.0441087032041,
+            "p50": 258.13853146147676,
+            "max": 258.5382530411707
           },
           "checks": {
             "speed_in_hard_band": true,
@@ -1289,7 +1288,7 @@
         "valley_width_m": 3397.3
       },
       "terrain_relief_m": 1230.7864635336362,
-      "false_alarm_reports": 10,
+      "false_alarm_reports": 12,
       "label_space": "target_classes_v1"
     }
   ],

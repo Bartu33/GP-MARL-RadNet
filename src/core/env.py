@@ -24,7 +24,6 @@ Team reward (same for every agent), following the project brief:
 from __future__ import annotations
 
 import functools
-from dataclasses import replace
 import time
 
 import numpy as np
@@ -34,12 +33,14 @@ from pettingzoo import ParallelEnv
 from src.core import geometry as geo
 from src.core.evaluation import TrackEvaluator
 from src.core.modes import Mode
-from src.core.radar import RadarAction, RadarState, radar_step, resource_vector, snr_linear, antenna_gain
+from src.core.radar import RadarAction, RadarState, antenna_gain, in_coverage, radar_step, resource_vector, snr_linear
 from src.core.radar import los_status
 from src.core.rcs import incidence_in_body
 from src.core.scenario import build_radars, scenario_snapshot, validate_scenario
 from src.core.association import AssociationTable
+from src.core.dispatch import Dispatcher
 from src.core.scheduler import LocalScheduler
+from src.core.status import RadarStatusBoard, make_status
 from src.core.targets import CLASS_NAMES, advance, keep_above_ground, spawn_class_target, spawn_target
 from src.core.terrain import build_terrain
 from src.models.classifier.classifier import accumulate
@@ -152,6 +153,7 @@ class RadarNetEnv(ParallelEnv):
         # control link (requests to / answers from the radars): own streams, so that
         # report losses draw the same numbers whether or not requests are sent
         self.rng_ctrl = [make_rng(4, i) for i in range(self.n_radars)]
+        self.rng_status = [make_rng(5, i) for i in range(self.n_radars)]     # status messages (status.py)
         self.rng_policy = make_rng(3)
         self.rng = self.rng_policy              # legacy policy RNG access
         self.rng_radar = self.rng_radars          # name used by the task-manager / PPI code
@@ -199,11 +201,18 @@ class RadarNetEnv(ParallelEnv):
         self.assoc = AssociationTable(**self.sc.get("association", {}))
         self._beam_len = [None] * self.n_radars
         self._beam_track = [None] * self.n_radars      # track a direct TRACK action dwells on
-        self.control_stats = {"requests_lost": 0, "answers_lost": 0}
+        self.control_stats = {"requests_lost": 0, "answers_lost": 0, "requests_to_silent_radar": 0}
         # local schedulers: used when the centre sends track-update requests (step_requests)
         self.schedulers = [LocalScheduler(p, self.dt, **self.sc.get("scheduler", {})) for p in self.radar_params]
         self.last_answers: dict = {}
         self.step_answers: dict = {}
+        # centre's view of the radars: periodic status messages over the lossy link (status.py)
+        self.status_board = RadarStatusBoard(self.n_radars, **self.sc.get("status", {}))
+        self._status_every = max(1, int(round(self.status_board.period_s / self.dt)))
+        for i in range(self.n_radars):                  # start-up handshake: every radar reports once
+            self.status_board.receive(make_status(self, i))
+        # centre: task-manager decisions -> requests (dispatch.py)
+        self.dispatcher = Dispatcher(self)
         self.last_report_counts: dict = {}
         self.track_events = {"info_gain": 0.0, "confirmed_deleted": 0, "newly_confirmed": 0}
         self._update_slots()
@@ -267,19 +276,23 @@ class RadarNetEnv(ParallelEnv):
         self.step_answers, looks = {}, {}
         for i, sch in enumerate(self.schedulers):
             st = self.radar_states[i]
-            # the centre names the radar's own local track for the requested system track
-            # (association table); the radar may then aim with that track if it is fresher
-            sent = [r if r.local_track_id is not None else replace(r, local_track_id=self.assoc.local_of(i, r.track_id))
-                    for r in requests.get(i, [])]
+            # requests come from the centre's Dispatcher (snapshot, local track number,
+            # deadline); this method only carries them to the radars and back
+            sent = list(requests.get(i, []))
             local = ({tr.id: tr for tr in self.local_trackers[i].tracks}, self.t) if self.local_trackers else None
             if sent and self.rng_ctrl[i].random() < drop:
                 self.control_stats["requests_lost"] += len(sent)
                 sent = []
-            answers = sch.submit(self.t, sent, st, local=local)
+            if st.online:
+                answers = sch.submit(self.t, sent, st, local=local)
+            else:                                        # a failed radar receives and answers nothing:
+                self.control_stats["requests_to_silent_radar"] += len(sent)   # the centre sees silence
+                answers = []
             if answers and self.rng_ctrl[i].random() < drop:
                 self.control_stats["answers_lost"] += len(answers)
                 answers = []
             self.step_answers[i] = answers
+            self.dispatcher.note_answers(i, answers)
             if answers or i not in self.last_answers:
                 self.last_answers[i] = answers
             looks[i] = sch.next_action(t_next, st, local=local)
@@ -407,6 +420,7 @@ class RadarNetEnv(ParallelEnv):
         }
         self._update_ppi(at_radar, all_reports)
         self._update_channels()
+        self._publish_status()
         if self.classifier is not None and self.step_count % 4 == 0:      # every 2 s
             probs = self.classifier.classify_tracks(self.tracker.tracks)
             for tr in self.tracker.tracks:
@@ -524,6 +538,20 @@ class RadarNetEnv(ParallelEnv):
         self._comm = [[len(self._own_reports[i]), recv[i]] for i in range(self.n_radars)]
         self.assoc.prune(self.t, {tr.id for tr in self.tracker.tracks})
 
+    def _publish_status(self):
+        """Every status period each live radar sends its status over the lossy link."""
+        if self.step_count % self._status_every:
+            return
+        drop = self.sc["stress"].get("comm_drop_prob", 0.0)
+        for i, st in enumerate(self.radar_states):
+            if not st.online:
+                continue                                  # a failed radar is silent
+            self.status_board.stats["sent"] += 1
+            if self.rng_status[i].random() < drop:
+                self.status_board.stats["lost"] += 1
+                continue
+            self.status_board.receive(make_status(self, i))
+
     def link_of(self, radar: int, local_id: int):
         """System track linked to this radar's local track in the centre's association table."""
         return self.assoc.fused_of(radar, local_id)
@@ -551,8 +579,8 @@ class RadarNetEnv(ParallelEnv):
             return RadarAction(Mode.SEARCH)          # empty slot -> fall back to search
         p = self.radar_params[i]
         meas = geo.measure(tr.x[:3], tr.x[3:], p.pos, p.heading)
-        if abs(meas[1]) > np.deg2rad(p.fov_az_deg) or meas[0] > p.r_max_m:
-            return RadarAction(Mode.SEARCH)          # outside this radar's coverage
+        if not in_coverage(p, tr):
+            return RadarAction(Mode.SEARCH)          # outside this radar's coverage (radar.in_coverage)
         self._beam_len[i] = float(meas[0]) * 1.15
         self._beam_track[i] = tr.id
         return RadarAction(mode, beam=(meas[1], meas[2]))

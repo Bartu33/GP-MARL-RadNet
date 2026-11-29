@@ -51,7 +51,7 @@ import numpy as np
 
 from . import geometry as geo
 from .modes import INTERLEAVE_SEARCH_BEAMS, Mode
-from .radar import RadarAction, RadarParams, RadarState
+from .radar import RadarAction, RadarParams, RadarState, in_coverage
 
 CHANNEL_HOLD_S = 3.0                  # a track dwelt on this recently still holds a channel
 
@@ -128,12 +128,7 @@ class _Queued:
     partial: bool
 
 
-def _coverable(p: RadarParams, tr) -> bool:
-    """``tr``: a track (anything with a state ``x`` [p, v]) or such a state vector."""
-    x = tr if isinstance(tr, np.ndarray) else tr.x
-    r, a, e, _ = geo.measure(x[:3], x[3:], p.pos, p.heading)
-    return (abs(a) <= np.deg2rad(p.fov_az_deg) and p.r_min_m <= r <= p.r_max_m
-            and np.deg2rad(p.el_min_deg) <= e <= np.deg2rad(p.el_max_deg))
+_coverable = in_coverage               # the project's single coverage test (radar.in_coverage)
 
 
 def dwell_affordable(p: RadarParams, s: RadarState, mode: Mode) -> bool:
