@@ -147,6 +147,9 @@ class RadarNetEnv(ParallelEnv):
         self.rng_targets = [make_rng(0, i) for i in range(len(self.sc["targets"]))]
         self.rng_radars = [make_rng(1, i) for i in range(self.n_radars)]
         self.rng_comm = [make_rng(2, i) for i in range(self.n_radars)]
+        # control link (requests to / answers from the radars): own streams, so that
+        # report losses draw the same numbers whether or not requests are sent
+        self.rng_ctrl = [make_rng(4, i) for i in range(self.n_radars)]
         self.rng_policy = make_rng(3)
         self.rng = self.rng_policy              # legacy policy RNG access
         self.rng_radar = self.rng_radars          # name used by the task-manager / PPI code
@@ -191,6 +194,8 @@ class RadarNetEnv(ParallelEnv):
         self._comm = [[0, 0] for _ in range(self.n_radars)]
         self._links: dict = {}
         self._beam_len = [None] * self.n_radars
+        self._beam_track = [None] * self.n_radars      # track a direct TRACK action dwells on
+        self.control_stats = {"requests_lost": 0, "answers_lost": 0}
         # local schedulers: used when the centre sends track-update requests (step_requests)
         self.schedulers = [LocalScheduler(p, self.dt, **self.sc.get("scheduler", {})) for p in self.radar_params]
         self.last_answers: dict = {}
@@ -247,17 +252,29 @@ class RadarNetEnv(ParallelEnv):
         (``self.last_answers``) and chooses its own look for this step; the centre
         never sets a radar mode.  Returns the same tuple as :meth:`step`."""
         t_next = self.t + self.dt
-        tracks = {tr.id: tr for tr in self.tracker.tracks}
-        # step_answers: answers given in this step (rewards); last_answers: each radar's
-        # answers to the last requests it received, kept until it gets new ones (the
+        # Requests carry their own track snapshot (scheduler.Request.for_track); the
+        # radars never see the centre's track table.  Requests and answers travel on the
+        # same lossy link as the reports (stress.comm_drop_prob): a lost request never
+        # reaches the radar, a lost answer never reaches the centre.
+        # step_answers: answers the centre received in this step (rewards); last_answers:
+        # the last answers received from each radar, kept until new ones arrive (the
         # observation; a 1-s decision spans two 0.5-s steps, the second without requests)
+        drop = self.sc["stress"].get("comm_drop_prob", 0.0)
         self.step_answers, looks = {}, {}
         for i, sch in enumerate(self.schedulers):
             st = self.radar_states[i]
-            self.step_answers[i] = sch.submit(self.t, requests.get(i, []), tracks, st)
-            if requests.get(i) or i not in self.last_answers:
-                self.last_answers[i] = self.step_answers[i]
-            looks[i] = sch.next_action(t_next, tracks, st)
+            sent = list(requests.get(i, []))
+            if sent and self.rng_ctrl[i].random() < drop:
+                self.control_stats["requests_lost"] += len(sent)
+                sent = []
+            answers = sch.submit(self.t, sent, st)
+            if answers and self.rng_ctrl[i].random() < drop:
+                self.control_stats["answers_lost"] += len(answers)
+                answers = []
+            self.step_answers[i] = answers
+            if answers or i not in self.last_answers:
+                self.last_answers[i] = answers
+            looks[i] = sch.next_action(t_next, st)
         served = {i: sch.last_served for i, sch in enumerate(self.schedulers) if sch.last_served is not None}
         out = self.step({a: 1 for a in self.agents}, radar_actions=looks)
         # requested dwells: did the radar detect the track it was asked to look at?
@@ -317,6 +334,9 @@ class RadarNetEnv(ParallelEnv):
                 act = self._decode_action(i, a % self.n_base_actions)
             reports, _ = radar_step(self.targets, act, st, p, self.dt, self.rng_radars[i], radar_index=i,
                                     terrain=self.terrain)
+            direct = radar_actions is None or i not in radar_actions
+            if direct and self._beam_track[i] is not None and st.mode in (Mode.TRACK, Mode.INTERLEAVED):
+                self.schedulers[i].note_dwell(self._beam_track[i], self.t)   # holds a tracking channel
             traces = self._record_episode_reports(i, reports) if self.record_episode else None
             if step_traces is not None:
                 step_traces.update(traces)
@@ -510,6 +530,7 @@ class RadarNetEnv(ParallelEnv):
 
     def _decode_action(self, i: int, a: int) -> RadarAction:
         self._beam_len[i] = None
+        self._beam_track[i] = None
         if a == 0:
             return RadarAction(Mode.IDLE)
         if a == 1:
@@ -526,6 +547,7 @@ class RadarNetEnv(ParallelEnv):
         if abs(meas[1]) > np.deg2rad(p.fov_az_deg) or meas[0] > p.r_max_m:
             return RadarAction(Mode.SEARCH)          # outside this radar's coverage
         self._beam_len[i] = float(meas[0]) * 1.15
+        self._beam_track[i] = tr.id
         return RadarAction(mode, beam=(meas[1], meas[2]))
 
     def _update_slots(self):
@@ -550,9 +572,11 @@ class RadarNetEnv(ParallelEnv):
         self.slots = slots
 
     def _update_channels(self):
-        for i, (p, st) in enumerate(zip(self.radar_params, self.radar_states)):
-            busy = sum(1 for tr in self.tracker.tracks if self.t - tr.updated_by.get(i, -1e9) < 3.0)
-            st.channels_free = max(0, p.c_max - busy)
+        # one definition of a held tracking channel, the scheduler's: queued requests and
+        # tracks this radar dwelt on recently (scheduler.CHANNEL_HOLD_S); the scheduler
+        # limits its queue by the same count
+        for st, sch in zip(self.radar_states, self.schedulers):
+            st.channels_free = sch.channels_free(self.t)
 
     def _observe(self, i: int) -> np.ndarray:
         p, st = self.radar_params[i], self.radar_states[i]

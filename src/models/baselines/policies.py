@@ -202,9 +202,9 @@ class TaskManagerGreedy(Policy):
             load[i] += 1
             if confirm:
                 self.confirm_sent[tr.id] = tr.hits
-                req = Request(tr.id, deadline_s=env.t + CONFIRM_S, priority=10.0, issued_t=env.t)
+                req = Request.for_track(tr, env.t, deadline_s=env.t + CONFIRM_S, priority=10.0)
             else:
-                req = Request(tr.id, deadline_s=env.t + REVISIT_S, priority=tr.ekf.pos_std / 100.0, issued_t=env.t)
+                req = Request.for_track(tr, env.t, deadline_s=env.t + REVISIT_S, priority=tr.ekf.pos_std / 100.0)
             out.setdefault(i, []).append(req)
         return out
 

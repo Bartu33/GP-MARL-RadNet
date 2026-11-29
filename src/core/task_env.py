@@ -95,7 +95,7 @@ class TaskManagerEnv(Env):
             dup += tr.id in seen
             redundant += not _due(self.sim, tr)
             seen.add(tr.id)
-            reqs[i] = [Request(tr.id, deadline_s=self.sim.t + self.deadline_s, issued_t=self.sim.t)]
+            reqs[i] = [Request.for_track(tr, self.sim.t, deadline_s=self.sim.t + self.deadline_s)]
         return reqs, dup, redundant
 
     def greedy_action(self) -> np.ndarray:
