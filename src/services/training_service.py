@@ -34,6 +34,9 @@ def main():
                     help="--task: teacher episodes for the behaviour-cloning warm start (0 = start from scratch)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--terrain", default=None, choices=["tiles", "procedural", "flat"],
+                    help="terrain source for every training episode (default: the scenario's; "
+                         "'auto' is resolved once, tiles if they load, else procedural)")
     args = ap.parse_args()
 
     if args.task:
@@ -41,8 +44,7 @@ def main():
 
     from src.models.marl.mappo import DEFAULT_CKPT, MAPPOConfig, MAPPOTrainer
 
-    sc = load_scenario(args.scenario)
-    sc["duration_s"] = args.episode_s
+    sc = _training_scenario(args)
     clf = load_classifier()
     trainer = MAPPOTrainer(lambda: RadarNetEnv(sc, classifier=clf),
                            MAPPOConfig(centralised_critic=not args.ippo, central_actor=args.central),
@@ -55,12 +57,20 @@ def main():
     print("saved", out)
 
 
+def _training_scenario(args) -> dict:
+    """The scenario of a training run, on one fixed terrain (fix_terrain) for every episode."""
+    from src.services.simulation_service import fix_terrain
+    sc, source = fix_terrain(load_scenario(args.scenario), getattr(args, "terrain", None))
+    sc["duration_s"] = args.episode_s
+    print(f"scenario {args.scenario}: terrain {source}")
+    return sc
+
+
 def train_task(args):
     from src.core.task_env import TaskManagerEnv
     from src.models.rl.ppo import DEFAULT_CKPT, PPOConfig, PPOTrainer
 
-    sc = load_scenario(args.scenario)
-    sc["duration_s"] = args.episode_s
+    sc = _training_scenario(args)
     cfg = PPOConfig(lr=1e-4, ent_coef=0.003) if args.bc_episodes else PPOConfig()
     # the simulator's classifier, as in run_episode: the observation's class entropy
     # must look the same in training and in use

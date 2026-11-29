@@ -730,7 +730,7 @@ with tab_exp:
         st.session_state["exp_df"] = df
     df = st.session_state.get("exp_df")
     if df is not None and not df.empty:
-        metrics = [c for c in df.columns if c not in ("policy", "seed")]
+        metrics = [c for c in df.columns if c not in ("policy", "seed", "terrain")]
         default = [m for m in ("coverage_in_range", "single_best_coverage", "track_losses", "longest_track_s", "reacquire_s",
                                "correct_class_continuity", "pos_rmse_m", "return") if m in metrics]
         shown = st.multiselect("Columns", metrics, default=default, key="exp_cols",
@@ -740,7 +740,9 @@ with tab_exp:
         table = pd.DataFrame({m: [f"{a:.3g} ± {b:.2g}" if np.isfinite(a) else "—"
                                   for a, b in zip(mean[m], std[m])] for m in shown}, index=mean.index)
         st.dataframe(table, width="stretch")
-        metric = st.selectbox("Metric", [c for c in df.columns if c not in ("policy", "seed")])
+        st.caption(f"All episodes on the same terrain: **{df.attrs.get('terrain_source', df.get('terrain', pd.Series(['?'])).iloc[0])}** "
+                   "(scenario 'auto' is resolved once: real elevation tiles if they load, else procedural).")
+        metric = st.selectbox("Metric", metrics)
         import plotly.express as px
         fig = px.box(df, x="policy", y=metric, points="all", template="plotly_dark")
         fig.update_layout(paper_bgcolor="#0E1417", plot_bgcolor="#151D21", height=380)

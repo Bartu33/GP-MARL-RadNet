@@ -276,9 +276,42 @@ def run_episode(scenario, policy_name: str = "central_greedy", seed: int | None 
     return env, {**summarize(env), "decision_ms": float(np.mean(decide) * 1000) if decide else np.nan}
 
 
-def compare_policies(scenario, policies, seeds=(0, 1, 2), classifier="auto", progress=None) -> pd.DataFrame:
-    """Run every policy on every seed.  ``progress(done, total, label)`` is
-    called after each episode (used by the dashboard's progress bar)."""
+def fix_terrain(scenario, source: str | None = None) -> tuple[dict, str]:
+    """Copy of ``scenario`` with a concrete terrain source, and that source.
+
+    ``terrain: {source: auto}`` means real elevation tiles (cached under
+    data/raw/terrain) with a silent fallback to procedural hills when they cannot
+    be fetched.  Within one comparison or training run that fallback could differ
+    between machines, clones or runs, and the results would not say which terrain
+    they came from.  ``source`` forces one ("tiles" | "procedural" | "flat");
+    otherwise ``auto`` is resolved once here: "tiles" if they load, else "procedural"."""
+    from copy import deepcopy
+    from src.core.terrain import Terrain
+    sc = deepcopy(load_scenario(scenario) if isinstance(scenario, str) else scenario)
+    spec = sc.get("terrain") or {"source": "flat"}
+    spec = dict(spec) if isinstance(spec, dict) else {"source": spec}
+    if source is None:
+        source = spec.get("source", "flat")
+        if source == "auto":
+            try:
+                Terrain.from_tiles(sc["site"]["lat"], sc["site"]["lon"], spec.get("resolution", 512))
+                source = "tiles"
+            except Exception:                                   # offline and nothing cached
+                source = "procedural"
+    if source not in ("tiles", "procedural", "flat"):
+        raise ValueError(f"terrain source: expected tiles | procedural | flat, got {source!r}")
+    spec["source"] = source
+    sc["terrain"] = spec
+    return sc, source
+
+
+def compare_policies(scenario, policies, seeds=(0, 1, 2), classifier="auto", progress=None,
+                     terrain: str | None = None) -> pd.DataFrame:
+    """Run every policy on every seed, all on the same terrain (:func:`fix_terrain`;
+    ``terrain`` forces a source).  ``progress(done, total, label)`` is called after
+    each episode (used by the dashboard's progress bar).  The terrain used is in
+    the ``terrain`` column and ``df.attrs["terrain_source"]``."""
+    scenario, terrain_source = fix_terrain(scenario, terrain)
     rows, skipped = [], {}
     clf = load_classifier() if classifier == "auto" else classifier
     seeds = list(seeds)
@@ -295,12 +328,13 @@ def compare_policies(scenario, policies, seeds=(0, 1, 2), classifier="auto", pro
                 if progress is not None:
                     progress(done, total, f"{pol} skipped")
                 break
-            rows.append({"policy": pol, "seed": s, **summ})
+            rows.append({"policy": pol, "seed": s, "terrain": terrain_source, **summ})
             done += 1
             if progress is not None:
                 progress(done, total, f"{pol} · seed {s}")
     df = pd.DataFrame(rows)
     df.attrs["skipped"] = skipped             # policy -> reason (shown by the dashboard)
+    df.attrs["terrain_source"] = terrain_source
     return df
 
 
