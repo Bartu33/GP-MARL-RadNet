@@ -107,22 +107,24 @@ class TrackManager:
         self.history_len = history_len
         self.tracks: list[Track] = []
         self._next_id = 1
-        # report -> track id of the last process() call, keyed by id(report["z"]);
-        # read by the fusion centre to link local tracks to integrated tracks (PPI scopes)
-        self.last_assoc: dict[int, int] = {}
         self.step = 0                                  # tracker steps processed so far
 
     def predict(self, dt: float):
         for tr in self.tracks:
             tr.ekf.predict(dt)
 
-    def process(self, t: float, detections: list[dict], radars):
+    def process(self, t: float, detections: list[dict], radars) -> list[int | None]:
         """Associate and fuse all reports of this step.  ``radars`` is the list
-        of RadarParams (positions/headings needed by the measurement model)."""
-        self.last_assoc = {}
+        of RadarParams (positions/headings needed by the measurement model).
+
+        Returns, in the order of ``detections``, the id of the track each report
+        updated or started (None: below ``init_min_quality``, not used)."""
+        assigned: list[int | None] = [None] * len(detections)
         by_radar: dict[int, list[dict]] = {}
-        for d in detections:
+        index: dict[int, list[int]] = {}
+        for n, d in enumerate(detections):
             by_radar.setdefault(d["radar"], []).append(d)
+            index.setdefault(d["radar"], []).append(n)
 
         for ri, dets in by_radar.items():
             rp = radars[ri]
@@ -146,7 +148,7 @@ class TrackManager:
                 tr.hits += 1
                 tr.last_update_t = t
                 tr.updated_by[ri] = t
-                self.last_assoc[id(d["z"])] = tr.id
+                assigned[index[ri][di]] = tr.id
                 tr.record_snr(ri, t, d.get("snr_db"))
                 tr.hit_steps.append(self.step)
                 if not tr.confirmed and self._m_of_n(tr):
@@ -158,7 +160,7 @@ class TrackManager:
                 tr = Track(self._next_id, ekf, t, t, updated_by={ri: t}, hit_steps=[self.step])
                 tr.record_snr(ri, t, d.get("snr_db"))
                 self.tracks.append(tr)
-                self.last_assoc[id(d["z"])] = self._next_id
+                assigned[index[ri][di]] = self._next_id
                 self._next_id += 1
 
         self._prune(t)
@@ -167,6 +169,7 @@ class TrackManager:
             tr.history.append((t, tr.ekf.x.copy()))
             if len(tr.history) > self.history_len:
                 tr.history.pop(0)
+        return assigned
 
     def _m_of_n(self, tr: Track) -> bool:
         """At least M reports during the last N tracker steps (including the current one)."""

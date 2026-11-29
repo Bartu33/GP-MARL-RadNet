@@ -31,8 +31,7 @@ def test_tracker_records_which_track_each_report_fed():
         z = geo.measure(x[:3], x[3:], radar.pos, radar.heading) + rng.normal(0.0, sig)
         d = {"radar": 0, "z": z, "measurement_covariance": np.diag(sig ** 2), "signal_quality": 1.0}
         tm.predict(0.5)
-        tm.process(0.5 * k, [d], [radar])
-        assert tm.last_assoc == {id(z): tm.tracks[0].id}
+        assert tm.process(0.5 * k, [d], [radar]) == [tm.tracks[0].id]
 
 
 def test_frames_carry_ppi_data():
@@ -67,7 +66,7 @@ def test_comm_loss_shows_up_in_the_ppi_counts():
     produced = sum(fr["comm"][i][0] for fr in env.frames[1:] for i in range(env.n_radars))
     received = sum(fr["comm"][i][1] for fr in env.frames[1:] for i in range(env.n_radars))
     assert produced > 0 and received == 0
-    assert env._links == {}                                  # nothing reached the centre, nothing to link
+    assert env.assoc.links == {}                             # nothing reached the centre, nothing to link
 
 
 def test_runs_without_local_trackers_still_render():

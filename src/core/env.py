@@ -24,6 +24,7 @@ Team reward (same for every agent), following the project brief:
 from __future__ import annotations
 
 import functools
+from dataclasses import replace
 import time
 
 import numpy as np
@@ -37,6 +38,7 @@ from src.core.radar import RadarAction, RadarState, radar_step, resource_vector,
 from src.core.radar import los_status
 from src.core.rcs import incidence_in_body
 from src.core.scenario import build_radars, scenario_snapshot, validate_scenario
+from src.core.association import AssociationTable
 from src.core.scheduler import LocalScheduler
 from src.core.targets import CLASS_NAMES, advance, keep_above_ground, spawn_class_target, spawn_target
 from src.core.terrain import build_terrain
@@ -192,7 +194,9 @@ class RadarNetEnv(ParallelEnv):
         # and which fused track each local track feeds: (radar, local id) -> (fused id, t)
         self._own_reports = [[] for _ in range(self.n_radars)]
         self._comm = [[0, 0] for _ in range(self.n_radars)]
-        self._links: dict = {}
+        # fusion centre's association table (radar, local track) -> system track, built only
+        # from delivered reports tagged by the radars (src/core/association.py)
+        self.assoc = AssociationTable(**self.sc.get("association", {}))
         self._beam_len = [None] * self.n_radars
         self._beam_track = [None] * self.n_radars      # track a direct TRACK action dwells on
         self.control_stats = {"requests_lost": 0, "answers_lost": 0}
@@ -263,18 +267,22 @@ class RadarNetEnv(ParallelEnv):
         self.step_answers, looks = {}, {}
         for i, sch in enumerate(self.schedulers):
             st = self.radar_states[i]
-            sent = list(requests.get(i, []))
+            # the centre names the radar's own local track for the requested system track
+            # (association table); the radar may then aim with that track if it is fresher
+            sent = [r if r.local_track_id is not None else replace(r, local_track_id=self.assoc.local_of(i, r.track_id))
+                    for r in requests.get(i, [])]
+            local = ({tr.id: tr for tr in self.local_trackers[i].tracks}, self.t) if self.local_trackers else None
             if sent and self.rng_ctrl[i].random() < drop:
                 self.control_stats["requests_lost"] += len(sent)
                 sent = []
-            answers = sch.submit(self.t, sent, st)
+            answers = sch.submit(self.t, sent, st, local=local)
             if answers and self.rng_ctrl[i].random() < drop:
                 self.control_stats["answers_lost"] += len(answers)
                 answers = []
             self.step_answers[i] = answers
             if answers or i not in self.last_answers:
                 self.last_answers[i] = answers
-            looks[i] = sch.next_action(t_next, st)
+            looks[i] = sch.next_action(t_next, st, local=local)
         served = {i: sch.last_served for i, sch in enumerate(self.schedulers) if sch.last_served is not None}
         out = self.step({a: 1 for a in self.agents}, radar_actions=looks)
         # requested dwells: did the radar detect the track it was asked to look at?
@@ -302,6 +310,8 @@ class RadarNetEnv(ParallelEnv):
             "request_partial_rate": tot["partial"] / n,
             "request_reject_rate": tot["rejected"] / n,
             "request_expired_rate": tot["expired"] / n,
+            # served requests aimed with the radar's own fresher local track (association table)
+            "request_aimed_local_rate": tot["aimed_local"] / max(tot["served"], 1),
         }
 
     def step(self, actions: dict, radar_actions: dict | None = None):
@@ -344,6 +354,12 @@ class RadarNetEnv(ParallelEnv):
                 _finish_reports(traces, reports, "outage_suppressed")
                 reports = []                     # radar transmits but detects nothing (e.g. jamming)
             at_radar[i] = reports
+            if self.local_trackers:
+                # the radar's own association first: its local tracker takes the reports, and
+                # every report it sends carries the number of the local track it updated
+                for d, lid in zip(reports, self.local_trackers[i].process(
+                        self.t, _tracker_reports(reports), self.radar_params)):
+                    d["local_track_id"] = lid
             energy += st.last_energy_used_j / p.e_max_j
             if st.mode in (Mode.TRACK, Mode.INTERLEAVED):
                 self.track_load[i] += p.profiles[st.mode].dwell_s
@@ -378,7 +394,10 @@ class RadarNetEnv(ParallelEnv):
         # truth-free track events of this step (used by the task-manager reward)
         logdet = lambda tr: float(np.linalg.slogdet(tr.ekf.P[:3, :3])[1])
         pre = {tr.id: (logdet(tr), tr.confirmed) for tr in self.tracker.tracks}
-        self.tracker.process(self.t, _tracker_reports(all_reports), self.radar_params)
+        fused_ids = self.tracker.process(self.t, _tracker_reports(all_reports), self.radar_params)
+        for d, fid in zip(all_reports, fused_ids):       # centre: evidence local track -> system track
+            if fid is not None and d.get("local_track_id") is not None:
+                self.assoc.observe(d["radar"], d["local_track_id"], fid, self.t)
         post = {tr.id: tr for tr in self.tracker.tracks}
         self.track_events = {
             # reduction of log det of the position covariance by this step's updates (nats)
@@ -386,8 +405,6 @@ class RadarNetEnv(ParallelEnv):
             "confirmed_deleted": sum(1 for k, (_, c) in pre.items() if c and k not in post),
             "newly_confirmed": sum(1 for k, tr in post.items() if tr.confirmed and not pre.get(k, (0, False))[1]),
         }
-        for i, lt in enumerate(self.local_trackers):        # at the radar: before communication loss
-            lt.process(self.t, _tracker_reports(at_radar[i]), self.radar_params)
         self._update_ppi(at_radar, all_reports)
         self._update_channels()
         if self.classifier is not None and self.step_count % 4 == 0:      # every 2 s
@@ -505,21 +522,11 @@ class RadarNetEnv(ParallelEnv):
         for d in delivered:
             recv[d["radar"]] += 1
         self._comm = [[len(self._own_reports[i]), recv[i]] for i in range(self.n_radars)]
-        central = self.tracker.last_assoc
-        for i, lt in enumerate(self.local_trackers):
-            for d in self._own_reports[i]:
-                k = id(d["z"])
-                if k in lt.last_assoc and k in central:
-                    self._links[(i, lt.last_assoc[k])] = (central[k], self.t)
-        fused = {tr.id for tr in self.tracker.tracks}
-        local = {(i, tr.id) for i, lt in enumerate(self.local_trackers) for tr in lt.tracks}
-        self._links = {k: v for k, v in self._links.items()
-                       if k in local and v[0] in fused and self.t - v[1] <= 15.0}
+        self.assoc.prune(self.t, {tr.id for tr in self.tracker.tracks})
 
     def link_of(self, radar: int, local_id: int):
-        """Fused track id fed by the same reports as this radar's local track (or None)."""
-        v = self._links.get((radar, local_id))
-        return v[0] if v else None
+        """System track linked to this radar's local track in the centre's association table."""
+        return self.assoc.fused_of(radar, local_id)
 
     def _in_outage(self, i: int) -> bool:
         """Scenario-defined detection outages: ``stress.outages`` = [[radar | "all", t0, t1], ...]."""

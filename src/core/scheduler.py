@@ -21,6 +21,12 @@ that snapshot forward (constant velocity) to check coverage and to point the
 beam, and it learns nothing about later track updates or deletions -- a queued
 request leaves the queue only when it is served or its deadline passes.
 
+The centre also names the radar's own local track for that system track
+(``local_track_id``, from its association table, src/core/association.py).  If
+the radar's local track has a newer measurement than the centre's track had
+when the snapshot was taken, the radar aims with its own, fresher estimate;
+otherwise with the snapshot.
+
 Tracking channels (``RadarParams.c_max``): a channel is held by every queued
 request and by every track this radar dwelt on in the last ``CHANNEL_HOLD_S``
 seconds (also dwells chosen directly by a MARL agent, see ``note_dwell``).
@@ -68,6 +74,8 @@ class Request:
     x: np.ndarray | None = None       # track state snapshot (6,)
     P: np.ndarray | None = None       # its covariance (6, 6)
     t_state: float | None = None      # time of the snapshot (default: issued_t)
+    local_track_id: int | None = None  # the radar's own track for it (centre's association table)
+    t_update: float | None = None     # last measurement update of the centre's track (snapshot age)
 
     @classmethod
     def for_track(cls, tr, t: float, deadline_s: float, priority: float = 1.0) -> "Request":
@@ -75,13 +83,35 @@ class Request:
         P = getattr(tr, "P", None)
         return cls(tr.id, deadline_s=deadline_s, priority=priority, issued_t=t,
                    x=np.array(tr.x, float).copy(), P=None if P is None else np.array(P, float).copy(),
-                   t_state=t)
+                   t_state=t, t_update=getattr(tr, "last_update_t", None))
 
     def predicted(self, t: float) -> np.ndarray:
         """Constant-velocity prediction of the snapshot to time ``t``."""
         t0 = self.issued_t if self.t_state is None else self.t_state
         x = np.asarray(self.x, float)
         return np.concatenate([x[:3] + x[3:] * (t - t0), x[3:]])
+
+
+def _cv(x, dt: float) -> np.ndarray:
+    x = np.asarray(x, float)
+    return np.concatenate([x[:3] + x[3:] * dt, x[3:]])
+
+
+def aim_state(req: Request, t: float, local=None) -> tuple[np.ndarray, str]:
+    """State to aim at for ``req`` at time ``t`` and its source ("local" / "snapshot").
+
+    ``local`` = (radar's local tracks by id, time of their states) or None.  The
+    local track named by the request is used when its last measurement is newer
+    than the last measurement behind the centre's snapshot (``t_update``; the
+    snapshot time if unknown): the radar then holds evidence the centre lacks,
+    e.g. a report lost on the link or one that arrived after the request."""
+    t0 = req.t_update if req.t_update is not None else (req.issued_t if req.t_state is None else req.t_state)
+    if local is not None and req.local_track_id is not None:
+        tracks, t_local = local
+        lt = tracks.get(req.local_track_id)
+        if lt is not None and lt.last_update_t > t0 + 1e-9:
+            return _cv(lt.x, t - t_local), "local"
+    return req.predicted(t), "snapshot"
 
 
 @dataclass
@@ -125,7 +155,8 @@ class LocalScheduler:
     low_energy_frac: float = 0.15     # below this the radar rests when it has nothing to serve
     queue: list = field(default_factory=list)
     step_index: int = 0
-    counts: dict = field(default_factory=lambda: {r.value: 0 for r in Response} | {"expired": 0, "served": 0})
+    counts: dict = field(default_factory=lambda: {r.value: 0 for r in Response}
+                         | {"expired": 0, "served": 0, "aimed_local": 0, "aimed_snapshot": 0})
     reasons: dict = field(default_factory=dict)
     last_served: int | None = None    # track id served in the last step (None: search / idle)
     dwelt: dict = field(default_factory=dict)   # track id -> time of this radar's last dwell on it
@@ -161,10 +192,11 @@ class LocalScheduler:
     def channels_free(self, t: float) -> int:
         return max(0, self.params.c_max - len(self._held(t)))
 
-    def submit(self, t: float, requests, state: RadarState) -> list[Answer]:
+    def submit(self, t: float, requests, state: RadarState, local=None) -> list[Answer]:
+        """``local``: (this radar's local tracks by id, their state time) or None."""
         answers = []
         for req in requests:
-            ans = self._submit_one(t, req, state)
+            ans = self._submit_one(t, req, state, local)
             self.counts[ans.response.value] += 1
             if ans.response == Response.REJECTED:
                 self.reasons[ans.reason] = self.reasons.get(ans.reason, 0) + 1
@@ -174,13 +206,13 @@ class LocalScheduler:
     def _reject(self, req, reason):
         return Answer(req, Response.REJECTED, reason)
 
-    def _submit_one(self, t, req: Request, state: RadarState) -> Answer:
+    def _submit_one(self, t, req: Request, state: RadarState, local=None) -> Answer:
         p = self.params
         if not state.online:
             return self._reject(req, "offline")
         if req.x is None:
             return self._reject(req, "no_track_state")
-        if not _coverable(p, req.predicted(t)):
+        if not _coverable(p, aim_state(req, t, local)[0]):
             return self._reject(req, "out_of_coverage")
         partial = not dwell_affordable(p, state, Mode.TRACK)
         if partial and not dwell_affordable(p, state, Mode.INTERLEAVED):
@@ -203,9 +235,10 @@ class LocalScheduler:
         return Answer(req, resp, planned_t=plan[id(new)])
 
     # -------------------------------------------------------------- one step
-    def next_action(self, t: float, state: RadarState) -> tuple[RadarAction, float | None]:
+    def next_action(self, t: float, state: RadarState, local=None) -> tuple[RadarAction, float | None]:
         """Action for the step that ends at time ``t``.  Returns (action, beam range
-        limit in m or None).  Uses only the queued requests' own track snapshots."""
+        limit in m or None).  Uses only what the radar has: the queued requests' track
+        snapshots and (``local``) its own local tracks, see :func:`aim_state`."""
         p = self.params
         self.step_index += 1
         self.last_served = None
@@ -220,7 +253,7 @@ class LocalScheduler:
             return RadarAction(Mode.SEARCH), None
         if self.queue and not self._is_search_step(self.step_index):
             for q in self._order(self.queue):
-                tr = q.req.predicted(t)                       # where the centre's estimate puts it now
+                tr, source = aim_state(q.req, t, local)       # where the target should be now
                 if not _coverable(p, tr):                     # the target left the coverage meanwhile
                     continue
                 mode = Mode.TRACK
@@ -230,6 +263,7 @@ class LocalScheduler:
                         break                                 # cannot transmit now; try next step
                 self.queue.remove(q)
                 self.counts["served"] += 1
+                self.counts[f"aimed_{source}"] += 1
                 self.last_served = q.req.track_id
                 self.note_dwell(q.req.track_id, t)
                 r, a, e, _ = geo.measure(tr[:3], tr[3:], p.pos, p.heading)

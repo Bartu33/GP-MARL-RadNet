@@ -80,7 +80,9 @@ METRIC_INFO = {
                              "fraction of requests"),
     "request_reject_rate": ("Requests refused by the local scheduler (coverage, queue full, deadline, resources)",
                             "fraction of requests"),
-    "request_expired_rate": ("Accepted requests dropped before service (deadline passed or track deleted)",
+    "request_aimed_local_rate": ("Served requests aimed with the radar's own local track (fresher than the "
+                                 "centre's snapshot; linked by the association table)", "fraction of served requests"),
+    "request_expired_rate": ("Accepted requests dropped before service (deadline passed)",
                              "fraction of requests"),
     "decision_ms": ("Time the coordination policy needs to choose the actions of all radars", "ms per step (CPU)"),
     # structure A: every radar on its own (local single-radar tracks, same detections)
